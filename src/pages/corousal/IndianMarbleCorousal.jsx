@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import SlickSlider from "react-slick";
 const Slider = SlickSlider.default || SlickSlider;
 import { useNavigate } from "react-router-dom";
@@ -21,6 +21,15 @@ const IndianMarbleCarousel = () => {
   const sliderRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [slickReady, setSlickReady] = useState(false);
+
+  useEffect(() => {
+  // Small delay lets DOM paint first, then force recalculation
+  const timer = setTimeout(() => {
+    window.dispatchEvent(new Event('resize'));
+  }, 100);
+  return () => clearTimeout(timer);
+}, []);
+
 
   const settings = {
     className: "center",
