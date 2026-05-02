@@ -228,6 +228,7 @@ const GraniteCarousel = () => {
                   <img
                     src={item.url}
                     alt={item.name}
+                    loading="eager"
                     className="granite-img"
                     draggable="false"
                     onClick={() =>
