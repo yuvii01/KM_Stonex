@@ -1,15 +1,18 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import Products from './pages/Products';
-import Projects from './pages/Projects';
 import About from './pages/About';
-import Contact from './pages/Contact';
-import FAQs from './pages/FAQs';
+
+import GetQuote from './pages/GetQuote';
 import './styles/globals.css';
 import './App.css';
 import ScrollToTop from './pages/ScrollToTop';
+
+import Sandstone from './pages/categories/Sandstone';
+import MarbleImported from './pages/categories/Marble_Imported';
+import MarbleIndian from './pages/categories/Marble_Indian';
+import Granite from './pages/categories/Granite';
 
 function App() {
   return (
@@ -17,16 +20,28 @@ function App() {
       <div className="app">
         <ScrollToTop />
         <Header />
+
         <main className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/projects" element={<Projects />} />
+
+            {/* Categories */}
+            <Route path="/category/granite" element={<Granite />} />
+            <Route path="/category/Imported_Marble" element={<MarbleImported />} />
+            <Route path="/category/Indian_Marble" element={<MarbleIndian />} />
+            <Route path="/category/sandstone" element={<Sandstone />} />
+
+            {/* Other Pages */}
             <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/faqs" element={<FAQs />} />
+            <Route path="/get-quote" element={<GetQuote />} />
+
+            {/* Optional (you already imported these, so including them makes sense) */}
+
+            {/* ✅ Catch-all route (must be LAST) */}
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
+
         <Footer />
       </div>
     </Router>

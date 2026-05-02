@@ -9,14 +9,13 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-section">
             <div className="footer-logo">
-              <div className="footer-logo-icon">KM</div>
-              <span>KM Stonex</span>
+              <img src="/logo2.png" alt="KM STONEX Logo" className="footer-logo-img" />
             </div>
             <p className="footer-tagline">{COMPANY_INFO.tagline}</p>
             <p className="footer-description">{COMPANY_INFO.description}</p>
           </div>
 
-          <div className="footer-section">
+          {/* <div className="footer-section">
             <h3>Quick Links</h3>
             <ul className="footer-links">
               <li><a href="/">Home</a></li>
@@ -25,43 +24,31 @@ export default function Footer() {
               <li><a href="/about">About Us</a></li>
               <li><a href="/faqs">FAQs</a></li>
             </ul>
-          </div>
+          </div> */}
 
           <div className="footer-section">
-            <h3>Contact</h3>
+            <h3>Get in Touch</h3>
             <div className="footer-contact">
               <p>
-                <strong>Address:</strong><br />
+                <strong>📍 Address</strong>
                 {COMPANY_INFO.address}
               </p>
-              <p>
-                <strong>Phone:</strong><br />
+              <p style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
+                <strong>📞 Call Us</strong>
                 <a href={`tel:${COMPANY_INFO.phone}`}>{COMPANY_INFO.phone}</a>
               </p>
-              <p>
-                <strong>Email:</strong><br />
+              <p style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '25px' }}>
+                <strong>✉️ Email</strong>
                 <a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a>
               </p>
             </div>
           </div>
 
           <div className="footer-section">
-            <h3>Hours</h3>
-            <p>{COMPANY_INFO.businessHours}</p>
-            <div className="social-links">
-              <a href="#" aria-label="WhatsApp">
-                <i className="icon">📱</i>
-              </a>
-              <a href="#" aria-label="Phone">
-                <i className="icon">☎️</i>
-              </a>
-              <a href="#" aria-label="Email">
-                <i className="icon">✉️</i>
-              </a>
-              <a href="#" aria-label="Location">
-                <i className="icon">📍</i>
-              </a>
-            </div>
+            <h3>Business Hours</h3>
+            <p style={{ marginBottom: '25px', lineHeight: '1.8' }}>
+              ⏰ {COMPANY_INFO.businessHours}
+            </p>
           </div>
         </div>
 

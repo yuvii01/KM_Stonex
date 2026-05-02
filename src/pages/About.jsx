@@ -1,31 +1,33 @@
 import React from 'react';
 import { COMPANY_INFO } from '../utils/constants';
 import '../styles/pages.css';
+import CEOQuote from './CEOQuote';
 
 export default function About() {
   return (
     <div className="page about-page">
       {/* Page Header */}
-      <section className="page-header">
+      <section className="about-header page-header">
         <div className="container">
           <h1>About KM Stonex</h1>
-          <p>India's Premium Granite Supplier</p>
+          <p>India's Premium Stone Supplier</p>
         </div>
       </section>
 
-      {/* Company Story */}
-      <section className="company-story">
+
+ <section className="company-story">
         <div className="container">
-          <div className="story-grid">
+         
             <div className="story-content">
               <h2>Our Story</h2>
-              <p>
+              <div style={{fontSize : '20px'}}>
+                <p>
                 Founded in 2008, KM Stonex has grown to become one of the most trusted granite suppliers in India. 
                 Located in the heart of Kishangarh, Rajasthan - the granite capital of India - we have direct access 
                 to the finest quarries and have built a reputation for quality, reliability, and exceptional service.
               </p>
               <p>
-                With over 40 years of combined experience in the stone industry, our team brings expertise and 
+                With over 25 years of combined experience in the stone industry, our team brings expertise and 
                 dedication to every project. We believe in building long-term relationships with our clients through 
                 consistent quality and honest business practices.
               </p>
@@ -33,196 +35,200 @@ export default function About() {
                 Today, KM Stonex serves residential, commercial, and industrial clients across India and beyond, 
                 delivering not just stone, but premium solutions for spaces that matter.
               </p>
-            </div>
-            <div className="story-image">
-              <div className="image-placeholder">
-                <p>📸 Company Photo</p>
               </div>
             </div>
-          </div>
+           
+        
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="mission-vision">
+
+      <section>
+      <CEOQuote />
+    </section>
+
+      {/* Quality Pillars */}
+      <section style={{ backgroundColor: '#f5f5f5', padding: '60px 0', marginBottom: '40px' }}>
         <div className="container">
+          <h2 style={{ textAlign: 'center', fontSize: '32px', marginBottom: '50px' }}>Quality You Can Rely On</h2>
+          <div className="grid-container">
+
+  <div className="card">
+    <div className="card-bg" style={{ backgroundImage: "url(https://alliancegranimarmo.com/wp-content/uploads/2022/06/Infra-Page_Image-2-1-scaled.jpg)" }}></div>
+    <div className="card-content">
+      <h3> Manufacturing</h3>
+      <p>Advanced quarrying and precision cutting technology</p>
+    </div>
+  </div>
+
+  <div className="card">
+    <div className="card-bg" style={{ backgroundImage: "url(https://nakulinternational.com/wp-content/uploads/2024/12/How-to-Export-Granite-Marble-from-India-1.jpg)" }}></div>
+    <div className="card-content">
+      <h3> Quality</h3>
+      <p>Strict inspection at every stage of production</p>
+    </div>
+  </div>
+
+  <div className="card">
+    <div className="card-bg" style={{ backgroundImage: "url(https://www.stonegalleria.in/assets/images/granite-packaging-Wooden-Box-Granite-Packing.webp)" }}></div>
+    <div className="card-content">
+      <h3> Packaging</h3>
+      <p>Secure packaging for safe transport</p>
+    </div>
+  </div>
+
+  <div className="card">
+    <div className="card-bg" style={{ backgroundImage: "url(https://thumbs.dreamstime.com/b/body-truck-loaded-marble-slabs-stone-cutting-factory-transport-huge-stone-slabs-transport-huge-stone-slabs-195447566.jpg)" }}></div>
+    <div className="card-content">
+      <h3> Delivery</h3>
+      <p>Timely delivery to your doorstep</p>
+    </div>
+  </div>
+
+</div>
+</div>
+      </section>
+
+      {/* Customized Solutions */}
+      {/* <section className="mission-vision">
+        <div className="container">
+          <h2 style={{ textAlign: 'center', fontSize: '32px', marginBottom: '40px' }}>Customized Solutions for Every Project Stage</h2>
+          <div style={{ fontSize: '18px', lineHeight: '1.9', textAlign: 'center', maxWidth: '800px', margin: '0 auto', marginBottom: '40px' }}>
+            <p>
+              With <strong>25+ years</strong> as an Indian granite manufacturer and global exporter, we work closely with our clients to support their projects with tailored pricing and dedicated services. We offer <strong>complete customization</strong> including:
+            </p>
+          </div>
           <div className="mission-vision-grid">
             <div className="mission-card">
-              <div className="card-icon">🎯</div>
-              <h3>Our Mission</h3>
-              <p>
-                To provide premium quality granite and exceptional customer service that transforms spaces 
-                into beautiful, durable, and lasting installations.
-              </p>
+              <div className="card-icon">📐</div>
+              <h3>Custom Dimensions</h3>
+              <p>Cut to your exact specifications and project requirements</p>
             </div>
-            <div className="vision-card">
-              <div className="card-icon">👁️</div>
-              <h3>Our Vision</h3>
-              <p>
-                To be the leading granite supplier in India, recognized for quality, innovation, and customer 
-                satisfaction in the natural stone industry.
-              </p>
+            <div className="mission-card">
+              <div className="card-icon">✨</div>
+              <h3>Edge Profiles</h3>
+              <p>Choose from various edge finishes to match your design</p>
+            </div>
+            <div className="mission-card">
+              <div className="card-icon">🎨</div>
+              <h3>Custom Finishes</h3>
+              <p>Polished, honed, flamed, leathered, and more</p>
+            </div>
+            <div className="mission-card">
+              <div className="card-icon">🔗</div>
+              <h3>Combined Products</h3>
+              <p>Mix and match to meet your exact project needs</p>
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* Values */}
-      <section className="values-section">
+      {/* Indian Granite Info */}
+      <section className="values-section" style={{ backgroundColor: '#f9f9f9', padding: '80px 0' }}>
         <div className="container">
-          <h2>Our Core Values</h2>
-          <div className="values-grid">
-            <div className="value-card">
-              <div className="value-icon">💎</div>
-              <h3>Quality</h3>
-              <p>We never compromise on quality. Every stone is carefully selected and inspected to meet the highest standards.</p>
+          <h2 style={{ textAlign: 'center', fontSize: '32px', marginBottom: '40px' }}>Indian Stone: Strength, Beauty & Performance</h2>
+          <div style={{ maxWidth: '900px', margin: '0 auto', fontSize: '17px', lineHeight: '2' }}>
+            <p style={{ marginBottom: '25px' }}>
+              Indian Stone is globally recognized as one of the most <strong>durable and visually striking natural building materials</strong>. Known for its exceptional hardness, low porosity, and resistance to heat, stains, and abrasion, granite delivers long-term performance in both interior and exterior applications.
+            </p>
+
+            <h3 style={{ fontSize: '24px', marginBottom: '20px', color: '#654321' }}>What Sets Indian Stone Apart</h3>
+            <p style={{ marginBottom: '25px' }}>
+              Indian Stone offers a <strong>remarkable range of colors, grain patterns, and mineral compositions</strong>—formed naturally over millions of years. From classic neutrals to bold exotic shades, each slab offers unique character combined with structural strength.
+            </p>
+
+            <h3 style={{ fontSize: '24px', marginBottom: '20px', color: '#654321' }}>Complete Processing & Finishing</h3>
+            <p style={{ marginBottom: '25px' }}>
+              Through advanced quarrying, precision cutting, and modern surface processing, Indian stone is transformed into:
+            </p>
+            <div style={{ marginLeft: '20px', marginBottom: '25px' }}>
+              <p>✓ Slabs and tiles</p>
+              <p>✓ Countertops and vanities</p>
+              <p>✓ Steps and pavers</p>
+              <p>✓ Architectural elements</p>
             </div>
-            <div className="value-card">
-              <div className="value-icon">🤝</div>
-              <h3>Integrity</h3>
-              <p>Honest dealings, transparent pricing, and ethical business practices are the foundation of our relationships.</p>
+
+            <h3 style={{ fontSize: '24px', marginBottom: '20px', color: '#654321' }}>Available Finishes</h3>
+            <p style={{ marginBottom: '25px' }}>
+              A wide variety of finishes enhance both aesthetics and functionality:
+            </p>
+            <div style={{ marginLeft: '20px', marginBottom: '25px' }}>
+              <p>• Polished - High shine and mirror-like reflectivity</p>
+              <p>• Honed - Matte finish for contemporary looks</p>
+              <p>• Flamed - Textured, rustic appearance</p>
+              <p>• Leathered - Soft, natural texture</p>
+              <p>• Bush-hammered - Aged, dramatic finish</p>
             </div>
-            <div className="value-card">
-              <div className="value-icon">⚡</div>
-              <h3>Excellence</h3>
-              <p>We strive for excellence in every aspect - from product quality to customer service to timely delivery.</p>
-            </div>
-            <div className="value-card">
-              <div className="value-icon">🌱</div>
-              <h3>Sustainability</h3>
-              <p>We practice responsible quarrying and support sustainable practices in the stone industry.</p>
-            </div>
-            <div className="value-card">
-              <div className="value-icon">🚀</div>
-              <h3>Innovation</h3>
-              <p>We continuously innovate in cutting, finishing, and delivery methods to serve you better.</p>
-            </div>
-            <div className="value-card">
-              <div className="value-icon">❤️</div>
-              <h3>Customer Focus</h3>
-              <p>Your satisfaction is our priority. We listen, understand, and deliver solutions tailored to your needs.</p>
-            </div>
+
+            <h3 style={{ fontSize: '24px', marginBottom: '20px', color: '#654321' }}>Trusted Worldwide</h3>
+            <p>
+              Trusted by architects, builders, and importers across the globe, Indian stone continues to define spaces with <strong>unmatched reliability, timeless beauty, and proven performance</strong> in residential, commercial, and large-scale infrastructure projects.
+            </p>
           </div>
         </div>
       </section>
 
       {/* Achievements */}
-      <section className="achievements">
+      {/* <section className="achievements" style={{ padding: '60px 0' }}>
         <div className="container">
-          <h2>Our Achievements</h2>
+          <h2 style={{ textAlign: 'center', fontSize: '32px', marginBottom: '50px' }}>Our Expertise</h2>
           <div className="achievements-grid">
             <div className="achievement">
-              <div className="achievement-icon">🏆</div>
-              <h4>40+ Years</h4>
-              <p>Combined industry experience</p>
+              <div className="achievement-icon">⏱️</div>
+              <h4>25+ Years</h4>
+              <p>Manufacturing & Export Experience</p>
             </div>
             <div className="achievement">
               <div className="achievement-icon">🌍</div>
-              <h4>600+ Varieties</h4>
-              <p>Premium stone selections</p>
+              <h4>60+ Countries</h4>
+              <p>Global client base served</p>
             </div>
             <div className="achievement">
-              <div className="achievement-icon">👥</div>
-              <h4>10,000+ Clients</h4>
-              <p>Satisfied customers worldwide</p>
+              <div className="achievement-icon">⚙️</div>
+              <h4>Advanced Processing</h4>
+              <p>Modern quarrying & cutting technology</p>
             </div>
             <div className="achievement">
-              <div className="achievement-icon">📍</div>
-              <h4>500+ Projects</h4>
-              <p>Completed installations</p>
+              <div className="achievement-icon">✨</div>
+              <h4>Multiple Finishes</h4>
+              <p>Polished, honed, flamed & more</p>
             </div>
             <div className="achievement">
-              <div className="achievement-icon">🌟</div>
-              <h4>5-Star Rating</h4>
-              <p>Customer satisfaction</p>
+              <div className="achievement-icon">📦</div>
+              <h4>Safe Packaging</h4>
+              <p>Professional shipping worldwide</p>
             </div>
             <div className="achievement">
-              <div className="achievement-icon">✅</div>
-              <h4>100% Quality</h4>
-              <p>Guaranteed standards</p>
+              <div className="achievement-icon">💼</div>
+              <h4>Full Customization</h4>
+              <p>Dimensions, edges, finishes, more</p>
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* Team */}
-      <section className="team-section">
+      {/* Contact CTA */}
+      {/* <section style={{ backgroundColor: '#a45040', color: 'white', padding: '80px 0', textAlign: 'center' }}>
         <div className="container">
-          <h2>Our Team</h2>
-          <p className="section-subtitle">Experienced professionals dedicated to your satisfaction</p>
-          <div className="team-grid">
-            <div className="team-member">
-              <div className="member-image">👨‍💼</div>
-              <h4>Granite Experts</h4>
-              <p>With decades of industry experience</p>
-            </div>
-            <div className="team-member">
-              <div className="member-image">👩‍🔧</div>
-              <h4>Installation Specialists</h4>
-              <p>Professional installation and finishing</p>
-            </div>
-            <div className="team-member">
-              <div className="member-image">👨‍💻</div>
-              <h4>Customer Support</h4>
-              <p>Always ready to assist you</p>
-            </div>
-            <div className="team-member">
-              <div className="member-image">👩‍🏭</div>
-              <h4>Quality Inspectors</h4>
-              <p>Strict quality control standards</p>
-            </div>
-          </div>
+          <h2 style={{ fontSize: '36px', marginBottom: '20px' }}>Get In Touch</h2>
+          <p style={{ fontSize: '18px', lineHeight: '1.8', marginBottom: '40px', maxWidth: '700px', margin: '0 auto 40px auto' }}>
+            Ready to find the perfect granite for your project? Our team of experts is here to help with tailored solutions and competitive pricing.
+          </p>
+          <a href="/contact" style={{
+            display: 'inline-block',
+            backgroundColor: 'white',
+            color: '#a45040',
+            padding: '15px 50px',
+            borderRadius: '8px',
+            fontSize: '18px',
+            fontWeight: '600',
+            textDecoration: 'none',
+            transition: 'all 0.3s ease'
+          }}>
+            Contact Us Now
+          </a>
         </div>
-      </section>
-
-      {/* Why Kishangarh */}
-      <section className="location-section">
-        <div className="container">
-          <h2>Why Kishangarh?</h2>
-          <p className="section-subtitle">The Granite Capital of India</p>
-          <div className="location-features">
-            <div className="feature">
-              <span className="feature-number">1</span>
-              <h4>Direct Quarry Access</h4>
-              <p>Located in the heart of India's premier granite region</p>
-            </div>
-            <div className="feature">
-              <span className="feature-number">2</span>
-              <h4>Best Prices</h4>
-              <p>Direct supplier advantage allows competitive pricing</p>
-            </div>
-            <div className="feature">
-              <span className="feature-number">3</span>
-              <h4>Quality Assurance</h4>
-              <p>Strict control over sourcing and processing</p>
-            </div>
-            <div className="feature">
-              <span className="feature-number">4</span>
-              <h4>Fast Processing</h4>
-              <p>Quick turnaround time for orders</p>
-            </div>
-            <div className="feature">
-              <span className="feature-number">5</span>
-              <h4>Wide Variety</h4>
-              <p>Access to 600+ premium stone varieties</p>
-            </div>
-            <div className="feature">
-              <span className="feature-number">6</span>
-              <h4>Expertise</h4>
-              <p>Years of experience in stone industry</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="about-cta">
-        <div className="container">
-          <h2>Ready to Start Your Project?</h2>
-          <p>Contact us today for a consultation and quotation</p>
-          <a href="/contact" className="btn btn-primary">Get In Touch</a>
-        </div>
-      </section>
+      </section> */}
     </div>
   );
 }
