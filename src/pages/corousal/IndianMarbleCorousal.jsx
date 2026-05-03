@@ -482,6 +482,7 @@ const trackTransform = `translateX(calc(50% + ${trackTranslate}px - ${CARD_W / 2
 
           <p className="gc-eyebrow">[ Our Premium Selection ]</p>
           <h2 className="gc-title">Indian Marble Collection</h2>
+          <p className="gc-eyebrow">[ Click any color to view its patterns ]</p>
         </div>
 
         {/* Carousel track */}
