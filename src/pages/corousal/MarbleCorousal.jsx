@@ -410,28 +410,22 @@ export default function MarbleCarousel() {
     if (!isDragging.current) return;
     isDragging.current = false;
 
-    // Measure how far the track was dragged from its base position
-    let dx = 0;
+    // Reset inline styles set during drag so React regains control
     if (trackRef.current) {
-      // Read current matrix transform to get the actual pixel offset applied
-      const matrix = new DOMMatrix(getComputedStyle(trackRef.current).transform);
-      const base = -(virtualIdxRef.current * CARD_SLOT) - (CARD_W / 2 + GAP / 2);
-      // reset managed style so React can take over again
       trackRef.current.style.transition = "";
       trackRef.current.style.transform = "";
-      // matrix.m41 is the X translation of the computed transform
-      // We reconstruct dx from the difference
-      const expectedX = -(virtualIdxRef.current * CARD_SLOT);
-      // approximate dx from matrix vs base calculation
-      dx = matrix.m41 - (-(virtualIdxRef.current * CARD_SLOT) + (CARD_W / 2 + GAP / 2) - (vw / 2));
     }
+
+    const endX = e.changedTouches[0].clientX;
+    const dx = endX - touchStartX.current;
 
     const threshold = CARD_W * 0.22;
     if (dx < -threshold) goTo(virtualIdxRef.current + 1);
     else if (dx > threshold) goTo(virtualIdxRef.current - 1);
     else goTo(virtualIdxRef.current);
+
     scheduleResume();
-  }, [CARD_W, GAP, CARD_SLOT, vw, goTo, scheduleResume]);
+  }, [CARD_W, goTo, scheduleResume]);
 
   /* ── Track translate ── */
   const trackTranslate = -(virtualIdx * CARD_SLOT);
