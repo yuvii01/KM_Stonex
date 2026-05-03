@@ -132,7 +132,7 @@ export default function Home() {
           </div>
           <div className="info-item">
             <span className="info-label">📞 Call Us:</span>
-            <p>
+            <p style={{display : 'flex' , alignItems : 'center' , justifyContent : 'left'}}>
               <a href={`tel:${COMPANY_INFO.phone}`}>+91-{COMPANY_INFO.phone}</a>
             </p>
           </div>
