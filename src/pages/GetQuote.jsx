@@ -8,13 +8,14 @@ export default function GetQuote() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const graniteName = searchParams.get('stone') || 'KM Stonex';
+  const graniteMessage = searchParams.get('stone') || '';
   const graniteImage = searchParams.get('image') || 'http://petrosstone.com/wp-content/uploads/2021/06/Calacatta-Oro-Italian-Marble-for-Flooring.jpg';
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    requirements: `Interested in: ${graniteName}`,
+    requirements: `Interested in: ${graniteMessage}`,
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
