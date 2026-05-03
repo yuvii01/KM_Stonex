@@ -35,7 +35,7 @@ export default function Footer() {
               </p>
               <p style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
                 <strong>📞 Call Us</strong>
-                <a href={`tel:${COMPANY_INFO.phone}`}>{COMPANY_INFO.phone}</a>
+                <a style={{display : 'flex' , alignItems : 'top'}} href={`tel:${COMPANY_INFO.phone}`}>+91-{COMPANY_INFO.phone}</a>
               </p>
               <p style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '25px' }}>
                 <strong>✉️ Email</strong>

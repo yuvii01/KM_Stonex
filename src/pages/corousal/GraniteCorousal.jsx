@@ -384,59 +384,55 @@ export default function GraniteCarousel() {
   }, [scheduleResume]);
 
   /* ── Touch handlers ── */
-  const onTouchStart = useCallback((e) => {
-    pausedRef.current = true;
-    clearTimeout(resumeTimerRef.current);
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-    isDragging.current = true;
-  }, []);
+// ADD this ref near your other refs
+const dragOffset = useRef(0);
+const [, forceRender] = useState(0); // for drag visual feedback
 
-  const onTouchMove = useCallback((e) => {
-    if (!isDragging.current) return;
-    const dx = e.touches[0].clientX - touchStartX.current;
-    const dy = e.touches[0].clientY - touchStartY.current;
-    if (Math.abs(dy) > Math.abs(dx) + 5) {
-      isDragging.current = false;
-      return;
-    }
-    e.preventDefault();
-    if (trackRef.current) {
-      const base = -(virtualIdxRef.current * CARD_SLOT);
-      trackRef.current.style.transition = "none";
-      trackRef.current.style.transform = `translateX(calc(50% + ${base + dx}px - ${CARD_W / 2 + GAP / 2}px))`;
-    }
-  }, [CARD_SLOT, CARD_W, GAP]);
+const onTouchStart = useCallback((e) => {
+  pausedRef.current = true;
+  clearTimeout(resumeTimerRef.current);
+  touchStartX.current = e.touches[0].clientX;
+  touchStartY.current = e.touches[0].clientY;
+  isDragging.current = true;
+  dragOffset.current = 0;
+}, []);
 
+const onTouchMove = useCallback((e) => {
+  if (!isDragging.current) return;
+  const dx = e.touches[0].clientX - touchStartX.current;
+  const dy = e.touches[0].clientY - touchStartY.current;
 
-  const onTouchEnd = useCallback((e) => {
-    if (!isDragging.current) return;
+  if (Math.abs(dy) > Math.abs(dx) + 5) {
     isDragging.current = false;
+    dragOffset.current = 0;
+    forceRender(n => n + 1);
+    return;
+  }
 
-    // Reset inline styles set during drag so React regains control
-    if (trackRef.current) {
-      trackRef.current.style.transition = "";
-      trackRef.current.style.transform = "";
-    }
+  e.preventDefault();
+  dragOffset.current = dx;
+  forceRender(n => n + 1);
+}, []);
 
-    const endX = e.changedTouches[0].clientX;
-    const dx = endX - touchStartX.current;
+const onTouchEnd = useCallback((e) => {
+  if (!isDragging.current) return;
+  isDragging.current = false;
 
-    const threshold = CARD_W * 0.22;
-    if (dx < -threshold) goTo(virtualIdxRef.current + 1);
-    else if (dx > threshold) goTo(virtualIdxRef.current - 1);
-    else goTo(virtualIdxRef.current);
+  const dx = dragOffset.current;
+  dragOffset.current = 0;
 
-    scheduleResume();
-  }, [CARD_W, goTo, scheduleResume]);
+  const threshold = CARD_W * 0.18;
+  if (dx < -threshold) goTo(virtualIdxRef.current + 1);
+  else if (dx > threshold) goTo(virtualIdxRef.current - 1);
+  else goTo(virtualIdxRef.current);
 
-
-
+  scheduleResume();
+}, [CARD_W, goTo, scheduleResume]);
 
 
   /* ── Track translate ── */
-  const trackTranslate = -(virtualIdx * CARD_SLOT);
-  const trackTransform = `translateX(calc(50% + ${trackTranslate}px - ${CARD_W / 2 + GAP / 2}px))`;
+const trackTranslate = -(virtualIdx * CARD_SLOT) + dragOffset.current;
+const trackTransform = `translateX(calc(50% + ${trackTranslate}px - ${CARD_W / 2 + GAP / 2}px))`;
 
   /* ── Per-card style ── */
   const cardStyle = (clonedIdx) => {

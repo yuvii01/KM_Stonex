@@ -138,7 +138,7 @@ export default function Home() {
           </div>
         </div>
 
-        <Link to="/get-quote" style={{paddingInline : '70px'}} className="get-quote-btn">
+        <Link to="/get-quote" style={{paddingInline : '30px'}} className="get-quote-btn">
           Contact Us
         </Link>
       </div>
