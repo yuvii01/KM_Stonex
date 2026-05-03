@@ -486,7 +486,7 @@ export default function MarbleCarousel() {
                   style={cardStyle(clonedIdx)}
                   onClick={() => {
 
-                    navigate(`/category/Imported-Marble?category=${encodeURIComponent(item.name.trim())}`)
+                    navigate(`/category/Imported_Marble?category=${encodeURIComponent(item.name.trim())}`)
                     pausedRef.current = true;
                     goTo(virtualIdx + diff);
                     scheduleResume();
@@ -547,7 +547,7 @@ export default function MarbleCarousel() {
          <div style={{ display: "flex", justifyContent: "center" }}>
           <button
             className="marble-view-all-btn"
-            onClick={() => navigate("/category/Imported-Marble")}
+            onClick={() => navigate("/category/Imported_Marble")}
           >
             View All Imported Marbles
           </button>
