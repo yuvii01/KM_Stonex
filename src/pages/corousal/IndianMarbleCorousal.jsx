@@ -1,295 +1,593 @@
-import React, { useState, useRef, useEffect } from "react";
-import SlickSlider from "react-slick";
-const Slider = SlickSlider.default || SlickSlider;
+import { useState, useRef, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+
 
 const originalItems = [
-  { id: "s1", name: "Black",  color: "#1a1a1a", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Tobacco-black-marble-300x238.png" },
-  { id: "s2", name: "White",  color: "#d6d6d6", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Agaria-white-marble-300x229.png" },
-  { id: "s3", name: "Brown",  color: "#7b4f2e", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Brown-rainforest-marble-300x247.png" },
-  { id: "s4", name: "Red",    color: "#b52a2a", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Oman-red-marble-300x287.png" },
-  { id: "s5", name: "Yellow", color: "#d4b400", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/jaisalmer-Yellow-marble-300x249.png" },
-  { id: "s6", name: "Pink",   color: "#d4607a", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Pink-marble-300x209.png" },
-  { id: "s7", name: "Grey",   color: "#7a7a7a", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Ardosia-black-marble-300x264.png" },
-  { id: "s8", name: "Green",  color: "#2e7d32", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Keshairya-green-marble-300x280.png" },
-];
+    { id: "im1", name: "Black",  color: "#1a1a1a", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Tobacco-black-marble-300x238.png" },
+    { id: "im2", name: "White",  color: "#d6d6d6", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Agaria-white-marble-300x229.png" },
+    { id: "im3", name: "Brown",  color: "#7b4f2e", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Brown-rainforest-marble-300x247.png" },
+    { id: "im4", name: "Red",    color: "#b52a2a", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Oman-red-marble-300x287.png" },
+    { id: "im5", name: "Yellow", color: "#d4b400", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/jaisalmer-Yellow-marble-300x249.png" },
+    { id: "im6", name: "Pink",   color: "#d4607a", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Pink-marble-300x209.png" },
+    { id: "im7", name: "Grey",   color: "#7a7a7a", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Ardosia-black-marble-300x264.png" },
+    { id: "im8", name: "Green",  color: "#2e7d32", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Keshairya-green-marble-300x280.png" },
+  ];
 
-const IndianMarbleCarousel = () => {
+/* ─── Styles ─────────────────────────────────────────────── */
+const css = `
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .gc-root {
+    --bg: #f5f0e8;
+    --text-dark: #3d2b0f;
+    --text-mid: #7a6a52;
+    --accent: #c8a84c;
+    --badge-bg: #1a1a0e;
+    --badge-txt: #d4b400;
+    --card-radius: 18px;
+   
+    font-family: 'Jost', sans-serif;
+    width: 100%;
+    padding: 40px 0 48px;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* ── Header ── */
+  .gc-header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding: 0 16px;
+  }
+  .gc-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+  .gc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.1;
+  }
+
+  /* ── Track wrapper ── */
+  .gc-track-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* ── Track ── */
+  .gc-track {
+    display: flex;
+    align-items: center;
+    will-change: transform;
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    touch-action: pan-y;
+  }
+  .gc-track.gc-no-transition {
+    transition: none !important;
+  }
+
+  .indian-marble-section {
+          background-color: #fdfbf8;
+          padding: 80px 0 50px;
+          text-align: center;
+          overflow: hidden;
+          width: 100%;
+        }
+        .indian-marble-section h2 {
+          font-size: clamp(28px, 5vw, 40px);
+          font-weight: 300;
+          margin-bottom: 10px;
+          color: #333;
+        }
+
+  /* ── Card ── */
+  .gc-card {
+    flex: 0 0 auto;
+    position: relative;
+    cursor: pointer;
+    transition:
+      transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      opacity 0.45s ease;
+  }
+  .gc-card-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    background: #ccc;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+    transition: box-shadow 0.45s ease;
+  }
+  .gc-card.gc-active .gc-card-inner {
+    box-shadow: 0 16px 48px rgba(0,0,0,0.22);
+  }
+  .gc-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    background: #d8d0c8;
+  }
+
+  /* ── Badge ── */
+  .gc-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    background: var(--badge-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--badge-txt);
+    font-weight: 700;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    pointer-events: none;
+  }
+
+  /* ── Label ── */
+  .gc-label {
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    min-height: 20px;
+  }
+  .gc-label.gc-label-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .marble-view-all-btn{
+      margin-top: 50px;
+    padding: 10px 10px;
+    width: 250px;
+    border: solid;
+    border-radius: 50px;
+    }
+
+    
+  /* ── Nav row ── */
+  .gc-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 0 10px;
+  }
+
+  /* ── Arrow buttons ── */
+  .gc-arrow {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(61,43,15,0.30);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    flex-shrink: 0;
+  }
+  .gc-arrow:hover {
+    background: rgba(61,43,15,0.08);
+    border-color: var(--text-dark);
+    transform: scale(1.08);
+  }
+  .gc-arrow:active { transform: scale(0.94); }
+  .gc-arrow svg { pointer-events: none; }
+
+  /* ── Dots strip — ALL 13 always visible, wrapping allowed ── */
+  .gc-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    flex: 1;
+    max-width: 320px;
+  }
+
+  .gc-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.25s ease, outline 0.2s ease, opacity 0.25s ease;
+    outline: 2.5px solid transparent;
+    outline-offset: 2.5px;
+    opacity: 0.72;
+  }
+  .gc-dot.gc-dot-active {
+    transform: scale(1.3);
+    outline: 2.5px solid var(--text-dark);
+    opacity: 1;
+  }
+  .gc-dot:hover:not(.gc-dot-active) {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+
+  /* Mobile: tighter dots */
+  @media (max-width: 480px) {
+    .gc-dot { width: 18px; height: 18px; }
+    .gc-dots { gap: 5px; max-width: 240px; }
+    .gc-nav  { gap: 6px; padding: 0 6px; }
+  }
+`;
+
+/* ─── Helper: image with colour fallback ─────────────────── */
+function GraniteImage({ url, name, color }) {
+  const [errored, setErrored] = useState(false);
+  if (errored) {
+    return (
+      <div style={{
+        width: "100%", height: "100%",
+        background: color,
+        display: "flex", alignItems: "center", justifyContent: "center",
+      }}>
+        <span style={{ color: "#fff", fontSize: 11, opacity: 0.75, textTransform: "uppercase", letterSpacing: "0.1em" }}>
+          {name}
+        </span>
+      </div>
+    );
+  }
+  return <img src={url} alt={name} onError={() => setErrored(true)} draggable={false} />;
+}
+
+
+
+/* ─── Main Component ─────────────────────────────────────── */
+export default function MarbleCarousel() {
+  const total = originalItems.length;
   const navigate = useNavigate();
-  const sliderRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [slickReady, setSlickReady] = useState(false);
+  /*
+   * INFINITE LOOP STRATEGY
+   * We render 3 full copies: [copy-A][copy-B][copy-C]
+   * virtualIdx is the index into this 3×total array.
+   * We always start in the middle copy (copy-B, offset = total).
+   * When virtualIdx drifts into copy-A or copy-C after a transition,
+   * we silently (no-transition) jump back to the equivalent position in copy-B.
+   * This means the user can swipe/advance in either direction forever.
+   */
+  const MID = total; // start offset into the cloned array (= copy-B index 0)
+  const clonedItems = [...originalItems, ...originalItems, ...originalItems];
 
+  const [virtualIdx, setVirtualIdx] = useState(MID + 10); // start at Green
+  const [noTransition, setNoTransition] = useState(false);
+  const [labelVisible, setLabelVisible] = useState(true);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" ? window.innerWidth < 640 : false
+  );
+
+  // Autoplay & pause management via refs (avoids stale closure in setInterval)
+  const pausedRef = useRef(false);
+  const resumeTimerRef = useRef(null);
+  const virtualIdxRef = useRef(MID + 10);
+
+  // Sync ref with state
+  useEffect(() => { virtualIdxRef.current = virtualIdx; }, [virtualIdx]);
+
+  // Touch
+  const touchStartX = useRef(null);
+  const touchStartY = useRef(null);
+  const isDragging = useRef(false);
+  const trackRef = useRef(null);
+
+  // Resize detection
   useEffect(() => {
-  // Small delay lets DOM paint first, then force recalculation
-  const timer = setTimeout(() => {
-    window.dispatchEvent(new Event('resize'));
-  }, 100);
-  return () => clearTimeout(timer);
-}, []);
+    const check = () => setIsMobile(window.innerWidth < 640);
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
+  // ── Layout constants ──
+  const vw = typeof window !== "undefined" ? window.innerWidth : 375;
+  const CARD_W = isMobile ? Math.min(vw * 0.72, 280) : 260;
+  const CARD_H = isMobile ? CARD_W * 1.18 : 360;
+  const SIDE_SCALE = isMobile ? 0.78 : 0.75;
+  const SIDE_OPACITY = isMobile ? 0.65 : 0.60;
+  const GAP = isMobile ? 14 : 20;
+  const CARD_SLOT = CARD_W + GAP;
 
-  const settings = {
-    className: "center",
-    centerMode: true,
-    infinite: true,
-    centerPadding: "180px",
-    slidesToShow: 3,
-    speed: 500,
-    dots: false,
-    arrows: false,
-    autoplay: true,
-    autoplaySpeed: 3000,
-    pauseOnHover: true,
-    onInit: () => setSlickReady(true),
-    beforeChange: (_cur, next) => setActiveIndex(next),
-    responsive: [
-      { breakpoint: 1280, settings: { centerPadding: "100px", slidesToShow: 3 } },
-      { breakpoint: 1024, settings: { centerPadding: "60px",  slidesToShow: 3 } },
-      { breakpoint: 768,  settings: { centerPadding: "60px",  slidesToShow: 1 } },
-      { breakpoint: 480,  settings: { centerPadding: "30px",  slidesToShow: 1 } },
-    ],
+  // Real item index (0..total-1) from virtualIdx
+  const realIdx = ((virtualIdx % total) + total) % total;
+
+  /* ── Navigate ─────────────────────────────────────────── */
+  const goTo = useCallback((newVirtual, skipTransition = false) => {
+    setLabelVisible(false);
+    if (skipTransition) {
+      setNoTransition(true);
+      setVirtualIdx(newVirtual);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setNoTransition(false);
+          setLabelVisible(true);
+        });
+      });
+    } else {
+      setVirtualIdx(newVirtual);
+      setTimeout(() => setLabelVisible(true), 320);
+    }
+  }, []);
+
+  // After CSS transition ends: jump back into middle copy if we've drifted
+  const handleTransitionEnd = useCallback(() => {
+    const v = virtualIdxRef.current;
+    if (v < MID) {
+      goTo(v + total, true);
+    } else if (v >= MID + total) {
+      goTo(v - total, true);
+    }
+  }, [MID, total, goTo]);
+
+  const scheduleResume = useCallback(() => {
+    clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      pausedRef.current = false;
+    }, 2000);
+  }, []);
+
+  const prev = useCallback(() => {
+    pausedRef.current = true;
+    goTo(virtualIdxRef.current - 1);
+    scheduleResume();
+  }, [goTo, scheduleResume]);
+
+  const next = useCallback(() => {
+    pausedRef.current = true;
+    goTo(virtualIdxRef.current + 1);
+    scheduleResume();
+  }, [goTo, scheduleResume]);
+
+  /* ── Autoplay — 5 second interval ── */
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (pausedRef.current) return;
+      setLabelVisible(false);
+      setVirtualIdx((v) => {
+        const next = v + 1;
+        virtualIdxRef.current = next;
+        return next;
+      });
+      setTimeout(() => setLabelVisible(true), 320);
+    }, 5000);
+    return () => clearInterval(id);
+  }, []); // mount-only — reads pausedRef via ref, uses functional updater
+
+  /* ── Hover pause/resume ── */
+  const onMouseEnter = useCallback(() => {
+    pausedRef.current = true;
+    clearTimeout(resumeTimerRef.current);
+  }, []);
+  const onMouseLeave = useCallback(() => {
+    scheduleResume();
+  }, [scheduleResume]);
+
+  /* ── Touch handlers ── */
+  const onTouchStart = useCallback((e) => {
+    pausedRef.current = true;
+    clearTimeout(resumeTimerRef.current);
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+    isDragging.current = true;
+  }, []);
+
+  const onTouchMove = useCallback((e) => {
+    if (!isDragging.current) return;
+    const dx = e.touches[0].clientX - touchStartX.current;
+    const dy = e.touches[0].clientY - touchStartY.current;
+    if (Math.abs(dy) > Math.abs(dx) + 5) {
+      isDragging.current = false;
+      return;
+    }
+    e.preventDefault();
+    if (trackRef.current) {
+      const base = -(virtualIdxRef.current * CARD_SLOT);
+      trackRef.current.style.transition = "none";
+      trackRef.current.style.transform = `translateX(calc(50% + ${base + dx}px - ${CARD_W / 2 + GAP / 2}px))`;
+    }
+  }, [CARD_SLOT, CARD_W, GAP]);
+
+  const onTouchEnd = useCallback((e) => {
+    if (!isDragging.current) return;
+    isDragging.current = false;
+
+    // Measure how far the track was dragged from its base position
+    let dx = 0;
+    if (trackRef.current) {
+      // Read current matrix transform to get the actual pixel offset applied
+      const matrix = new DOMMatrix(getComputedStyle(trackRef.current).transform);
+      const base = -(virtualIdxRef.current * CARD_SLOT) - (CARD_W / 2 + GAP / 2);
+      // reset managed style so React can take over again
+      trackRef.current.style.transition = "";
+      trackRef.current.style.transform = "";
+      // matrix.m41 is the X translation of the computed transform
+      // We reconstruct dx from the difference
+      const expectedX = -(virtualIdxRef.current * CARD_SLOT);
+      // approximate dx from matrix vs base calculation
+      dx = matrix.m41 - (-(virtualIdxRef.current * CARD_SLOT) + (CARD_W / 2 + GAP / 2) - (vw / 2));
+    }
+
+    const threshold = CARD_W * 0.22;
+    if (dx < -threshold) goTo(virtualIdxRef.current + 1);
+    else if (dx > threshold) goTo(virtualIdxRef.current - 1);
+    else goTo(virtualIdxRef.current);
+    scheduleResume();
+  }, [CARD_W, GAP, CARD_SLOT, vw, goTo, scheduleResume]);
+
+  /* ── Track translate ── */
+  const trackTranslate = -(virtualIdx * CARD_SLOT);
+  const trackTransform = `translateX(calc(50% + ${trackTranslate}px - ${CARD_W / 2 + GAP / 2}px))`;
+
+  /* ── Per-card style ── */
+  const cardStyle = (clonedIdx) => {
+    const diff = clonedIdx - virtualIdx;
+    const absDiff = Math.abs(diff);
+    const isActive = diff === 0;
+    const scale = isActive ? 1 : Math.max(SIDE_SCALE - (absDiff - 1) * 0.06, 0.45);
+    const opacity = isActive ? 1 : Math.max(SIDE_OPACITY - (absDiff - 1) * 0.12, 0.08);
+    const zIndex = isActive ? 10 : Math.max(10 - absDiff * 2, 0);
+    return {
+      width: CARD_W,
+      height: CARD_H,
+      transform: `scale(${scale})`,
+      opacity,
+      zIndex,
+      marginLeft: GAP / 2,
+      marginRight: GAP / 2,
+      transformOrigin: "center center",
+    };
   };
 
   return (
     <>
-      <style>{`
-        .indian-marble-section {
-          background-color: #fdfbf8;
-          padding: 100px 0 50px;
-          text-align: center;
-          overflow: hidden;
-        }
-        .indian-marble-section h2 {
-          font-size: 40px;
-          font-weight: 300;
-          margin-bottom: 10px;
-        }
+      <style>{css}</style>
+      <section
+        className="gc-root"
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+      >
+        {/* Header */}
+        <div className="gc-header">
 
-        .indian-marble-slider {
-          padding: 40px 0 20px;
-        }
-
-        /* Prevent slides spilling outside track */
-        .indian-marble-slider .slick-list {
-          overflow: hidden;
-        }
-
-        /* Dim & shrink side slides */
-        .indian-marble-slider .slick-slide {
-          transition: transform 0.5s ease, opacity 0.5s ease;
-          transform: scale(0.84);
-          opacity: 0.38;
-        }
-        .indian-marble-slider .slick-center {
-          transform: scale(1.08);
-          opacity: 1;
-        }
-
-        /* Image */
-        .indian-marble-img {
-          width: 100%;
-          height: 420px;
-          object-fit: cover;
-          border-radius: 24px;
-          box-shadow: 0 16px 48px rgba(0,0,0,0.12);
-          display: block;
-          user-select: none;
-          cursor: pointer;
-          transition: box-shadow 0.4s ease;
-        }
-        .indian-marble-slider .slick-center .indian-marble-img {
-          box-shadow: 0 24px 60px rgba(0,0,0,0.18);
-        }
-
-        /* Slide inner padding so border-radius isn't clipped */
-        .indian-marble-slide-inner {
-          padding: 25px 8px;
-        }
-
-        /* Label — only visible on center slide */
-        .indian-marble-label {
-          margin-top: 16px;
-          font-weight: 600;
-          font-size: 16px;
-          letter-spacing: 1.5px;
-          text-transform: uppercase;
-          opacity: 0;
-          transform: translateY(8px);
-          transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-        .indian-marble-slider .slick-center .indian-marble-label {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        /* Arrows + dots row */
-        .indian-marble-arrows-row {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          gap: 16px;
-          margin-top: 20px;
-        }
-        .indian-marble-arrow-btn {
-          width: 46px;
-          height: 46px;
-          border-radius: 50%;
-          background: white;
-          border: none;
-          cursor: pointer;
-          box-shadow: 0 6px 18px rgba(0,0,0,0.12);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 18px;
-          color: #555;
-          transition: box-shadow 0.2s ease, transform 0.2s ease;
-          flex-shrink: 0;
-        }
-        .indian-marble-arrow-btn:hover {
-          box-shadow: 0 10px 28px rgba(0,0,0,0.2);
-          transform: scale(1.08);
-        }
-
-        /* Dots */
-        .indian-marble-dots {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          gap: 8px;
-          padding: 0;
-          list-style: none;
-          margin: 0;
-          flex-wrap: wrap;
-        }
-        .indian-marble-dot-btn {
-          border: none;
-          padding: 0;
-          cursor: pointer;
-          border-radius: 50px;
-          transition: width 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease, outline 0.35s ease;
-          display: block;
-        }
-
-        /* View All button */
-        .indian-marble-view-all-btn {
-          margin-top: 36px;
-          padding: 14px 32px;
-          font-size: 17px;
-          border-radius: 8px;
-          border: 2px solid #ddd;
-          background: transparent;
-          color: #a45040;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          outline: none;
-        }
-        .indian-marble-view-all-btn:hover {
-          background: #a45040;
-          color: white;
-          border-color: #a45040;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-          .indian-marble-img { height: 320px; }
-          .indian-marble-section { padding: 80px 0 40px; }
-          .indian-marble-section h2 { font-size: 32px; }
-          .indian-marble-slider { padding: 0px 0 20px; }
-          .indian-marble-arrows-row { margin-top: 0px; }
-        }
-      `}</style>
-
-      <section className="indian-marble-section">
-        <p style={{ color: "#a45040", letterSpacing: "4px", fontWeight: "bold", fontSize: "13px" }}>
+           {/* <p style={{ color: "#a45040", letterSpacing: "4px", fontWeight: "bold", fontSize: "12px", marginBottom: "8px" }}>
           [ OUR PREMIUM SELECTION ]
         </p>
-        <h2>Indian Marble Collection</h2>
+        <h2>Indian Marble Collection</h2> */}
 
-        {/* Slider */}
-        <div
-          className="indian-marble-slider"
-          style={{ visibility: slickReady ? "visible" : "hidden" }}
-        >
-          <Slider ref={sliderRef} {...settings}>
-            {originalItems.map((item) => (
-              <div key={item.id}>
-                <div className="indian-marble-slide-inner">
-                  <img
-                    src={item.url}
-                    alt={item.name}
-                    className="indian-marble-img"
-                    draggable="false"
-                    onClick={() =>
-                      navigate(`/category/Indian_Marble?category=${encodeURIComponent(item.name.trim())}`)
-                    }
-                  />
-                  <div className="indian-marble-label">{item.name}</div>
-                </div>
-              </div>
-            ))}
-          </Slider>
+          <p className="gc-eyebrow">[ Our Premium Selection ]</p>
+          <h2 className="gc-title">Indian Marble Collection</h2>
         </div>
 
-        {/* Arrows + Dots */}
-        <div className="indian-marble-arrows-row">
-          <button
-            className="indian-marble-arrow-btn"
-            aria-label="Previous"
-            onClick={() => sliderRef.current?.slickPrev()}
+        {/* Carousel track */}
+        <div className="gc-track-wrapper">
+          <div
+            ref={trackRef}
+            className={`gc-track${noTransition ? " gc-no-transition" : ""}`}
+            style={{ transform: trackTransform }}
+            onTransitionEnd={handleTransitionEnd}
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
           >
-            ❮
-          </button>
-
-          <ul className="indian-marble-dots">
-            {originalItems.map((item, i) => {
-              const isActive = i === activeIndex;
+            {clonedItems.map((item, clonedIdx) => {
+              const diff = clonedIdx - virtualIdx;
+              const isActive = diff === 0;
               return (
-                <li key={item.id}>
-                  <button
-                    className="indian-marble-dot-btn"
-                    aria-label={`Go to ${item.name}`}
-                    onClick={() => sliderRef.current?.slickGoTo(i)}
-                    style={{
-                      width:         isActive ? "30px" : "12px",
-                      height:        "12px",
-                      background:    item.color,
-                      opacity:       isActive ? 1 : 0.45,
-                      outline:       isActive ? `2px solid ${item.color}` : "2px solid transparent",
-                      outlineOffset: "2px",
-                      boxShadow:     isActive ? `0 2px 10px ${item.color}88` : "none",
-                    }}
-                  />
-                </li>
+                <div
+                  key={`${item.id}-clone-${clonedIdx}`}
+                  className={`gc-card${isActive ? " gc-active" : ""}`}
+                  style={cardStyle(clonedIdx)}
+                  onClick={() => {
+
+                    navigate(`/category/Indian-Marble?category=${encodeURIComponent(item.name.trim())}`)
+                    pausedRef.current = true;
+                    goTo(virtualIdx + diff);
+                    scheduleResume();
+                  }}
+                >
+                  <div className="gc-card-inner">
+                    <GraniteImage url={item.url} name={item.name} color={item.color} />
+                  </div>
+                  {/* {isActive && <div className="gc-badge">✦</div>} */}
+                </div>
               );
             })}
-          </ul>
+          </div>
+        </div>
 
-          <button
-            className="indian-marble-arrow-btn"
-            aria-label="Next"
-            onClick={() => sliderRef.current?.slickNext()}
-          >
-            ❯
+        {/* Label */}
+        <div className={`gc-label${labelVisible ? " gc-label-visible" : ""}`}>
+          {originalItems[realIdx]?.name}
+        </div>
+
+        {/* Nav: arrow — ALL 13 colour dots — arrow */}
+        <div className="gc-nav">
+          <button className="gc-arrow" onClick={prev} aria-label="Previous">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M9 2L4 7L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+
+          <div className="gc-dots">
+            {originalItems.map((item, i) => (
+              <button
+                key={item.id}
+                className={`gc-dot${i === realIdx ? " gc-dot-active" : ""}`}
+                style={{ background: item.color }}
+                onClick={() => {
+                  pausedRef.current = true;
+                  // Jump via shortest path from current real position
+                  let delta = i - realIdx;
+                  if (delta > total / 2) delta -= total;
+                  if (delta < -total / 2) delta += total;
+                  goTo(virtualIdx + delta);
+                  scheduleResume();
+                }}
+                aria-label={item.name}
+                title={item.name}
+              />
+            ))}
+          </div>
+
+          <button className="gc-arrow" onClick={next} aria-label="Next">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M5 2L10 7L5 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
           </button>
         </div>
 
-        {/* View All */}
-        <div style={{ display: "flex", justifyContent: "center" }}>
+
+         <div style={{ display: "flex", justifyContent: "center" }}>
           <button
-            className="indian-marble-view-all-btn"
-            onClick={() => navigate("/category/Indian_Marble")}
+            className="marble-view-all-btn"
+            onClick={() => navigate("/category/Indian-Marble")}
           >
-            View All Marbles
+            View All Indian Marbles
           </button>
         </div>
       </section>
     </>
   );
-};
+}
 
-export default IndianMarbleCarousel;
+
+
+
+
+
+
+
+
+
