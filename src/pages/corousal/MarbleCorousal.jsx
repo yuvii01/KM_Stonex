@@ -368,7 +368,7 @@ export default function MarbleCarousel() {
         return next;
       });
       setTimeout(() => setLabelVisible(true), 320);
-    }, 5000);
+    }, 3000);
     return () => clearInterval(id);
   }, []); // mount-only — reads pausedRef via ref, uses functional updater
 

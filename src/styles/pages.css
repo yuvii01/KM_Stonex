@@ -579,6 +579,10 @@
   .project-image {
     height: 180px;
   }
+
+  .showroom-section {
+  padding: 50px 0;
+}
 }
 
 @media (max-width: 480px) {
@@ -622,11 +626,12 @@
 
 /* Showroom Section */
 .showroom-section {
-  padding: var(--spacing-3xl) 0;
+  padding: 50px 0;
 }
 
 .showroom-content {
   display: grid;
+  padding : 50px 0 ;
   grid-template-columns: 1fr 1fr;
   gap: var(--spacing-3xl);
   align-items: center;
@@ -1970,8 +1975,7 @@
 }
 
 /* .container-heading {
-  background-image: url('https://i.pinimg.com/736x/e1/a8/7e/e1a87e326df152aba5b3db8ab6bf091c.jpg');
-  background-size: cover;
+  ;
 } */
 
 /* Contact Benefits */
@@ -2346,6 +2350,12 @@
   color: #155724;
   border: 1px solid #c3e6cb;
 }
+
+/* .slick-slider{
+  display: block;
+  width: 100%;
+  table-layout: fixed !important; 
+} */
 
 .message.error {
   background-color: #f8d7da;
@@ -2812,3 +2822,5 @@
   border-color: #a45040;
   box-shadow: 0 4px 12px rgba(164, 80, 64, 0.25);
 }
+
+

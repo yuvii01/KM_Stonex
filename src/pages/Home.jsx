@@ -15,26 +15,10 @@ export default function Home() {
     const navigate = useNavigate();
 
   return (
-    <div className="page home-page">
+    <div className="rotate-on-load page home-page">
       {/* Hero Section */}
       <section className="hero">
-        
-        {/* <div className="hero-overlay"></div>
-        <div className="hero-content">
-          <h1>Premium Granite Supplier</h1>
-          <p className="hero-subtitle">Quality Stone Solutions for Your Dreams</p>
-          <p className="hero-description">
-            Welcome to KM Stonex - India's trusted granite supplier with 40+ years of excellence in premium imported granite, offering 600+ varieties of stones.
-          </p>
-          <div className="hero-buttons">
-            <Link to="/products" className="btn btn-primary">
-              Explore Products
-            </Link>
-            <Link to="/contact" className="btn btn-secondary">
-              Get Quote
-            </Link>
-          </div>
-        </div> */}
+
         <div className="hero-background">
           <div className="gradient-bg"></div>
         </div>
@@ -55,12 +39,6 @@ export default function Home() {
         <IndianMarbleCarousel />
       </section>
 
-
-      {/* <section>
-        <TilesCarousel />
-      </section> */}
-
-
         <section className="cta-section">
         <div className="container">
           <h2 className='container_h2'>Ready to Transform Your Space?</h2>
@@ -70,38 +48,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-
-      
-            {/* Why Choose Us */}
-      {/* <section className="why-choose-us">
-        <div className="container">
-          <h2>Why Choose KM Stonex?</h2>
-          <div className="features-grid">
-            <div className="feature-card">
-              <div className="feature-icon">⭐</div>
-              <h3>Premium Quality</h3>
-              <p>Sourced directly from quarries with strict quality control standards</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">🏆</div>
-              <h3>Expert Team</h3>
-              <p>40+ years of experience in stone industry with skilled professionals</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">💰</div>
-              <h3>Best Prices</h3>
-              <p>Direct supplier advantage allows us to offer competitive pricing</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">🚚</div>
-              <h3>Fast Delivery</h3>
-              <p>Quick processing and nationwide delivery with proper packaging</p>
-            </div>
-          </div>
-        </div>
-      </section> */}
-
-
 
       {/* Featured Products */}
       <section className="featured-products">

@@ -366,11 +366,11 @@ export default function GraniteCarousel() {
       setLabelVisible(false);
       setVirtualIdx((v) => {
         const next = v + 1;
-        virtualIdxRef.current = next;
+        virtualIdxRef.current = next;x
         return next;
       });
       setTimeout(() => setLabelVisible(true), 320);
-    }, 5000);
+    }, 3000);
     return () => clearInterval(id);
   }, []); // mount-only — reads pausedRef via ref, uses functional updater
 

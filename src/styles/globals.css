@@ -154,7 +154,7 @@ p {
   }
   
   .container {
-    padding: 0 var(--spacing-md);
+    padding: 20px var(--spacing-md);
   }
   
   h1 {
@@ -188,7 +188,7 @@ p {
   }
   
   .container {
-    padding: 0 var(--spacing-md);
+    padding: 20px var(--spacing-md);
   }
   
   h1 {
@@ -349,7 +349,7 @@ img {
   }
 
   .container {
-    padding: 0 var(--spacing-md);
+    padding: 20px var(--spacing-md);
   }
 
   .grid-2,

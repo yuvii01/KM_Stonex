@@ -7,7 +7,7 @@ import '../styles/pages.css';
 export default function GetQuote() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const graniteName = searchParams.get('stone') || 'Get the Best Stones ';
+  const graniteName = searchParams.get('stone') || 'KM Stonex';
   const graniteImage = searchParams.get('image') || 'http://petrosstone.com/wp-content/uploads/2021/06/Calacatta-Oro-Italian-Marble-for-Flooring.jpg';
 
   const [formData, setFormData] = useState({
@@ -33,8 +33,8 @@ export default function GetQuote() {
     const whatsappMessage =
       `New Quote Request\n\n` +
       `Name: ${data.name}\n` +
-      `Email: ${data.email}\n` +
-      `Phone: ${data.phone}\n` +
+      // `Email: ${data.email}\n` +
+      // `Phone: ${data.phone}\n` +
       `Granite: ${graniteName}\n\n` +
       `Requirements:\n${data.requirements}`;
 
@@ -108,40 +108,14 @@ export default function GetQuote() {
 
             <form className="quote-form" onSubmit={handleSubmit}>
               <div className="form-group">
-                <label htmlFor="name">Name *</label>
+                <label htmlFor="name">Name </label>
                 <input
                   type="text"
                   id="name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Enter your full name"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="email">Email Address </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Enter your email"
-                  
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="phone">Phone Number *</label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="Enter your phone number"
+                  placeholder="Enter your Name"
                   required
                 />
               </div>
@@ -170,7 +144,7 @@ export default function GetQuote() {
                 className="send-btn"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Opening WhatsApp...' : 'Send Quote Request via WhatsApp'}
+                {isSubmitting ? 'Opening WhatsApp...' : 'Send Quote Request'}
               </button>
             </form>
           </div>
