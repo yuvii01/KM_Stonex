@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom'; // Required for URL filtering
 import { GRANITE_TYPES } from '../../utils/constants';
 import '../../styles/pages.css';
+import SEOHead from '../../components/SEOHead';
+import { getBreadcrumbSchema } from '../../utils/seo';
 
 // 1. Updated Data with Category Column
 const CSV_PRODUCTS = [

@@ -3,6 +3,8 @@ import { useSearchParams, useNavigate } from 'react-router-dom'; // Required for
 
 import '../../styles/pages.css';
 import { GRANITE_TYPES } from '../../utils/constants';
+import SEOHead from '../../components/SEOHead';
+import { getBreadcrumbSchema } from '../../utils/seo';
 
 // 1. Updated Data with Category Column
 const CSV_PRODUCTS = [

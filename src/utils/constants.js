@@ -1,8 +1,8 @@
 // Company Information
 export const COMPANY_INFO = {
   name: 'KM Stonex',
-  description: 'Premium Stone Supplier in Kishangarh, Rajasthan',
-  tagline: 'Quality Stone for Every Project',
+  description: 'Premium Granite Supplier in Kishangarh, Rajasthan',
+  tagline: 'Quality Granite for Every Project',
   address: 'Kali Dungri, Khatoli, Kishangarh, Rajasthan 305801',
   phone: '9256901351',
   email: 'infokmstonex@gmail.com',

@@ -1,11 +1,18 @@
 import React from 'react';
 import { COMPANY_INFO } from '../utils/constants';
 import '../styles/pages.css';
+import SEOHead from '../components/SEOHead';
+import { getOrganizationSchema } from '../utils/seo';
 import CEOQuote from './CEOQuote';
 
 export default function About() {
   return (
-    <div className="page about-page">
+    <>
+      <SEOHead 
+        pageKey="about"
+        structured={getOrganizationSchema()}
+      />
+      <div className="page about-page">
       {/* Page Header */}
       <section className="about-header page-header">
         <div className="container">
@@ -229,6 +236,7 @@ export default function About() {
           </a>
         </div>
       </section> */}
-    </div>
+      </div>
+    </>
   );
 }

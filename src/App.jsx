@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -16,35 +17,37 @@ import Granite from './pages/categories/Granite';
 
 function App() {
   return (
-    <Router>
-      <div className="app">
-        <ScrollToTop />
-        <Header />
+    <HelmetProvider>
+      <Router>
+        <div className="app">
+          <ScrollToTop />
+          <Header />
 
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={<Home />} />
+          <main className="main-content">
+            <Routes>
+              <Route path="/" element={<Home />} />
 
-            {/* Categories */}
-            <Route path="/category/granite" element={<Granite />} />
-            <Route path="/category/Imported_Marble" element={<MarbleImported />} />
-            <Route path="/category/Indian_Marble" element={<MarbleIndian />} />
-            <Route path="/category/sandstone" element={<Sandstone />} />
+              {/* Categories */}
+              <Route path="/category/granite" element={<Granite />} />
+              <Route path="/category/Imported_Marble" element={<MarbleImported />} />
+              <Route path="/category/Indian_Marble" element={<MarbleIndian />} />
+              <Route path="/category/sandstone" element={<Sandstone />} />
 
-            {/* Other Pages */}
-            <Route path="/about" element={<About />} />
-            <Route path="/get-quote" element={<GetQuote />} />
+              {/* Other Pages */}
+              <Route path="/about" element={<About />} />
+              <Route path="/get-quote" element={<GetQuote />} />
 
-            {/* Optional (you already imported these, so including them makes sense) */}
+              {/* Optional (you already imported these, so including them makes sense) */}
 
-            {/* ✅ Catch-all route (must be LAST) */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </main>
+              {/* ✅ Catch-all route (must be LAST) */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
 
-        <Footer />
-      </div>
-    </Router>
+          <Footer />
+        </div>
+      </Router>
+    </HelmetProvider>
   );
 }
 

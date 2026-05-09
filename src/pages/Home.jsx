@@ -2,6 +2,8 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { COMPANY_INFO, GRANITE_TYPES, PROJECTS } from '../utils/constants';
 import '../styles/pages.css';
+import SEOHead from '../components/SEOHead';
+import { getOrganizationSchema, getLocalBusinessSchema } from '../utils/seo';
 
 import GraniteCarousel from './corousal/GraniteCorousal';
 import MarbleCarousel from './corousal/MarbleCorousal';
@@ -16,7 +18,18 @@ export default function Home() {
     const navigate = useNavigate();
 
   return (
-    <div className="rotate-on-load page home-page">
+    <>
+      <SEOHead 
+        pageKey="home"
+        structured={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            getOrganizationSchema(),
+            getLocalBusinessSchema()
+          ]
+        }}
+      />
+      <div className="rotate-on-load page home-page">
       {/* Hero Section */}
       <section className="hero">
 
@@ -190,6 +203,7 @@ export default function Home() {
 
       {/* Call to Action */}
       
-    </div>
+      </div>
+    </>
   );
 }

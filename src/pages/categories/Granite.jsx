@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom'; // Required for URL filtering
 import { GRANITE_TYPES } from '../../utils/constants';
 import '../../styles/pages.css';
+import SEOHead from '../../components/SEOHead';
+import { getProductSchema, getBreadcrumbSchema } from '../../utils/seo';
 
 // 1. Updated Data with Category Column
 const CSV_PRODUCTS = [
@@ -206,7 +208,15 @@ export default function Granite() {
   }, [filteredProducts]);
 
   return (
-    <div className="page products-page">
+    <>
+      <SEOHead 
+        pageKey="granite"
+        structured={getBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Granite', path: '/category/granite' }
+        ])}
+      />
+      <div className="page products-page">
       <section className="granite-header page-header">
         <div className="container container-heading">
           <h1>Our {categoryFilter !== 'All' ? categoryFilter : ''} Granite Collections</h1>
@@ -494,6 +504,7 @@ export default function Granite() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

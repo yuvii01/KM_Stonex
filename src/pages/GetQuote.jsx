@@ -3,8 +3,16 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { COMPANY_INFO, GRANITE_TYPES, PROJECTS } from '../utils/constants';
 import '../styles/pages.css';
+import SEOHead from '../components/SEOHead';
+import { getOrganizationSchema } from '../utils/seo';
 
 export default function GetQuote() {
+  const SEOHeadComponent = (
+    <SEOHead 
+      pageKey="getQuote"
+      structured={getOrganizationSchema()}
+    />
+  );
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const graniteName = searchParams.get('stone') || 'KM Stonex';
@@ -83,7 +91,9 @@ export default function GetQuote() {
   };
 
   return (
-    <div className="page get-quote-page">
+    <>
+      {SEOHeadComponent}
+      <div className="page get-quote-page">
       <section className="quote-header page-header">
         <div className="container">
           <h1>Get a Quote</h1>
@@ -224,8 +234,7 @@ export default function GetQuote() {
   </div>
 </section>
 
-
-
-    </div>
+      </div>
+    </>
   );
 }
