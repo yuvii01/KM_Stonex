@@ -101,7 +101,7 @@ export default function Sandstone() {
       <section className="filter-bar">
         <div className="filter-buttons-wrapper">
           <div className="filter-buttons-container">
-            {['All', 'Red' , 'Black', 'White','Brown', 'Pink', 'Beige', 'Yellow' , 'Green' , 'Grey' , 'Multicolor' ].map(cat => (
+            {['All', 'Red' , 'Black','Brown', 'Pink', 'Beige', 'Yellow' , 'Green' , 'Grey' , 'Multicolor' ].map(cat => (
               <button 
                 key={cat}
                 className={`filter-btn ${categoryFilter === cat ? 'active' : ''}`}

@@ -7,6 +7,7 @@ import GraniteCarousel from './corousal/GraniteCorousal';
 import MarbleCarousel from './corousal/MarbleCorousal';
 import TilesCarousel from './corousal/IndianMarbleCorousal';
 import IndianMarbleCarousel from './corousal/IndianMarbleCorousal';
+import SandStoneCarousel from './corousal/SandStoneCorousal';
 
 export default function Home() {
   const styles = {
@@ -39,6 +40,9 @@ export default function Home() {
         <IndianMarbleCarousel />
       </section>
 
+    <section>
+        <SandStoneCarousel />
+      </section>
         <section className="cta-section">
         <div className="container">
           <h2 className='container_h2'>Ready to Transform Your Space?</h2>
