@@ -1,32 +1,27 @@
 {
-  "name": "kmstonex",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "name": "km_stonex",
+  "version": "1.0.0",
+  "description": "KM Stonex - Fullstack Application",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "dev": "concurrently -n \"backend,frontend\" -c \"blue,green\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install"
   },
-  "dependencies": {
-    "axios": "^1.15.2",
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5",
-    "react-helmet-async": "^3.0.0",
-    "react-router-dom": "^7.14.2",
-    "react-slick": "^0.31.0",
-    "slick-carousel": "^1.8.1"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuvii01/KM_Stonex.git"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/yuvii01/KM_Stonex/issues"
+  },
+  "homepage": "https://github.com/yuvii01/KM_Stonex#readme",
   "devDependencies": {
-    "@eslint/js": "^9.39.4",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.1",
-    "eslint": "^9.39.4",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.2",
-    "globals": "^17.5.0",
-    "vite": "^8.0.9"
+    "concurrently": "^10.0.6"
   }
 }

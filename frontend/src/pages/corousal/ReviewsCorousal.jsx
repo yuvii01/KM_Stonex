@@ -1,0 +1,600 @@
+import React, { useState, useRef, useCallback, useEffect } from "react";
+
+const originalItems = [
+  {
+    name: "Rahul Sharma",
+    role: "Lead Architect, DesignScape (Jaipur)",
+    date: "2 weeks ago",
+    rating: 5,
+    text: "KM Stonex provided us with the most exquisite Makrana marble for our luxury villa project in Jaipur. The veining was pristine, and their attention to detail during delivery was unmatched.",
+    initials: "RS",
+    bg: "linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%)",
+    color: "#333",
+    avatar: "https://i.pravatar.cc/150?img=11"
+  },
+  {
+    name: "Anjali Desai",
+    role: "Homeowner (Udaipur)",
+    date: "1 month ago",
+    rating: 5,
+    text: "Humne apne naye ghar ke kitchen countertops ke liye KM Stonex se Black Galaxy granite liya tha. Quality sach me lajawab hai aur fitting ke baad kitchen ekdum luxury lag raha hai. Kishangarh me inse behtar rate aur service kahi nahi mili!",
+    initials: "AD",
+    bg: "linear-gradient(135deg, #1a1a1a 0%, #333 100%)",
+    color: "#fff",
+    avatar: "https://i.pravatar.cc/150?img=5"
+  },
+  {
+    name: "Vikram Singh",
+    role: "Interior Designer (New Delhi)",
+    date: "2 months ago",
+    rating: 5,
+    text: "I've sourced granite and marble from dozens of suppliers across India, but KM Stonex is on another level. Flawless mirror polish and exceptional durability. My clients were thrilled with the finish.",
+    initials: "VS",
+    bg: "linear-gradient(135deg, #f6d365 0%, #fda085 100%)",
+    color: "#fff",
+    avatar: "https://i.pravatar.cc/150?img=15"
+  },
+  {
+    name: "Rajesh Kumar",
+    role: "Custom Home Builder (Ajmer)",
+    date: "3 months ago",
+    rating: 5,
+    text: "Bhaiya KM Stonex ka kaam sach me bahut professional hai. Humne farmhouse project ke liye Italian Statuario aur sandstone order kiya tha, exact time pe delivery hui aur ek bhi slab damaged nahi tha. Material bilkul premium grade hai!",
+    initials: "RK",
+    bg: "linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)",
+    color: "#333",
+    avatar: "https://i.pravatar.cc/150?img=13"
+  },
+  {
+    name: "Neha Gupta",
+    role: "Boutique Resort Owner (Udaipur)",
+    date: "4 months ago",
+    rating: 5,
+    text: "We used their imported Onyx for our boutique resort's backlit reception desk. The translucency and depth are breathtaking. It's the first thing guests compliment when they walk in.",
+    initials: "NG",
+    bg: "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)",
+    color: "#fff",
+    avatar: "https://i.pravatar.cc/150?img=9"
+  },
+  {
+    name: "Amit Patel",
+    role: "Commercial Developer (Ahmedabad)",
+    date: "5 months ago",
+    rating: 5,
+    text: "Hamare commercial complex ke poore facade aur outdoor paving ke liye inhone Kandla Grey sandstone supply kiya. Finishing aur thickness calibration bilkul accurate thi. Great dealing with KM Stonex team!",
+    initials: "AP",
+    bg: "linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)",
+    color: "#333",
+    avatar: "https://i.pravatar.cc/150?img=8"
+  },
+  {
+    name: "Pooja Choudhary",
+    role: "Villa Owner (Gurugram)",
+    date: "6 months ago",
+    rating: 5,
+    text: "Ghar ke mandir aur living area ke liye Makrana white marble chahiye tha. Warehouse me itna bada stock tha ki selection bohot aasan ho gaya. Pure natural stone without any artificial coloring, superb experience!",
+    initials: "PC",
+    bg: "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)",
+    color: "#333",
+    avatar: "https://i.pravatar.cc/150?img=20"
+  },
+  {
+    name: "David Miller",
+    role: "International Sourcing Lead (Dubai)",
+    date: "7 months ago",
+    rating: 5,
+    text: "Reliability is everything in export shipments. KM Stonex delivered sea-worthy fumigated wooden crates of South Indian Granite to Dubai without a single chip. Outstanding quality control.",
+    initials: "DM",
+    bg: "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)",
+    color: "#333",
+    avatar: "https://i.pravatar.cc/150?img=33"
+  }
+];
+
+/* --- Styles --- */
+const css = `
+  .rev-root {
+    --bg-color: #fbfaf8;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666;
+    --accent-gold: #c8a97e;
+    --card-bg: #ffffff;
+    
+    font-family: var(--font-body, 'Manrope', sans-serif);
+    width: 100%;
+    padding: 100px 0 120px;
+    background: var(--bg-color);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .rev-bg-blob-1 {
+    position: absolute;
+    top: -10%;
+    left: -5%;
+    width: 40vw;
+    height: 40vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,126,0.06) 0%, rgba(251,250,248,0) 70%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  .rev-bg-blob-2 {
+    position: absolute;
+    bottom: -10%;
+    right: -5%;
+    width: 30vw;
+    height: 30vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,0,0,0.03) 0%, rgba(251,250,248,0) 70%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .rev-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .rev-header {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 0 20px;
+  }
+  
+  .rev-eyebrow {
+    font-family: var(--font-body, 'Manrope', sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  
+  .rev-eyebrow::before, .rev-eyebrow::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--accent-gold);
+    opacity: 0.5;
+  }
+  
+  .rev-title {
+    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  
+  .rev-google-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    background: #fff;
+    padding: 10px 20px;
+    border-radius: 50px;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .rev-google-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+
+  .rev-subtitle {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* Carousel Track */
+  .rev-track-container {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    perspective: 2000px;
+    transform-style: preserve-3d;
+  }
+
+  /* Cards */
+  .rev-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(320px, 85vw, 450px);
+    height: 380px;
+    border-radius: 24px;
+    background: var(--card-bg);
+    padding: 45px 40px 40px 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.03);
+    will-change: transform, opacity;
+  }
+
+  .rev-card::before {
+    content: '"';
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-size: 140px;
+    color: rgba(200,169,126,0.12);
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.5s ease;
+  }
+  
+  .rev-card:hover::before {
+    color: rgba(200,169,126,0.25);
+  }
+
+  .rev-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+  
+  .rev-star {
+    color: #fbbc04;
+    font-size: 20px;
+  }
+
+  .rev-text {
+    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-size: clamp(19px, 2.2vw, 22px);
+    line-height: 1.55;
+    color: var(--text-primary);
+    font-style: italic;
+    margin-bottom: 30px;
+    flex-grow: 1;
+    position: relative;
+    z-index: 2;
+  }
+
+  .rev-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .rev-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+
+  .rev-avatar-fallback {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 20px;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+
+  .rev-author-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rev-author-name {
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .rev-author-role {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+  
+  .rev-date {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    font-size: 13px;
+    color: #a0a0a0;
+    font-weight: 400;
+  }
+
+  /* Controls */
+  .rev-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    color: var(--text-primary);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+    z-index: 20;
+  }
+  
+  .rev-btn.prev {
+    left: 20px;
+  }
+  
+  .rev-btn.next {
+    right: 20px;
+  }
+
+  .rev-btn:hover {
+    background: var(--text-primary);
+    color: #fff;
+    border-color: var(--text-primary);
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  }
+  
+  .rev-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s ease;
+  }
+
+  .rev-btn.prev:hover svg {
+    transform: translateX(-3px);
+  }
+  
+  .rev-btn.next:hover svg {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 768px) {
+    .rev-track-container {
+      height: 430px;
+      margin-bottom: 55px;
+    }
+    .rev-card {
+      width: clamp(280px, 88vw, 420px);
+      padding: 32px 22px 28px 22px;
+      height: 390px;
+    }
+    .rev-btn {
+      width: 46px;
+      height: 46px;
+      top: auto;
+      bottom: -48px;
+      transform: none;
+    }
+    .rev-btn.prev {
+      left: calc(50% - 54px);
+    }
+    .rev-btn.next {
+      right: calc(50% - 54px);
+    }
+    .rev-btn:hover {
+      transform: scale(1.08);
+    }
+    .rev-date {
+      bottom: 25px;
+      right: 22px;
+    }
+    .rev-card::before {
+      font-size: 90px;
+      top: 10px;
+      right: 18px;
+    }
+    .rev-title {
+      font-size: 32px;
+    }
+  }
+`;
+
+function GoogleIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05" />
+      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+    </svg>
+  );
+}
+
+export default function ReviewsCorousal() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const total = originalItems.length;
+  const autoPlayRef = useRef(null);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const next = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % total);
+  }, [total]);
+
+  const prev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  }, [total]);
+
+  const goTo = (index) => {
+    setActiveIndex(index);
+  };
+
+  useEffect(() => {
+    autoPlayRef.current = setInterval(next, 3000);
+    return () => clearInterval(autoPlayRef.current);
+  }, [next]);
+
+  const handleMouseEnter = () => clearInterval(autoPlayRef.current);
+  const handleMouseLeave = () => {
+    autoPlayRef.current = setInterval(next, 3000);
+  };
+
+  return (
+    <section className="rev-root">
+      <style>{css}</style>
+
+      <div className="rev-bg-blob-1"></div>
+      <div className="rev-bg-blob-2"></div>
+
+      <div className="rev-container" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+        <div className="rev-header">
+          <p className="rev-eyebrow">Excellence Recognized</p>
+          <h2 className="rev-title">Client Testimonials</h2>
+
+          <div className="rev-google-badge">
+            <GoogleIcon />
+            <span style={{ fontSize: "16px", fontWeight: 600, color: "var(--text-primary)" }}>Google reviews</span>
+            <span style={{ fontSize: "15px", color: "var(--text-secondary)", marginLeft: "4px" }}>4.9 ★ · 154 reviews</span>
+          </div>
+
+          <p className="rev-subtitle">
+            Discover what architects, designers, and homeowners have to say about their experience with KM Stonex's premium natural stone collection.
+          </p>
+        </div>
+
+        <div className="rev-track-container">
+          <button className="rev-btn prev" onClick={prev} aria-label="Previous">
+            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          {originalItems.map((item, index) => {
+            let diff = index - activeIndex;
+
+            // Handle infinite wrap-around visually
+            if (diff > total / 2) diff -= total;
+            if (diff < -total / 2) diff += total;
+
+            const isActive = diff === 0;
+            const isPrev = diff === -1;
+            const isNext = diff === 1;
+
+            let translateX = 0;
+            let translateZ = 0;
+            let rotateY = 0;
+            let opacity = 0;
+            let zIndex = 0;
+
+            // Desktop 3D Coverflow logic
+            if (!isMobile) {
+              if (isActive) {
+                translateX = 0; translateZ = 50; rotateY = 0; opacity = 1; zIndex = 10;
+              } else if (isPrev) {
+                translateX = -60; translateZ = -100; rotateY = 15; opacity = 0.6; zIndex = 5;
+              } else if (isNext) {
+                translateX = 60; translateZ = -100; rotateY = -15; opacity = 0.6; zIndex = 5;
+              } else if (diff === -2) {
+                translateX = -100; translateZ = -250; rotateY = 25; opacity = 0.2; zIndex = 3;
+              } else if (diff === 2) {
+                translateX = 100; translateZ = -250; rotateY = -25; opacity = 0.2; zIndex = 3;
+              } else {
+                translateX = diff > 0 ? 120 : -120; translateZ = -400; opacity = 0; zIndex = 1;
+              }
+            }
+            // Mobile simplified logic
+            else {
+              if (isActive) {
+                translateX = 0; translateZ = 0; rotateY = 0; opacity = 1; zIndex = 10;
+              } else if (isPrev) {
+                translateX = -85; translateZ = -100; rotateY = 10; opacity = 0.3; zIndex = 5;
+              } else if (isNext) {
+                translateX = 85; translateZ = -100; rotateY = -10; opacity = 0.3; zIndex = 5;
+              } else {
+                opacity = 0;
+              }
+            }
+
+            return (
+              <div
+                key={index}
+                className="rev-card"
+                onClick={() => !isActive && goTo(index)}
+                style={{
+                  transform: `translate(-50%, -50%) translateX(${translateX}%) translateZ(${translateZ}px) rotateY(${rotateY}deg)`,
+                  opacity,
+                  zIndex,
+                  pointerEvents: opacity === 0 ? 'none' : 'auto'
+                }}
+              >
+                <div>
+                  <div className="rev-stars">
+                    {[...Array(item.rating)].map((_, i) => (
+                      <span key={i} className="rev-star">★</span>
+                    ))}
+                  </div>
+                  <p className="rev-text">"{item.text}"</p>
+                </div>
+
+                <div className="rev-author">
+                  {item.avatar ? (
+                    <img src={item.avatar} alt={item.name} className="rev-avatar" />
+                  ) : (
+                    <div className="rev-avatar-fallback" style={{ background: item.bg, color: item.color }}>
+                      {item.initials}
+                    </div>
+                  )}
+                  <div className="rev-author-info">
+                    <span className="rev-author-name">{item.name}</span>
+                    <span className="rev-author-role">{item.role}</span>
+                  </div>
+                </div>
+                <span className="rev-date">{item.date}</span>
+              </div>
+            );
+          })}
+          <button className="rev-btn next" onClick={next} aria-label="Next">
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
