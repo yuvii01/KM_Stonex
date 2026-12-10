@@ -1,0 +1,446 @@
+.royal-page {
+  background-color: #050505;
+  color: #fff;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  overflow-x: clip;
+}
+
+/* Preloader (Typing Effect) */
+.royal-preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #050505;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.royal-preloader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.preloader-firm-badge {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(0.9rem, 2vw, 1.25rem);
+  letter-spacing: 6px;
+  color: #d4af37;
+  text-transform: uppercase;
+  font-weight: 500;
+  animation: preloader-fade 1s ease-out forwards;
+}
+
+.preloader-product-tagline {
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: clamp(0.75rem, 1.6vw, 0.95rem);
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  font-weight: 300;
+  animation: preloader-fade 1s ease-out forwards;
+}
+
+@keyframes preloader-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.royal-preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+
+
+/* 2. Premium Light Sweep */
+.loader-fade-2 {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 2rem;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, #333 30%, #d4af37 50%, #333 70%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: light-sweep 1s linear forwards;
+}
+
+@keyframes light-sweep {
+  0% {
+    background-position: -200% center;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    background-position: 200% center;
+    opacity: 0;
+  }
+}
+
+
+
+
+/* Carousel Section */
+.royal-carousel-section {
+  width: 100%;
+  height: 100dvh;
+}
+
+.royal-slide {
+  position: relative;
+  height: 100dvh;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+}
+
+.royal-slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.royal-slide-content {
+  position: absolute;
+  top: 60%;
+  transform: translateY(-50%);
+  width: 100%;
+  left: 0;
+  z-index: 2;
+  text-align: center;
+  padding: 20px;
+}
+
+.royal-slide-content h2 {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.btn-view-product {
+  background-color: transparent;
+  color: #fff;
+  /* Add more padding to top than bottom to make text appear lower */
+  padding: 18px 40px 12px 40px;
+  font-size: 1.1rem;
+  border: 1px solid white;
+  cursor: pointer;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+
+.btn-view-product:hover {
+  background-color: #d4af37;
+  color: #000;
+}
+
+@keyframes textMoveUp {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slick-active .royal-slide-content p {
+  opacity: 0;
+  animation: textMoveUp 1s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+.slick-active .royal-slide-content h2 {
+  opacity: 0;
+  animation: textMoveUp 1s ease-out forwards;
+  animation-delay: 0.6s;
+}
+
+.slick-active .royal-slide-content .btn-view-product {
+  opacity: 0;
+  animation: textMoveUp 1s ease-out forwards;
+  animation-delay: 0.9s;
+}
+
+/* Slick Customization */
+.slick-dots li button:before {
+  color: #fff !important;
+  font-size: 14px !important;
+  opacity: 0.5 !important;
+}
+
+.slick-dots li.slick-active button:before {
+  color: #e32d36 !important;
+  opacity: 1 !important;
+}
+
+.slick-dots {
+  bottom: 25px !important;
+}
+
+
+/* Stone Types Alternating Section */
+.royal-stone-types {
+  padding: 100px 20px;
+  background-color: #050505;
+}
+
+.royal-section-title {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  text-align: center;
+  font-size: 2.5rem;
+  color: #d4af37;
+  font-weight: 500;
+  margin-bottom: 80px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.stone-type-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 100px auto;
+  gap: 60px;
+}
+
+.stone-type-row:last-child {
+  margin-bottom: 0;
+}
+
+.stone-type-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.stone-image-slider {
+  flex: 1 1 550px;
+  width: 100%;
+  max-width: 550px;
+  height: 450px;
+  border-radius: 8px;
+}
+
+.stone-image-slider .slick-slider, 
+.stone-image-slider .slick-list,
+.stone-image-slider .slick-track {
+  height: 100%;
+  border-radius: 8px;
+  touch-action: pan-y;
+}
+
+.stone-slide-item {
+  height: 450px !important;
+  overflow: hidden;
+  border-radius: 8px;
+  outline: none;
+}
+
+.stone-slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.5s ease;
+}
+
+.stone-type-row:hover .stone-slide-item img {
+  transform: scale(1.05);
+}
+
+.stone-info {
+  flex: 1 1 400px;
+  padding: 20px;
+}
+
+.stone-info h3 {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 2.5rem;
+  color: #fff;
+  font-weight: 500;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.stone-info p {
+  font-size: 1.1rem;
+  color: #a0a0a0;
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 30px;
+}
+
+.btn-view-collection {
+  background-color: transparent;
+  color: #fff;
+  padding: 12px 30px;
+  font-size: 1rem;
+  border: 1px solid #d4af37;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+
+.btn-view-collection:hover {
+  background-color: #d4af37;
+  color: #000;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .stone-type-row {
+    gap: 40px;
+  }
+
+  .stone-image-slider {
+    flex: 1 1 450px;
+    height: 350px;
+  }
+
+  .stone-slide-item {
+    height: 350px !important;
+  }
+
+  .stone-info {
+    flex: 1 1 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .royal-stone-types {
+    padding: 60px 20px;
+  }
+
+  .royal-section-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+
+  .stone-type-row,
+  .stone-type-row.reverse {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stone-info {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stone-info h3 {
+    font-size: 2rem;
+  }
+
+  .stone-info p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .btn-view-collection {
+    margin: 0 auto;
+  }
+
+  .stone-image-slider {
+    width: 100%;
+    max-width: 100%;
+    height: 300px;
+  }
+
+  .stone-slide-item {
+    height: 300px !important;
+  }
+
+
+
+  .loader-fade-2 {
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .royal-stone-types {
+    padding: 40px 20px;
+  }
+
+  .royal-section-title {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+  }
+
+  .stone-type-row,
+  .stone-type-row.reverse {
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .stone-image-slider {
+    width: 100%;
+    height: 250px;
+  }
+
+  .stone-slide-item {
+    height: 250px !important;
+  }
+
+
+
+  .royal-slide-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn-view-product {
+    padding: 12px 20px 8px;
+    font-size: 0.9rem;
+  }
+
+  .loader-fade-2 {
+    font-size: 1rem;
+    letter-spacing: 3px;
+  }
+}
