@@ -36,11 +36,7 @@ export default function FAQ() {
       <div className="faq-container">
         <div className="faq-header">
           <h2 className="faq-title">Frequently Asked Questions</h2>
-<<<<<<< HEAD
-          <p className="faq-subtitle">Expert insights on choosing, maintaining, and understanding premium natural stones.</p>
-=======
           <p className="faq-subtitle">Expert Insights on Choosing, Installing, and Maintaining Premium Natural Stones.</p>
->>>>>>> 4e19b935abe1185f8a8746a9aceae8c45a7ddf67
         </div>
         
         <div className="faq-accordion">
@@ -54,10 +50,6 @@ export default function FAQ() {
               >
                 <div className="faq-question-container">
                   <h3 className="faq-question">{faq.question}</h3>
-<<<<<<< HEAD
-                  <span className="faq-icon">
-                    {isActive ? '−' : '+'}
-=======
                   <span className={`faq-icon ${isActive ? 'open' : ''}`}>
                     <svg
                       width="16"
@@ -75,7 +67,6 @@ export default function FAQ() {
                     >
                       <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
->>>>>>> 4e19b935abe1185f8a8746a9aceae8c45a7ddf67
                   </span>
                 </div>
                 <div 
