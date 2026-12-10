@@ -28,50 +28,50 @@ const RoyalGemStones = () => {
   const carouselItems = [
     {
       subtitle: "Back Panel",
-      title: "THE WHISPERS OF SOPHISTICATION",
+      title: "WHISPERS OF SOPHISTICATION",
       image: "https://i.pinimg.com/736x/79/d7/f9/79d7f9b997fe48ff5cc92532e2bc8811.jpg"
-    },
-    {
-      subtitle: "Wash Basin",
-      title: "A TOUCH OF ELEGANCE",
-      image: "https://i.pinimg.com/1200x/78/68/8b/78688bb5a28888d87cfa8c03d0c065ca.jpg"
     },
     {
       subtitle: "Table Top",
       title: "CENTERPIECE OF LUXURY",
-      image: "https://i.pinimg.com/736x/68/84/b8/6884b808b96bd2ce7cd0ae904d502dbe.jpg"
+      image: "/gemstones/hero/table_top_hero.jpg"
+    },
+    {
+      subtitle: "Wash Basin",
+      title: "SCULPTED SANCTUARY OF ELEGANCE",
+      image: "/gemstones/hero/wash_basin_hero.jpg"
     }
   ];
 
   const stoneCategories = [
     {
       name: "AGATE",
-      description: "Discover the mesmerizing banding and translucent beauty of natural Agate. Perfect for creating a dramatic and luxurious statement piece in any space.",
+      description: "Translucent semi-precious agate slabs featuring mesmerizing concentric banding, ideal for opulent backlit walls and luxury countertops.",
       images: gemstoneImages['agate'] || []
     },
     {
       name: "QUARTZ",
-      description: "Experience the unparalleled clarity and brilliance of Quartz. A timeless choice that blends durability with an ethereal aesthetic.",
+      description: "Resilient natural and engineered quartz slabs blending luminous clarity with high-performance scratch and heat resistance.",
       images: gemstoneImages['quartz'] || []
     },
     {
       name: "GEMSTONE",
-      description: "Indulge in the vibrant colors and rare allure of our Gemstone collection. Crafted for those who appreciate the extraordinary.",
+      description: "Exquisite rare minerals including Malachite, Lapis Lazuli, and Tiger's Eye, hand-assembled into ultra-luxury architectural surfaces.",
       images: gemstoneImages['gemstone'] || []
     },
     {
       name: "SHELLSTONE",
-      description: "Bring the delicate textures of the ocean into your interiors. Shellstone offers a unique, organic feel with a touch of pearlescent shine.",
+      description: "Organic pearlescent surfaces crafted from natural mother-of-pearl and ocean shells for serene coastal luxury aesthetics.",
       images: gemstoneImages['shellstone'] || []
     },
     {
       name: "FOSSIL",
-      description: "Own a piece of history with our Fossil stones. These incredible natural formations add a captivating historical depth to any design.",
+      description: "Authentic prehistoric fossil stone slabs preserving ancient marine life in dramatic, museum-grade architectural centerpieces.",
       images: gemstoneImages['fossil'] || []
     },
     {
       name: "JASPER",
-      description: "Admire the rich, earthy tones and intricate patterns of Jasper. A grounding stone that brings warmth and sophisticated character.",
+      description: "Dense, earthy chalcedony slabs showcasing rich natural pigmentation and complex mineral patterns for grounding luxury interiors.",
       images: gemstoneImages['jasper'] || []
     }
   ];
@@ -131,13 +131,19 @@ const RoyalGemStones = () => {
   return (
     <div className="royal-page page">
       <SEOHead
-        pageKey="home"
-        title="Royal Gem Stones | Luxury Collection"
+        pageKey="royal"
+        title="Royal Gem Surfaces | Precious & Semi-Precious Stone Slabs"
+        description="Experience the pinnacle of luxury with Royal Gem Surfaces. Exclusive collections of rare precious and semi-precious stone slabs, backlit surfaces, table tops, and architectural masterpieces."
+        keywords="Royal Gem Surfaces, precious stone slabs, semi precious stone slabs, luxury agate slabs, backlit gemstone surfaces, Kishangarh stone luxury, quartz surfaces"
       />
 
       {/* Fullscreen Preloader */}
       <div className={`royal-preloader ${!loading ? 'hidden' : ''}`}>
-        <div className="loader-fade-2">ROYAL GEM STONES</div>
+        <div className="royal-preloader-content">
+          <span className="preloader-firm-badge">ROYAL GEM SURFACES</span>
+          <div className="loader-fade-2">ENTERING THE REALM OF LUXURY</div>
+          <span className="preloader-product-tagline">Precious &amp; Semi-Precious Stone Slabs</span>
+        </div>
       </div>
 
       {/* Large Carousel */}

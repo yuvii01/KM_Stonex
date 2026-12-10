@@ -1,87 +1,109 @@
 /* Header Styles */
 .header {
-  background-color: rgba(0, 0, 0, 0.35);
+  background-color: rgb(0 0 0 / 30%);
+  ;
   box-shadow: var(--shadow-sm);
   position: fixed;
   top: 0;
   z-index: 100;
   width: 100%;
-  padding: 12px 0;
-  font-size: 16px;
+  font-weight: 100;
+  padding: 20px 0;
+  font-size: 19px;
   color: white;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.3s ease;
 }
 
 .header.scrolled {
   background-color: var(--color-white);
   color: black;
-  padding: 8px 0;
   box-shadow: var(--shadow-md);
 }
 
 .header.royal-theme {
   background-color: rgba(5, 5, 5, 0.5) !important;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
   color: #fff !important;
   box-shadow: none !important;
+}
+
+/* Black Stone Background Header for Blog Detail View */
+.header.black-stone-header {
+  background: linear-gradient(rgba(10, 10, 12, 0.82), rgba(12, 13, 16, 0.90)), url('/indian_marble_images/Black Forest.jpg') center/cover no-repeat !important;
+  background-color: #0b0c0e !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.header.black-stone-header .nav-link {
+  color: #ffffff !important;
+}
+
+.header.black-stone-header .nav-link:hover {
+  color: var(--color-primary, #d4af37) !important;
+}
+
+.header.black-stone-header .search-bar-container {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+.header.black-stone-header .search-bar-input {
+  color: #ffffff !important;
+}
+
+.header.black-stone-header .search-bar-input::placeholder {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.header.black-stone-header .camera-icon,
+.header.black-stone-header .mic-icon {
+  color: #ffffff !important;
+}
+
+.header.black-stone-header .dropdown-toggle {
+  color: #ffffff !important;
 }
 
 .header-container {
   width: 100%;
   margin: 0 auto;
-  padding-inline: 32px;
+  padding-inline: 30px;
   display: flex;
-  font-size: 16px;
+  font-size: 17px;
   justify-content: space-between;
   align-items: center;
-  height: 94px;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  height: 85px;
+  transition: all 0.3s ease;
 }
 
-.header.scrolled .header-container {
-  height: 78px;
-}
-
-@media (max-width: 1200px) {
+@media (max-width:1200px) {
   .header-container {
-    padding-inline: 24px;
-  }
-}
-
-@media (max-width: 1024px) {
-  .header {
-    padding: 8px 0;
-  }
-  .header-container {
-    height: 78px;
-    padding-inline: 20px;
-  }
-  .header.scrolled .header-container {
-    height: 70px;
+    padding-inline: 25px;
   }
 }
 
 @media (max-width: 768px) {
   .header {
-    padding: 6px 0;
+    padding: 10px 0;
   }
+
   .header-container {
     padding-inline: 16px;
-    height: 70px;
-  }
-  .header.scrolled .header-container {
-    height: 64px;
+    height: 72px;
   }
 }
 
 @media (max-width: 480px) {
+  .header {
+    padding: 8px 0;
+  }
+
   .header-container {
     padding-inline: 12px;
-    height: 62px;
-  }
-  .header.scrolled .header-container {
-    height: 58px;
+    height: 64px;
   }
 }
 
@@ -94,62 +116,15 @@
   text-decoration: none;
 }
 
-.logo-div {
-  overflow: visible !important;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
 .logo-img {
-  height: 84px;
+  margin-block: -20px;
+  height: 101px;
+  transform: scale(1.05);
+  /* main size control */
   width: auto;
-  max-width: 240px;
-  object-fit: contain;
+  /* object-fit: contain; */
   display: block;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
-}
-
-.header.scrolled .logo-img {
-  height: 68px;
-  max-width: 200px;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.08));
-}
-
-@media (max-width: 1024px) {
-  .logo-img {
-    height: 68px;
-    max-width: 190px;
-  }
-  .header.scrolled .logo-img {
-    height: 58px;
-    max-width: 170px;
-  }
-}
-
-@media (max-width: 768px) {
-  .logo-img {
-    height: 58px;
-    max-width: 165px;
-    margin-block: 0;
-  }
-  .header.scrolled .logo-img {
-    height: 52px;
-    max-width: 145px;
-  }
-}
-
-@media (max-width: 480px) {
-  .logo-img {
-    height: 48px;
-    max-width: 135px;
-  }
-  .header.scrolled .logo-img {
-    height: 44px;
-    max-width: 125px;
-  }
+  transition: transform 0.2s ease;
 }
 
 .logo-main-img {
@@ -277,6 +252,7 @@
   color: #5f6368;
 }
 
+.mic-icon-container,
 .camera-icon-container {
   background-color: rgba(255, 255, 255, 0.3);
   border-radius: 50%;
@@ -288,11 +264,32 @@
   transition: all 0.3s ease;
 }
 
+.mic-icon-container {
+  margin-right: 6px;
+}
+
+.mic-icon-container.listening {
+  background-color: #d92e2e !important;
+  animation: micPulse 1.2s infinite ease-in-out;
+}
+
+.mic-icon-container.listening .mic-icon {
+  color: #ffffff !important;
+}
+
+@keyframes micPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 46, 46, 0.6); }
+  50% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(217, 46, 46, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 46, 46, 0); }
+}
+
+.header.scrolled .mic-icon-container,
 .header.scrolled .camera-icon-container {
   background-color: white;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
+.mic-icon,
 .camera-icon {
   width: 16px;
   height: 16px;
@@ -300,6 +297,7 @@
   transition: color 0.3s ease;
 }
 
+.header.scrolled .mic-icon,
 .header.scrolled .camera-icon {
   color: #5f6368;
 }
@@ -308,7 +306,7 @@
   display: none;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .search-bar-container:not(.mobile-search-bar) {
     display: none;
     /* Hide desktop search bar on small mobile */
@@ -333,11 +331,13 @@
     color: #5f6368;
   }
 
+  .mobile-search-bar .mic-icon-container,
   .mobile-search-bar .camera-icon-container {
     background-color: white;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   }
 
+  .mobile-search-bar .mic-icon,
   .mobile-search-bar .camera-icon {
     color: #5f6368;
   }
@@ -612,8 +612,8 @@
 }
 
 
-/* ================= RESPONSIVE (MOBILE & TABLET <= 1024px) ================= */
-@media (max-width: 1024px) {
+/* ================= RESPONSIVE (MOBILE & TABLET <= 768px) ================= */
+@media (max-width: 768px) {
   .hamburger {
     height: 28px;
   }

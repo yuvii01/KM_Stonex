@@ -9,7 +9,7 @@ export const useDemand = () => {
 export const DemandProvider = ({ children }) => {
   const [demands, setDemands] = useState(() => {
     try {
-      const stored = localStorage.getItem('kmstonex_demands') || localStorage.getItem('stoneo_demands');
+      const stored = localStorage.getItem('stoneo_demands');
       return stored ? JSON.parse(stored) : [];
     } catch (error) {
       console.error("Failed to parse demands from local storage", error);
@@ -19,14 +19,15 @@ export const DemandProvider = ({ children }) => {
 
   useEffect(() => {
     if (demands.length === 0) {
-      localStorage.removeItem('kmstonex_demands');
+      localStorage.removeItem('stoneo_demands');
     } else {
-      localStorage.setItem('kmstonex_demands', JSON.stringify(demands));
+      localStorage.setItem('stoneo_demands', JSON.stringify(demands));
     }
   }, [demands]);
 
   const addDemand = (product) => {
     setDemands((prev) => {
+      // Check if product already exists
       const exists = prev.find(p => p.name === product.name);
       if (exists) return prev;
       return [...prev, product];

@@ -10,6 +10,7 @@ import StaggerGroup from '../../components/animations/StaggerGroup';
 
 import { ROYAL_GEM_STONE_PRODUCTS } from '../../utils/constants';
 import { gemstoneImages } from '../../gemstoneImages';
+import { formatStoneDisplayName } from '../RoyalCollection';
 
 const INTERIOR_APPLICATIONS = [
   "Interior Flooring",
@@ -77,12 +78,7 @@ const generateDummyProducts = () => {
     catImages.forEach((imgUrl, idx) => {
       globalCount++;
       const rawName = imgUrl.split('/').pop().replace(/\.[^/.]+$/, "");
-      const formattedName = rawName
-        .split('_')
-        .join(' ')
-        .split('-')
-        .join(' ')
-        .replace(/\b\w/g, c => c.toUpperCase());
+      const formattedName = formatStoneDisplayName(rawName, cat);
 
       const appType = INTERIOR_APPLICATIONS[globalCount % INTERIOR_APPLICATIONS.length];
       const color = formattedName.toLowerCase().includes('blue') ? 'Multicolor' :

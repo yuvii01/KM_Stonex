@@ -18,9 +18,48 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 50px;
-  /* Separate rows for 5 loaders */
   transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.royal-preloader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.preloader-firm-badge {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(0.9rem, 2vw, 1.25rem);
+  letter-spacing: 6px;
+  color: #d4af37;
+  text-transform: uppercase;
+  font-weight: 500;
+  animation: preloader-fade 1s ease-out forwards;
+}
+
+.preloader-product-tagline {
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: clamp(0.75rem, 1.6vw, 0.95rem);
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  font-weight: 300;
+  animation: preloader-fade 1s ease-out forwards;
+}
+
+@keyframes preloader-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .royal-preloader.hidden {

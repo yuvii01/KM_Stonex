@@ -214,7 +214,7 @@ export default function GetQuote() {
       (selectedArea ? `*Estimated Area:* ${selectedArea}\n` : '') +
       (graniteName ? `*Featured Stone:* ${graniteName}\n` : '') +
       `\n*Project Requirements / Selected Items:*\n${data.requirements}\n\n` +
-      `_Sent via KM Stonex_`;
+      `_Sent via Stoneo_`;
 
     const encodedMessage = encodeURIComponent(whatsappMessage);
 
@@ -288,7 +288,7 @@ export default function GetQuote() {
             <div className="luxury-panel-card">
               <div className="panel-header-bar">
                 <h2 className="panel-title">
-                  {/* <span>ðŸ›ï¸</span> */}
+                  {/* <span>🏛️</span> */}
                   {displayTitle}
                 </h2>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -355,7 +355,7 @@ export default function GetQuote() {
               ) : (
                 <div className="empty-portfolio-showcase">
                   <div className="empty-showcase-header">
-                    {/* <span className="empty-showcase-icon">ðŸ›ï¸</span> */}
+                    {/* <span className="empty-showcase-icon">🏛️</span> */}
                     <div>
                       <h3 className="empty-showcase-title">Your Quotation Portfolio is Empty</h3>
                       <span className="empty-showcase-subtitle">Stone Selection</span>
@@ -363,7 +363,7 @@ export default function GetQuote() {
                   </div>
 
                   <p className="empty-showcase-desc">
-                    You haven\'t added any stone samples yet. Select from our <strong>Recommended Top Granites</strong> below, browse our Collection, or specify custom architectural requirements in the notes on the right.
+                    You haven’t added any stone samples yet. Select from our <strong>Recommended Top Granites</strong> below, browse our Collection, or specify custom architectural requirements in the notes on the right.
                   </p>
 
                   {/* <div className="empty-showcase-steps">
@@ -458,7 +458,7 @@ export default function GetQuote() {
                   className="panel-count-badge"
                   style={{ borderColor: '#25d366', color: '#25d366', background: 'rgba(37, 211, 102, 0.1)' }}
                 >
-                  • 15-Min Reply Avg.
+                  ● 15-Min Reply Avg.
                 </span> */}
               </div>
               {/* <p className="quote-form-subtitle">
@@ -564,7 +564,7 @@ export default function GetQuote() {
         <section className="luxury-showroom-section">
           <div className="showroom-luxury-card">
             <div className="showroom-info-col">
-              <h2>Visit Our Experience Center</h2>
+              <h2>Visit Our Experience Centre</h2>
               <p>
                 Explore thousands of premium natural stone slabs in person. Our architectural consultants are on hand for private tours and sample viewing.
               </p>
@@ -573,15 +573,15 @@ export default function GetQuote() {
 
             <div className="showroom-map-col">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3567.89!2d74.8555761!3d26.6517835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396bf3273cae0989%3A0x40c392f780846f8c!2sKM Stonex%20India!5e0!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3567.89!2d74.8555761!3d26.6517835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396bf3273cae0989%3A0x40c392f780846f8c!2sStoneo%20India!5e0!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin"
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="KM Stonex Showroom Location"
+                title="Stoneo India Showroom Location"
               />
               <div className="map-hover-banner">
                 <div className="map-banner-text">
-                  <span className="map-banner-title">KM Stonex</span>
+                  <span className="map-banner-title">Stoneo India</span>
                   <span className="map-banner-address">Makrana Rd, Kali Dungri, Kishangarh, Rajasthan 305801</span>
                 </div>
                 <a

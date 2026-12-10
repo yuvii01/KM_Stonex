@@ -1,98 +1,18 @@
 import React, { useState, useRef, useCallback, useEffect } from "react";
 
 const originalItems = [
-  {
-    name: "Rahul Sharma",
-    role: "Lead Architect, DesignScape (Jaipur)",
-    date: "2 weeks ago",
-    rating: 5,
-    text: "KM Stonex provided us with the most exquisite Makrana marble for our luxury villa project in Jaipur. The veining was pristine, and their attention to detail during delivery was unmatched.",
-    initials: "RS",
-    bg: "linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%)",
-    color: "#333",
-    avatar: "https://i.pravatar.cc/150?img=11"
-  },
-  {
-    name: "Anjali Desai",
-    role: "Homeowner (Udaipur)",
-    date: "1 month ago",
-    rating: 5,
-    text: "Humne apne naye ghar ke kitchen countertops ke liye KM Stonex se Black Galaxy granite liya tha. Quality sach me lajawab hai aur fitting ke baad kitchen ekdum luxury lag raha hai. Kishangarh me inse behtar rate aur service kahi nahi mili!",
-    initials: "AD",
-    bg: "linear-gradient(135deg, #1a1a1a 0%, #333 100%)",
-    color: "#fff",
-    avatar: "https://i.pravatar.cc/150?img=5"
-  },
-  {
-    name: "Vikram Singh",
-    role: "Interior Designer (New Delhi)",
-    date: "2 months ago",
-    rating: 5,
-    text: "I've sourced granite and marble from dozens of suppliers across India, but KM Stonex is on another level. Flawless mirror polish and exceptional durability. My clients were thrilled with the finish.",
-    initials: "VS",
-    bg: "linear-gradient(135deg, #f6d365 0%, #fda085 100%)",
-    color: "#fff",
-    avatar: "https://i.pravatar.cc/150?img=15"
-  },
-  {
-    name: "Rajesh Kumar",
-    role: "Custom Home Builder (Ajmer)",
-    date: "3 months ago",
-    rating: 5,
-    text: "Bhaiya KM Stonex ka kaam sach me bahut professional hai. Humne farmhouse project ke liye Italian Statuario aur sandstone order kiya tha, exact time pe delivery hui aur ek bhi slab damaged nahi tha. Material bilkul premium grade hai!",
-    initials: "RK",
-    bg: "linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)",
-    color: "#333",
-    avatar: "https://i.pravatar.cc/150?img=13"
-  },
-  {
-    name: "Neha Gupta",
-    role: "Boutique Resort Owner (Udaipur)",
-    date: "4 months ago",
-    rating: 5,
-    text: "We used their imported Onyx for our boutique resort's backlit reception desk. The translucency and depth are breathtaking. It's the first thing guests compliment when they walk in.",
-    initials: "NG",
-    bg: "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)",
-    color: "#fff",
-    avatar: "https://i.pravatar.cc/150?img=9"
-  },
-  {
-    name: "Amit Patel",
-    role: "Commercial Developer (Ahmedabad)",
-    date: "5 months ago",
-    rating: 5,
-    text: "Hamare commercial complex ke poore facade aur outdoor paving ke liye inhone Kandla Grey sandstone supply kiya. Finishing aur thickness calibration bilkul accurate thi. Great dealing with KM Stonex team!",
-    initials: "AP",
-    bg: "linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)",
-    color: "#333",
-    avatar: "https://i.pravatar.cc/150?img=8"
-  },
-  {
-    name: "Pooja Choudhary",
-    role: "Villa Owner (Gurugram)",
-    date: "6 months ago",
-    rating: 5,
-    text: "Ghar ke mandir aur living area ke liye Makrana white marble chahiye tha. Warehouse me itna bada stock tha ki selection bohot aasan ho gaya. Pure natural stone without any artificial coloring, superb experience!",
-    initials: "PC",
-    bg: "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)",
-    color: "#333",
-    avatar: "https://i.pravatar.cc/150?img=20"
-  },
-  {
-    name: "David Miller",
-    role: "International Sourcing Lead (Dubai)",
-    date: "7 months ago",
-    rating: 5,
-    text: "Reliability is everything in export shipments. KM Stonex delivered sea-worthy fumigated wooden crates of South Indian Granite to Dubai without a single chip. Outstanding quality control.",
-    initials: "DM",
-    bg: "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)",
-    color: "#333",
-    avatar: "https://i.pravatar.cc/150?img=33"
-  }
+  { name: "Rahul Sharma", role: "Lead Architect, DesignScape", date: "Verified Client", rating: 5, text: "Stoneo provided us with the most exquisite Makrana marble for our luxury villa project in Jaipur. The veining was pristine, and their attention to detail during delivery was unmatched.", initials: "RS", bg: "linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%)", color: "#333", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&auto=format&fit=crop&q=80" },
+  { name: "Anjali Desai", role: "Homeowner", date: "Verified Client", rating: 5, text: "हमने अपने नए घर के लिए Stoneo से ग्रेनाइट लिया था। क्वालिटी बहुत ही शानदार है और इनकी टीम ने सिलेक्शन में काफी मदद की। किचन अब बहुत सुंदर दिखता है।", initials: "AD", bg: "linear-gradient(135deg, #1a1a1a 0%, #333 100%)", color: "#fff", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=160&auto=format&fit=crop&q=80" },
+  { name: "Vikram Singh", role: "Interior Designer", date: "Verified Client", rating: 5, text: "I've sourced granite from dozens of suppliers, but the Black Galaxy from Stoneo is on another level. Flawless finish and exceptional durability. My clients were absolutely thrilled with the end result.", initials: "VS", bg: "linear-gradient(135deg, #f6d365 0%, #fda085 100%)", color: "#fff", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&auto=format&fit=crop&q=80" },
+  { name: "Rajesh Kumar", role: "Custom Home Builder", date: "Verified Client", rating: 5, text: "Stoneo का काम बहुत ही प्रोफेशनल है। हमने एक बड़े प्रोजेक्ट के लिए इटैलियन मार्बल आर्डर किया था, सब कुछ टाइम पर डिलीवर हुआ और कोई डैमेज नहीं था। इनका मटेरियल वाकई में प्रीमियम है।", initials: "RK", bg: "linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)", color: "#333", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=160&auto=format&fit=crop&q=80" },
+  { name: "Neha Gupta", role: "Boutique Hotel Owner", date: "Verified Client", rating: 5, text: "We used their imported Onyx for our hotel lobby's backlit reception desk in Udaipur. The translucency and color depth are breathtaking. It's the first thing every guest compliments when they walk in.", initials: "NG", bg: "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)", color: "#fff", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=160&auto=format&fit=crop&q=80" },
+  { name: "Amit Patel", role: "Property Developer", date: "Verified Client", rating: 5, text: "Reliability is everything in my business. Stoneo delivered top-tier sandstone for a massive landscaping project exactly on schedule. Their quality control and customer service is simply world-class.", initials: "AP", bg: "linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)", color: "#333", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=160&auto=format&fit=crop&q=80" },
 ];
 
-/* --- Styles --- */
+/* ─── Styles ─────────────────────────────────────────────── */
 const css = `
+  /* Fonts imported globally in index.html */
+
   .rev-root {
     --bg-color: #fbfaf8;
     --text-primary: #1a1a1a;
@@ -109,6 +29,7 @@ const css = `
     user-select: none;
   }
 
+  /* Decorative Background Elements */
   .rev-bg-blob-1 {
     position: absolute;
     top: -10%;
@@ -140,7 +61,7 @@ const css = `
     z-index: 1;
   }
 
-  /* Header */
+  /* ── Header ── */
   .rev-header {
     text-align: center;
     margin-bottom: 60px;
@@ -211,7 +132,7 @@ const css = `
     font-weight: 300;
   }
 
-  /* Carousel Track */
+  /* ── Carousel Track ── */
   .rev-track-container {
     position: relative;
     width: 100%;
@@ -220,7 +141,7 @@ const css = `
     transform-style: preserve-3d;
   }
 
-  /* Cards */
+  /* ── Cards ── */
   .rev-card {
     position: absolute;
     top: 50%;
@@ -264,7 +185,7 @@ const css = `
   }
   
   .rev-star {
-    color: #fbbc04;
+    color: #fbbc04; /* Google yellow-gold */
     font-size: 20px;
   }
 
@@ -337,7 +258,7 @@ const css = `
     font-weight: 400;
   }
 
-  /* Controls */
+  /* ── Controls ── */
   .rev-btn {
     position: absolute;
     top: 50%;
@@ -394,41 +315,23 @@ const css = `
 
   @media (max-width: 768px) {
     .rev-track-container {
-      height: 430px;
-      margin-bottom: 55px;
+      height: 440px;
     }
     .rev-card {
-      width: clamp(280px, 88vw, 420px);
-      padding: 32px 22px 28px 22px;
-      height: 390px;
-    }
-    .rev-btn {
-      width: 46px;
-      height: 46px;
-      top: auto;
-      bottom: -48px;
-      transform: none;
-    }
-    .rev-btn.prev {
-      left: calc(50% - 54px);
-    }
-    .rev-btn.next {
-      right: calc(50% - 54px);
-    }
-    .rev-btn:hover {
-      transform: scale(1.08);
+      padding: 35px 25px 30px 25px;
+      height: 400px;
     }
     .rev-date {
-      bottom: 25px;
-      right: 22px;
+      bottom: 30px;
+      right: 25px;
     }
     .rev-card::before {
-      font-size: 90px;
+      font-size: 100px;
       top: 10px;
-      right: 18px;
+      right: 20px;
     }
     .rev-title {
-      font-size: 32px;
+        font-size: 32px;
     }
   }
 `;
@@ -498,7 +401,7 @@ export default function ReviewsCorousal() {
           </div>
 
           <p className="rev-subtitle">
-            Discover what architects, designers, and homeowners have to say about their experience with KM Stonex's premium natural stone collection.
+            Discover what architects, designers, and homeowners have to say about their experience with Stoneo's premium natural stone collection.
           </p>
         </div>
 

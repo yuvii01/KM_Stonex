@@ -1,6 +1,6 @@
 export const stoneKnowledge = {
   agate: {
-    importation: "How Agate is Imported & Processed: Raw Agate geodes and rough crystalline nodules are imported directly from pristine volcanic deposits in Brazil, Uruguay, and India. Upon arrival at our Kishangarh atelier, master gemologists inspect each rough stone for interior crystal clarity and concentric color banding before slicing them into ultra-luxury slabs.",
+    importation: "How Is Agate Sourced & Processed? Raw Agate geodes and rough crystalline nodules are imported directly from pristine volcanic deposits in Brazil, Uruguay, and India. Upon arrival at our Kishangarh atelier, master gemologists inspect each rough stone for interior crystal clarity and concentric color banding before slicing them into ultra-luxury slabs.",
     rawMaterialImages: [
       { src: "/gemstones/raw_material/roughagate.png", label: "Imported Rough Agate Geode" }
     ],
@@ -9,7 +9,7 @@ export const stoneKnowledge = {
     whereUsed: "Elite architects and interior designers utilize Agate to create ultra-luxurious backlit countertops, bespoke statement wall cladding, opulent bar tops, and custom luxury furniture. Its translucent properties make it the perfect natural stone surface for illuminated feature walls in upscale residential estates and premium commercial spaces."
   },
   quartz: {
-    importation: "How Natural Quartz is Imported & Processed: Rough Amethyst and Rose Quartz crystal clusters are ethically sourced and imported in their raw unrefined state from Madagascar and Brazilian geological reserves. Each raw gemstone block is hand-selected for optimal mineral saturation and crystalline purity before being custom-laid into architectural slabs.",
+    importation: "How Is Natural Quartz Sourced & Processed? Rough Amethyst and Rose Quartz crystal clusters are ethically sourced and imported in their raw unrefined state from Madagascar and Brazilian geological reserves. Each raw gemstone block is hand-selected for optimal mineral saturation and crystalline purity before being custom-laid into architectural slabs.",
     rawMaterialImages: [
       { src: "/gemstones/raw_material/roughamethyst.png", label: "Rough Amethyst Cluster" },
       { src: "/gemstones/raw_material/roughrose.png", label: "Rough Rose Quartz Specimen" }
@@ -19,7 +19,7 @@ export const stoneKnowledge = {
     whereUsed: "Quartz is universally recognized as the premier material of choice for pristine kitchen countertops, highly durable bathroom vanities, seamless modern backsplashes, and high-traffic commercial reception desks. It perfectly balances high-end interior design aesthetics with rigorous daily functionality."
   },
   jasper: {
-    importation: "How Jasper is Imported & Processed: Specimen-grade rough Jasper blocks are imported from mineral-rich geological reserves across Africa and India. These dense, unrefined stone masses are evaluated for rich organic pigmentation and structural hardness before diamond-cutting into bespoke interior surfaces.",
+    importation: "How Is Jasper Sourced & Processed? Specimen-grade rough Jasper blocks are imported from mineral-rich geological reserves across Africa and India. These dense, unrefined stone masses are evaluated for rich organic pigmentation and structural hardness before diamond-cutting into bespoke interior surfaces.",
     rawMaterialImages: [
       { src: "/gemstones/raw_material/roughjasper.png", label: "Imported Rough Jasper Block" }
     ],
@@ -28,7 +28,7 @@ export const stoneKnowledge = {
     whereUsed: "Jasper is the ideal premium stone for creating striking fireplace surrounds, rich executive desk surfaces, dramatic bathroom accent walls, and custom artistic floor inlays. It is highly favored in luxury interior design projects that demand a bold, natural, and sophisticated aesthetic."
   },
   fossil: {
-    importation: "How Fossil Stone is Imported & Processed: Prehistoric fossil-bearing limestone and petrified wood rough blocks are imported from ancient seabed quarries in Madagascar and Morocco, preserving millions of years of marine heritage in every slab.",
+    importation: "How Is Fossil Stone Sourced & Processed? Prehistoric fossil-bearing limestone and petrified wood rough blocks are imported from ancient seabed quarries in Madagascar and Morocco, preserving millions of years of marine heritage in every slab.",
     rawMaterialImages: [
       { src: "/gemstones/raw_material/roughagate.png", label: "Fossilized Crystalline Block" },
       { src: "/gemstones/raw_material/roughjasper.png", label: "Petrified Mineral Specimen" }
@@ -38,7 +38,7 @@ export const stoneKnowledge = {
     whereUsed: "Due to their rarity, these extraordinary natural stones are exclusively utilized for statement luxury features. They are the centerpiece of boutique hotel lobbies, museum-quality feature walls, exotic custom bar tops, and elite dining tables, serving as the ultimate conversation piece in high-end architectural design."
   },
   shellstone: {
-    importation: "How Shellstone is Imported & Processed: Raw Shellstone limestone blocks, rich with fossilized marine shells and coral reef fragments, are imported from pristine coastal sedimentary quarries and precision-cut to retain their natural texture.",
+    importation: "How Is Shellstone Sourced & Processed? Raw Shellstone limestone blocks, rich with fossilized marine shells and coral reef fragments, are imported from pristine coastal sedimentary quarries and precision-cut to retain their natural texture.",
     rawMaterialImages: [
       { src: "/gemstones/raw_material/roughrose.png", label: "Raw Shellstone Specimen" },
       { src: "/gemstones/raw_material/roughlabradorit.png", label: "Coastal Sedimentary Block" }
@@ -48,7 +48,7 @@ export const stoneKnowledge = {
     whereUsed: "This natural stone is the perfect premium material for luxurious outdoor pool decking, high-end spa surrounds, elegant sun-drenched patio flooring, and soothing, highly textural interior accent walls. It is a staple in bespoke coastal villas and luxury tropical resorts."
   },
   gemstone: {
-    importation: "How Exotic Gemstones are Imported & Processed: We import raw specimen-grade gemstone blocks—including African Malachite, South African Tiger's Eye, Madagascar Labradorite, and deep blue Sodalite—directly from international mines. Each rough gemstone is meticulously sliced, color-graded, and hand-bound into breathtaking semi-precious slabs.",
+    importation: "How Are Exotic Gemstones Sourced & Processed? We import raw specimen-grade gemstone blocks—including African Malachite, South African Tiger's Eye, Madagascar Labradorite, and deep blue Sodalite—directly from international mines. Each rough gemstone is meticulously sliced, color-graded, and hand-bound into breathtaking semi-precious slabs.",
     rawMaterialImages: [
       { src: "/gemstones/raw_material/roughmalachite.png", label: "Rough Malachite Specimen" },
       { src: "/gemstones/raw_material/rawtigereye.png", label: "Rough Tiger Eye Block" },

@@ -17,7 +17,7 @@ export default function AdminDashboard() {
     <div className="admin-dashboard-wrapper">
       {/* Mobile Header */}
       <div className="admin-mobile-header">
-        <h2 style={{ fontSize: '20px', margin: 0, fontWeight: 400, letterSpacing: '2px', textTransform: 'uppercase' }}>KM Stonex</h2>
+        <h2 style={{ fontSize: '20px', margin: 0, fontWeight: 400, letterSpacing: '2px', textTransform: 'uppercase' }}>Stoneo</h2>
         <button className="admin-hamburger" onClick={toggleSidebar}>☰</button>
       </div>
 
@@ -28,7 +28,7 @@ export default function AdminDashboard() {
       <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div style={{ padding: '0 20px', marginBottom: '40px' }}>
           <h2 style={{ fontSize: '24px', fontWeight: 400, letterSpacing: '2px', textTransform: 'uppercase' }}>
-            KM Stonex
+            Stoneo India
           </h2>
           <span style={{ fontSize: '12px', color: '#888' }}>Admin Panel</span>
         </div>

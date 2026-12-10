@@ -61,7 +61,7 @@ export default function Contact() {
 
               <div className="contact-details">
                 <div className="detail-item">
-                  <div className="detail-icon">ðŸ“</div>
+                  <div className="detail-icon">📍</div>
                   <div className="detail-content">
                     <h3>Address</h3>
                     <p>{COMPANY_INFO.address}</p>
@@ -69,7 +69,7 @@ export default function Contact() {
                 </div>
 
                 <div className="detail-item">
-                  <div className="detail-icon">ðŸ“ž</div>
+                  <div className="detail-icon">📞</div>
                   <div className="detail-content">
                     <h3>Phone</h3>
                     <p>
@@ -89,7 +89,7 @@ export default function Contact() {
                 </div>
 
                 <div className="detail-item">
-                  <div className="detail-icon">ðŸ•</div>
+                  <div className="detail-icon">🕐</div>
                   <div className="detail-content">
                     <h3>Business Hours</h3>
                     <p>{COMPANY_INFO.businessHours}</p>
@@ -101,10 +101,10 @@ export default function Contact() {
                 <h3>Quick Contact</h3>
                 <div className="method-buttons">
                   <a href={`tel:${COMPANY_INFO.phone}`} className="method-btn whatsapp">
-                    <span>ðŸ“±</span> WhatsApp
+                    <span>📱</span> WhatsApp
                   </a>
                   <a href={`tel:${COMPANY_INFO.phone}`} className="method-btn call">
-                    <span>📞</span> Call
+                    <span>☎️</span> Call
                   </a>
                   <a href={`mailto:${COMPANY_INFO.email}`} className="method-btn email">
                     <span>✉️</span> Email
@@ -224,7 +224,7 @@ export default function Contact() {
           <h2>Visit Our Showroom</h2>
           <div className="map-container">
             <div className="map-placeholder">
-              <p>ðŸ“ Our Location</p>
+              <p>📍 Our Location</p>
               <p>{COMPANY_INFO.address}</p>
               <p style={{ marginTop: '20px', fontSize: '14px' }}>
                 Interactive map would be displayed here
@@ -237,7 +237,7 @@ export default function Contact() {
       {/* Why Contact */}
       <section className="contact-benefits">
         <div className="container">
-          <h2>Why Contact KM Stonex?</h2>
+          <h2>Why Contact Stoneo India?</h2>
           <div className="benefits-grid">
             <div className="benefit">
               <div className="benefit-icon">⚡</div>
@@ -245,17 +245,17 @@ export default function Contact() {
               <p>We respond to all inquiries within 24 hours</p>
             </div>
             <div className="benefit">
-              <div className="benefit-icon">ðŸ’¬</div>
+              <div className="benefit-icon">💬</div>
               <h3>Expert Advice</h3>
               <p>Professional guidance on granite selection</p>
             </div>
             <div className="benefit">
-              <div className="benefit-icon">ðŸ’°</div>
+              <div className="benefit-icon">💰</div>
               <h3>Best Pricing</h3>
               <p>Competitive rates with bulk discounts available</p>
             </div>
             <div className="benefit">
-              <div className="benefit-icon">ðŸšš</div>
+              <div className="benefit-icon">🚚</div>
               <h3>Fast Delivery</h3>
               <p>Quick processing and reliable shipping</p>
             </div>

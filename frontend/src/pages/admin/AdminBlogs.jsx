@@ -44,7 +44,7 @@ export default function AdminBlogs() {
         category: 'Architectural Journal',
         readTime: '5 Min Read',
         date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-        author: 'KM Stonex Editorial',
+        author: 'Stoneo Editorial',
         excerpt: '',
         content: '',
         image: '',

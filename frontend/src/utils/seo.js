@@ -1,100 +1,76 @@
 /**
- * SEO Configuration for KM Stonex
+ * SEO Configuration for Stoneo
  * Manages meta tags, canonical URLs, and structured data
  */
 
 export const SEO_CONFIG = {
-  siteName: 'KM Stonex',
-  baseUrl: 'https://kmstonex.com',
-  siteDescription: 'Premium granite, marble, and architectural natural stone supplier in Kishangarh, Rajasthan. Direct quarry sourcing for luxury residential and commercial projects.',
-  defaultImage: '/logo2.png',
-  phone: '+91-9256901351',
-  email: 'infokmstonex@gmail.com',
+  siteName: 'Stoneo India', // 'Stoneo',
+  baseUrl: 'https://stoneo.in', // 'https://stoneo.in',
+  siteDescription: 'Premium granite, marble, and natural stone supplier in India. Expert suppliers for residential and commercial projects.',
+  defaultImage: 'https://example.com/og-image.png', // 'https://stoneo.in/og-image.png',
+  phone: '+91-1234567890', // '+91-XXXXXXXXXX',
+  email: 'demo@example.com', // 'contact@stoneo.in',
   socialLinks: {
-    facebook: 'https://www.facebook.com/kmstonex',
-    instagram: 'https://www.instagram.com/kmstonex',
-    linkedin: 'https://www.linkedin.com/company/kmstonex',
+    facebook: 'https://www.facebook.com/demo', // 'https://www.facebook.com/stoneo',
+    instagram: 'https://www.instagram.com/demo', // 'https://www.instagram.com/stoneo',
+    linkedin: 'https://www.linkedin.com/company/demo', // 'https://www.linkedin.com/company/stoneo',
   },
 };
 
 export const PAGE_METADATA = {
   home: {
-    title: 'KM Stonex - Premium Granite, Marble & Natural Stone Atelier in Kishangarh',
-    description: 'Explore premium quality granite, imported Italian marble, sandstone, quartz & onyx at KM Stonex. Premier stone studio in Kishangarh, Rajasthan with direct quarry sourcing.',
-    keywords: 'KM Stonex, granite supplier kishangarh, marble supplier rajasthan, natural stone atelier, south indian granite, italian marble, sandstone, royal gemstones',
+    title: 'Stoneo - Premium Granite, Marble & Natural Stone Supplier in India',
+    description: 'Buy premium quality granite, marble, sandstone & tiles at Stoneo. Expert stone supplier for residential & commercial projects. Get best prices on imported & Indian marble.',
+    keywords: 'granite supplier, marble supplier, sandstone, tiles, natural stone, granite in india, marble in india, stone supplier',
     path: '/',
   },
   about: {
-    title: 'About KM Stonex - Natural Stone Heritage & Quarry Excellence',
-    description: 'Learn about KM Stonex - your trusted natural stone partner since 2008 in Kishangarh, Rajasthan. Discover our quarry heritage, craftsmanship, and global logistics.',
-    keywords: 'about KM Stonex, stone supplier kishangarh, granite quarry rajasthan, stone processing facility',
+    title: 'About Stoneo - Natural Stone Experts | Quality & Reliability',
+    description: 'Learn about Stoneo - your trusted stone supplier. Discover our commitment to quality, expertise, and customer satisfaction since 2020.',
+    keywords: 'about stoneo, stone supplier, natural stone experts, granite marble supplier',
     path: '/about',
   },
   granite: {
-    title: 'Premium Granite Slabs & Sizing - KM Stonex Kishangarh',
-    description: 'Browse 150+ hand-selected granite varieties from South India, Rajasthan, and international quarries. Black Galaxy, Alaska White, Tan Brown, and bespoke cuts.',
-    keywords: 'granite supplier, south indian granite, black galaxy, alaska white, granite slabs kishangarh',
+    title: 'Premium Granite Supplier - Best Quality & Prices | Stoneo',
+    description: 'Explore our premium collection of granite varieties. From classic to exotic designs, find the perfect granite for your project. Expert guidance & competitive prices.',
+    keywords: 'granite supplier, granite types, granite prices, black granite, granite tiles, premium granite',
     path: '/category/granite',
   },
-  marble: {
-    title: 'Imported & Indian Marble Slabs - KM Stonex Luxury Collection',
-    description: 'Discover hand-picked Italian Statuario, Botticino, and legendary Indian Makrana marble. High luminosity, flawless book-match sets for luxury architecture.',
-    keywords: 'imported marble, italian marble, makrana marble, statuario, luxury flooring kishangarh',
-    path: '/category/marble',
+  marbleImported: {
+    title: 'Imported Marble Supplier - International Varieties | Stoneo',
+    description: 'Premium imported marble from around the world. Italian marble, Portuguese marble, Turkish marble & more. Perfect for luxury projects and high-end finishes.',
+    keywords: 'imported marble, italian marble, marble supplier, international marble, marble tiles',
+    path: '/category/Imported_Marble',
+  },
+  marbleIndian: {
+    title: 'Indian Marble Supplier - Best Quality & Affordable Prices | Stoneo',
+    description: 'High-quality Indian marble at the best prices. Rajasthan marble, Makrana marble, and more. Ideal for all residential and commercial applications.',
+    keywords: 'indian marble, rajasthan marble, makrana marble, marble supplier india, domestic marble',
+    path: '/category/Indian_Marble',
   },
   sandstone: {
-    title: 'Exotic Sandstone & Natural Paving - KM Stonex',
-    description: 'Weather-resistant Indian sandstone, Kandla Grey, Teakwood, and Rainbow sandstone for facades, landscape paving, and poolside decks.',
-    keywords: 'sandstone supplier, kandla grey, teakwood sandstone, landscape paving, exterior cladding',
+    title: 'Sandstone Supplier - Natural Beauty for Your Project | Stoneo',
+    description: 'Premium quality sandstone for outdoor and indoor applications. Durable, beautiful, and cost-effective. Perfect for landscaping, facades, and interior design.',
+    keywords: 'sandstone supplier, sandstone tiles, natural sandstone, landscape sandstone, outdoor stone',
     path: '/category/sandstone',
   },
-  quartz: {
-    title: 'Engineered Quartz Surfaces - Calacatta & Contemporary Slabs',
-    description: 'Ultra-durable, non-porous engineered quartz slabs for luxury kitchen countertops, seamless backsplashes, and high-traffic commercial spaces.',
-    keywords: 'engineered quartz, calacatta quartz, quartz countertops, kitchen surfaces',
-    path: '/category/quartz',
+  getQuote: {
+    title: 'Get Quote - Stone Pricing & Estimates | Stoneo',
+    description: 'Request a personalized quote for your stone project. Get competitive pricing on granite, marble, sandstone, and tiles. Fast response guaranteed.',
+    keywords: 'get quote, stone pricing, estimate, stone supplier quote, granite price marble price',
+    path: '/get-quote',
   },
-  onyx: {
-    title: 'Translucent Onyx & Backlit Stone Slabs - KM Stonex',
-    description: 'Exquisite translucent onyx slabs with breathtaking natural banding. Ideal for backlit feature walls, reception desks, and bar counters.',
-    keywords: 'onyx slabs, backlit stone, translucent marble, luxury wall cladding',
-    path: '/category/onyx',
-  },
-  pavingLandscape: {
-    title: 'Cobbles, Pavers & Landscape Stone - KM Stonex',
-    description: 'Granite cobbles, sandstone pavers, and landscaping pebbles engineered for endurance, slip resistance, and outdoor elegance.',
-    keywords: 'cobblestones, stone pavers, driveway paving, landscape pebbles, outdoor stone',
-    path: '/category/paving-landscape',
-  },
-  otherNaturalStones: {
-    title: 'Quartzite, Limestone, Slate & Basalt - KM Stonex',
-    description: 'Architectural natural stones including Brazilian Quartzite, Kota Limestone, Multi-color Slate, and volcanic Basalt.',
-    keywords: 'quartzite slabs, limestone, slate stone, basalt, architectural surfaces',
-    path: '/category/other-natural-stones',
-  },
-  royalGemStones: {
-    title: 'Royal Gemstones & Semi-Precious Stone Collection - KM Stonex',
-    description: 'Rare semi-precious stone slabs handcrafted from Agate, Jasper, Petrified Wood, and Mother of Pearl. Bespoke luxury for ultra-prime interiors.',
-    keywords: 'semi precious stone slabs, agate slab, backlit gemstone, luxury stone furniture',
+  royal: {
+    title: 'Royal Gem Surfaces | Luxury Precious & Semi-Precious Stone Slabs',
+    description: 'Experience Royal Gem Surfaces: rare semi-precious agate, quartz, and gemstone slabs, backlit panels, and bespoke luxury table tops in Kishangarh, Rajasthan.',
+    keywords: 'Royal Gem Surfaces, precious stone slabs, semi precious stone slabs, luxury agate slabs, backlit gemstone surfaces, Kishangarh gemstone manufacturer, custom stone table tops',
     path: '/royal-gem-stones',
   },
-  homeDecor: {
-    title: 'Bespoke Stone Home Decor & Furniture - KM Stonex Atelier',
-    description: 'Handcrafted natural stone decor, monolithic marble dining tables, sculptural basins, and artisanal tabletop accessories.',
-    keywords: 'stone home decor, marble dining table, stone washbasin, luxury stone accessories',
-    path: '/home-decor',
-  },
-  blogs: {
-    title: 'KM Stonex Architectural Journal - Stone Selection & Design Insights',
-    description: 'Expert architectural advice on natural stone selection, finish types, maintenance routines, and luxury interior trends.',
-    keywords: 'stone blog, granite selection guide, marble care, architectural stone journal',
-    path: '/blogs',
-  },
-  getQuote: {
-    title: 'Send Requirement & Get Instant Quote - KM Stonex',
-    description: 'Submit your architectural stone requirements or request custom slab sizing. Our stone specialists respond within hours with competitive factory pricing.',
-    keywords: 'granite quote, marble price inquiry, wholesale stone kishangarh, bulk stone export',
-    path: '/get-quote',
+  royalCollection: {
+    title: 'Precious & Semi-Precious Stone Collections | Royal Gem Surfaces',
+    description: 'Explore bespoke semi-precious stone slab collections: Agate, Quartz, Jasper, Fossil, Shellstone, and exotic minerals handcrafted for luxury architecture.',
+    keywords: 'agate collection, quartz slabs, semi precious collections, luxury backlit stone, bespoke table tops, wash basin vanity stones',
+    path: '/royal-gem-stones',
   },
 };
 
@@ -119,90 +95,77 @@ export const getPageSEO = (pageKey, overrides = {}) => {
   };
 };
 
+/**
+ * Generate Organization Schema for structured data
+ */
 export const getOrganizationSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: SEO_CONFIG.siteName,
   url: SEO_CONFIG.baseUrl,
-  logo: `${SEO_CONFIG.baseUrl}/logo2.png`,
+  logo: `${SEO_CONFIG.baseUrl}/logo.png`,
   description: SEO_CONFIG.siteDescription,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Kali Dungri, Khatoli',
-    addressLocality: 'Kishangarh',
-    addressRegion: 'Rajasthan',
-    postalCode: '305801',
-    addressCountry: 'IN',
-  },
   contactPoint: {
     '@type': 'ContactPoint',
+    contactType: 'Customer Support',
     telephone: SEO_CONFIG.phone,
-    contactType: 'Sales & Customer Service',
-    areaServed: ['IN', 'AE', 'US', 'GB'],
-    availableLanguage: ['English', 'Hindi'],
+    email: SEO_CONFIG.email,
   },
   sameAs: Object.values(SEO_CONFIG.socialLinks),
 });
 
+/**
+ * Generate LocalBusiness Schema
+ */
 export const getLocalBusinessSchema = () => ({
   '@context': 'https://schema.org',
-  '@type': 'HomeGoodsStore',
+  '@type': 'LocalBusiness',
+  '@id': SEO_CONFIG.baseUrl,
   name: SEO_CONFIG.siteName,
-  image: `${SEO_CONFIG.baseUrl}/logo2.png`,
   url: SEO_CONFIG.baseUrl,
   telephone: SEO_CONFIG.phone,
-  priceRange: '₹₹ - ₹₹₹₹',
+  email: SEO_CONFIG.email,
+  description: SEO_CONFIG.siteDescription,
+  image: SEO_CONFIG.defaultImage,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Kali Dungri, Khatoli',
-    addressLocality: 'Kishangarh',
-    addressRegion: 'Rajasthan',
-    postalCode: '305801',
     addressCountry: 'IN',
-  },
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: [
-      'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'
-    ],
-    opens: '10:00',
-    closes: '19:00',
   },
   sameAs: Object.values(SEO_CONFIG.socialLinks),
 });
 
-export const getProductSchema = (productName, description, image) => {
-  const name = typeof productName === 'object' ? productName.name : productName;
-  const desc = typeof productName === 'object' ? (productName.description || 'Premium natural stone') : description;
-  const img = typeof productName === 'object' ? (productName.image || SEO_CONFIG.defaultImage) : image;
+/**
+ * Generate Product Schema for stone categories
+ */
+export const getProductSchema = (productName, description, image) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: productName,
+  description: description,
+  image: image,
+  brand: {
+    '@type': 'Brand',
+    name: SEO_CONFIG.siteName,
+  },
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'INR',
+    availability: 'https://schema.org/InStock',
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.5',
+    reviewCount: '100',
+  },
+});
 
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: name,
-    image: img?.startsWith('http') ? img : `${SEO_CONFIG.baseUrl}${img}`,
-    description: desc,
-    brand: {
-      '@type': 'Brand',
-      name: SEO_CONFIG.siteName,
-    },
-    offers: {
-      '@type': 'AggregateOffer',
-      priceCurrency: 'INR',
-      availability: 'https://schema.org/InStock',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '150',
-    },
-  };
-};
-
+/**
+ * Format URL for breadcrumbs
+ */
 export const getBreadcrumbSchema = (breadcrumbs) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: (breadcrumbs || []).map((item, index) => ({
+  itemListElement: breadcrumbs.map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,

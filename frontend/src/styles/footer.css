@@ -15,7 +15,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #d4af37 0%, #b38634 50%, #d4af37 100%);
+  background: linear-gradient(90deg, #d4af37 0%, #d92e2e 50%, #d4af37 100%);
   opacity: 0.8;
 }
 
@@ -27,12 +27,12 @@
 
 .footer-v2-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1.2fr;
-  gap: 50px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
 }
 
 .footer-v2-heading {
-  color: #b38634;
+  color: #d92e2e;
   font-family: var(--font-heading, 'Cormorant Garamond', 'Georgia', serif);
   font-size: 17px;
   font-weight: 700;
@@ -69,7 +69,7 @@
 }
 
 .footer-v2-list a:hover {
-  color: #b38634;
+  color: #d92e2e;
   transform: translateX(4px);
 }
 
@@ -95,7 +95,7 @@
 }
 
 .contact-link:hover {
-  color: #b38634;
+  color: #d92e2e;
   transform: translateX(3px);
 }
 
@@ -103,7 +103,7 @@
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  color: #b38634;
+  color: #d92e2e;
   margin-top: 2px;
   transition: transform 0.25s ease;
 }
@@ -132,9 +132,9 @@
 }
 
 .social-v2-icons a:hover {
-  background-color: #b38634;
+  background-color: #d92e2e;
   color: #ffffff;
-  border-color: #b38634;
+  border-color: #d92e2e;
   transform: translateY(-4px);
   box-shadow: 0 6px 16px rgba(217, 46, 46, 0.28);
 }
@@ -172,24 +172,21 @@
 }
 
 .footer-v2-bottom a:hover {
-  color: #b38634;
+  color: #d92e2e;
   text-decoration: underline;
 }
 
 @media (max-width: 992px) {
   .footer-v2-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .footer-v2-grid {
     grid-template-columns: 1fr;
-  }
-  .quick-links-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 24px;
   }
   .footer-v2 {
     padding-top: 45px;

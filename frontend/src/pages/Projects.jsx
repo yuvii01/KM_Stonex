@@ -111,7 +111,7 @@ export default function Projects() {
             <div className="testimonial-card">
               <div className="stars">★★★★★</div>
               <p className="testimonial-text">
-                "Excellent quality and professionalism. KM Stonex delivered our project on time with outstanding attention to detail. Highly recommended!"
+                "Excellent quality and professionalism. Stoneo India delivered our project on time with outstanding attention to detail. Highly recommended!"
               </p>
               <div className="testimonial-author">
                 <strong>Rahul Sharma</strong>
@@ -121,7 +121,7 @@ export default function Projects() {
             <div className="testimonial-card">
               <div className="stars">★★★★★</div>
               <p className="testimonial-text">
-                "KM Stonex ke saath kaam karne ka experience bohot hi smooth aur professional raha. Commercial project ke liye high-grade granite bilkul time pe deliver kiya."
+                "Working with Stoneo India was seamless. Their expertise in granite selection and installation guidance was invaluable for our commercial project."
               </p>
               <div className="testimonial-author">
                 <strong>Priya Malik</strong>

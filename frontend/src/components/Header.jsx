@@ -9,6 +9,7 @@ export default function Header() {
   const { demands } = useDemand();
   const location = useLocation();
   const isRoyalPage = location.pathname.includes('/royal-gem-stones');
+  const isBlogDetailPage = (location.pathname.startsWith('/blogs/') || location.pathname.startsWith('/blog/')) && location.pathname !== '/blogs';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -17,6 +18,48 @@ export default function Header() {
   const [isVisualSearchOpen, setIsVisualSearchOpen] = useState(false);
   const [isTextSearchOpen, setIsTextSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isListening, setIsListening] = useState(false);
+
+  const startVoiceSearch = () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert("Voice search is not supported in this browser. Please type your search query.");
+      setIsTextSearchOpen(true);
+      return;
+    }
+    try {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-IN';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        setIsListening(true);
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results && event.results[0] && event.results[0][0] ? event.results[0][0].transcript : '';
+        if (transcript) {
+          setSearchQuery(transcript);
+          setIsTextSearchOpen(true);
+        }
+        setIsListening(false);
+      };
+
+      recognition.onerror = () => {
+        setIsListening(false);
+      };
+
+      recognition.onend = () => {
+        setIsListening(false);
+      };
+
+      recognition.start();
+    } catch {
+      setIsListening(false);
+      setIsTextSearchOpen(true);
+    }
+  };
 
   const navRef = useRef(null);
   const buttonRef = useRef(null);
@@ -38,7 +81,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 1024) {
+      if (window.innerWidth > 768) {
         setIsMenuOpen(false);
         setIsApplicationsOpen(false);
         setIsProductsOpen(false);
@@ -66,7 +109,7 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    if (isMenuOpen && window.innerWidth <= 1024) {
+    if (isMenuOpen && window.innerWidth <= 768) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -113,7 +156,7 @@ export default function Header() {
     });
   };
 
-  const effectiveScrolled = isRoyalPage ? false : isScrolled;
+  const effectiveScrolled = (isRoyalPage || isBlogDetailPage) ? false : isScrolled;
 
   return (
     <>
@@ -132,15 +175,33 @@ export default function Header() {
           pointerEvents: 'none'
         }}
       />
-      <header className={`header ${effectiveScrolled ? 'scrolled' : ''} ${isRoyalPage ? 'royal-theme' : ''}`}>
+      <header className={`header ${effectiveScrolled ? 'scrolled' : ''} ${isRoyalPage ? 'royal-theme' : ''} ${isBlogDetailPage ? 'black-stone-header' : ''}`}>
         <div className="header-container">
           <div className="logo-div">
-            <Link to="/" className="logo" onClick={closeMenus} aria-label="KM STONEX Home">
-              <img
-                src={effectiveScrolled ? '/logo2.png' : '/logo_white.png'}
-                alt="KM STONEX"
-                className="logo-img"
-              />
+            <Link to="/" className="logo" onClick={closeMenus}>
+              {/* <img
+              src={isScrolled ? '/logo2.png' : '/logo_white.png'}
+              alt="STONEO INDIA Logo"
+              className="logo-img"
+            /> */}
+              {/* <img
+              src="https://via.placeholder.com/150x50?text=Demo+Logo"
+              alt="Demo Logo"
+              className="logo-img"
+            /> */}
+              <span className="text-logo" style={{ color: effectiveScrolled ? '#000' : '#fff' }}>
+                {effectiveScrolled ? (
+                  <>
+                    <img src="/logos/logo_dark_transparent.png" alt="Logo Dark" className="logo-main-img" />
+                    <img src="/logos/detail_dark_transparent.png" alt="Details Dark" className="logo-detail-img" />
+                  </>
+                ) : (
+                  <>
+                    <img src="/logos/logo_light_transparent.png" alt="Logo Light" className="logo-main-img" />
+                    <img src="/logos/detail_light_transparent.png" alt="Details Light" className="logo-detail-img" />
+                  </>
+                )}
+              </span>
             </Link>
           </div>
 
@@ -148,7 +209,7 @@ export default function Header() {
             <input
               type="text"
               className="search-bar-input"
-              placeholder="Search items for your project"
+              placeholder={isListening ? "Listening..." : "Search items"}
               style={{ outline: 'none', border: 'none', boxShadow: 'none' }}
               value={searchQuery}
               onChange={(e) => {
@@ -166,7 +227,19 @@ export default function Header() {
                 }
               }}
             />
-            <div className="camera-icon-container" onClick={() => setIsVisualSearchOpen(true)}>
+            <div
+              className={`mic-icon-container ${isListening ? 'listening' : ''}`}
+              onClick={(e) => { e.stopPropagation(); startVoiceSearch(); }}
+              title="Voice Search"
+              aria-label="Voice Search"
+            >
+              <svg className="mic-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+              </svg>
+            </div>
+            <div className="camera-icon-container" onClick={() => setIsVisualSearchOpen(true)} title="Visual Search" aria-label="Visual Search">
               <svg className="camera-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
                 <circle cx="12" cy="13" r="4"></circle>
@@ -194,7 +267,7 @@ export default function Header() {
               <input
                 type="text"
                 className="search-bar-input"
-                placeholder="Search items for your project"
+                placeholder={isListening ? "Listening..." : "Search items"}
                 style={{ outline: 'none', border: 'none', boxShadow: 'none' }}
                 value={searchQuery}
                 onChange={(e) => {
@@ -213,6 +286,18 @@ export default function Header() {
                   }
                 }}
               />
+              <div
+                className={`mic-icon-container ${isListening ? 'listening' : ''}`}
+                onClick={(e) => { e.preventDefault(); e.stopPropagation(); startVoiceSearch(); }}
+                title="Voice Search"
+                aria-label="Voice Search"
+              >
+                <svg className="mic-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                </svg>
+              </div>
               <div className="camera-icon-container" onClick={(e) => { e.preventDefault(); setIsVisualSearchOpen(true); closeMenus(); }}>
                 <svg className="camera-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>

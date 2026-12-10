@@ -1,86 +1,58 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Link, useNavigate } from 'react-router-dom';
+import { TypeAnimation } from 'react-type-animation';
 
-import { COMPANY_INFO } from '../utils/constants';
+gsap.registerPlugin(ScrollTrigger);
+import { Link, useNavigate } from 'react-router-dom';
+import CountUpPkg from 'react-countup';
+const CountUp = CountUpPkg.default || CountUpPkg;
+import { COMPANY_INFO, GRANITE_TYPES, PROJECTS } from '../utils/constants';
+import { useDemand } from '../context/DemandContext';
+import { useDbProducts } from '../utils/useDbProducts';
+import '../styles/pages.css';
 import SEOHead from '../components/SEOHead';
 import { getOrganizationSchema, getLocalBusinessSchema } from '../utils/seo';
 
+import GraniteCarousel from './corousal/GraniteCorousal';
+import MarbleCarousel from './corousal/MarbleCorousal';
+import IndianMarbleCarousel from './corousal/IndianMarbleCorousal';
+import SandStoneCarousel from './corousal/SandStoneCorousal';
 import ReviewsCarousel from './corousal/ReviewsCorousal';
-
-import '../styles/pages.css';
-import '../styles/HomeBetterments.css';
-
-gsap.registerPlugin(ScrollTrigger);
-
-// The 4 Signature Royal Stone Disciplines
-const ROYAL_COLLECTIONS = [
-  {
-    id: 'rc-granite',
-    tag: 'Igneous Heritage',
-    title: 'Granites of India',
-    sub: 'Black Galaxy, Alaska White, Blue Dunes & Tan Brown',
-    image: '/granite_images/Black Galaxy Granite.webp',
-    link: '/category/granite'
-  },
-  {
-    id: 'rc-marble',
-    tag: 'Metamorphic Luxury',
-    title: 'Italian & Makrana Marble',
-    sub: 'Imported Statuario, Carrara & Pristine Makrana White',
-    image: '/marble/white.png',
-    link: '/category/marble'
-  },
-  {
-    id: 'rc-gemstone',
-    tag: 'Haute Couture',
-    title: 'Royal Gemstones & Onyx',
-    sub: 'Backlit Wild Agate, Amethyst & Translucent Honey Onyx',
-    image: '/home_prod/gold.png',
-    link: '/royal-gem-stones'
-  },
-  {
-    id: 'rc-sandstone',
-    tag: 'Architectural Facades',
-    title: 'Rajasthan Sandstone',
-    sub: 'Kandla Grey, Teakwood, Mandana & Landscaping Pavers',
-    image: '/home_prod/blue.png',
-    link: '/category/sandstone'
-  }
-];
+import ProjectGallery from '../components/ProjectGallery';
+import FAQ from '../components/FAQ';
 
 export default function Home() {
+  const graniteProducts = useDbProducts('Granite', GRANITE_TYPES);
+  const [typingStep, setTypingStep] = useState(0);
+  const styles = {
+    section: { backgroundColor: '#fdfbf8', padding: '50px 0', textAlign: 'center', overflow: 'hidden' },
+  };
   const navigate = useNavigate();
+  const { addDemand, demands, removeDemand } = useDemand();
 
   const intExtContainerRef = useRef(null);
   const interiorRef = useRef(null);
   const exteriorRef = useRef(null);
 
-  // GSAP animations for diagonal split applications (active only on desktop > 768px)
   useEffect(() => {
-    if (
-      intExtContainerRef.current &&
-      interiorRef.current &&
-      exteriorRef.current &&
-      window.innerWidth > 768
-    ) {
+    if (intExtContainerRef.current && interiorRef.current && exteriorRef.current) {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: intExtContainerRef.current,
-          start: 'top 80%',
+          start: "top 80%",
         }
       });
 
       tl.fromTo(interiorRef.current,
         { xPercent: -100, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 1.2, ease: 'power3.out' },
+        { xPercent: 0, opacity: 1, duration: 1.2, ease: "power3.out" },
         0
       );
 
       tl.fromTo(exteriorRef.current,
         { xPercent: 100, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 1.2, ease: 'power3.out' },
+        { xPercent: 0, opacity: 1, duration: 1.2, ease: "power3.out" },
         0
       );
 
@@ -90,7 +62,7 @@ export default function Home() {
         duration: 12,
         repeat: -1,
         yoyo: true,
-        ease: 'sine.inOut',
+        ease: "sine.inOut",
         delay: 1.2
       });
 
@@ -100,18 +72,11 @@ export default function Home() {
         duration: 15,
         repeat: -1,
         yoyo: true,
-        ease: 'sine.inOut',
+        ease: "sine.inOut",
         delay: 1.2
       });
     }
   }, []);
-
-  const scrollToCollections = () => {
-    const el = document.getElementById('collections');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <>
@@ -125,147 +90,101 @@ export default function Home() {
           ]
         }}
       />
-
       <div className="rotate-on-load page home-page">
-        {/* ============================================================
-            1. HERO SECTION (ROYAL, STATELY, SERENE)
-            ============================================================ */}
-        <section className="km-hero-container">
-          <video
-            src="/hero.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="none"
-            className="hero-video"
-          ></video>
+        {/* Hero Section */}
+        <section className="hero">
+          <div className="hero-background">
+            <video
+              src="/hero.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="none"
+              className="hero-video"
+            ></video>
+            <div className="hero-overlay" style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              alignItems: 'center',
+              color: 'white',
+              textAlign: 'center',
+              padding: '20px',
+              backgroundColor: 'rgba(0,0,0,0.4)'
+            }}>
 
-          <div className="km-hero-overlay">
-            <div className="km-hero-royal-overline">
-              EST. {COMPANY_INFO.established || '2008'} • KISHANGARH, RAJASTHAN
-            </div>
-
-            <h1 className="km-hero-brand-title">
-              KM <span className="km-hero-gold-accent">STONEX</span>
-            </h1>
-
-            <div className="km-hero-royal-statement">
-              Atelier of Rare & Monumental Natural Stones
-            </div>
-
-            <p className="km-hero-royal-sub">
-              Direct quarry sourcing of the world’s most enduring granites, imported Italian marbles, 
-              and translucent gemstones for landmark residences and discerning architectural spaces.
-            </p>
-
-            <div className="km-hero-cta-group">
-              <button
-                type="button"
-                onClick={scrollToCollections}
-                className="km-btn-gold"
-              >
-                Explore Collections &rarr;
-              </button>
-              <Link to="/get-quote" className="km-btn-glass">
-                Private Consultation
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================
-            2. EDITORIAL HERITAGE SECTION (QUIET LUXURY & PROVENANCE)
-            ============================================================ */}
-        <section className="km-heritage-section" id="heritage">
-          <div className="km-heritage-container">
-            <p className="km-heritage-quote">
-              "Stone is sculpted across geological eras. At KM Stonex, we honor nature’s monumental 
-              craftsmanship with millimeter precision and unwavering architectural integrity."
-            </p>
-
-            <div className="km-heritage-author">
-              The KM Stonex Atelier Standard
-            </div>
-
-            <div className="km-heritage-triad">
-              <div className="km-triad-item">
-                <span className="km-triad-num">01</span>
-                <h3 className="km-triad-title">Quarry Provenance</h3>
-                <p className="km-triad-desc">
-                  Direct gangsaw block selection from virgin quarries in Kishangarh, Makrana, 
-                  South India, and Carrara—guaranteeing first-choice mineral density.
-                </p>
+              {/* Line 1: STONEO INDIA */}
+              <div style={{ minHeight: 'clamp(40px, 6vw, 80px)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {typingStep === 0 && (
+                  <TypeAnimation
+                    sequence={['STONEO INDIA', () => setTypingStep(2)]}
+                    wrapper="h1"
+                    cursor={true}
+                    speed={200}
+                    style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: 'clamp(32px, 5vw, 64px)', fontWeight: '500', margin: 0, lineHeight: '1', textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}
+                  />
+                )}
+                {typingStep >= 1 && (
+                  <h1 style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: 'clamp(32px, 5vw, 64px)', fontWeight: '500', margin: 0, lineHeight: '1', textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
+                    STONEO INDIA
+                  </h1>
+                )}
               </div>
 
-              <div className="km-triad-item">
-                <span className="km-triad-num">02</span>
-                <h3 className="km-triad-title">Italian Precision Calibration</h3>
-                <p className="km-triad-desc">
-                  Processed on automated multi-wire diamond gang-saws and 24-head resin polishing 
-                  lines, achieving 0.5mm joint tolerance and mirror-gloss reflection.
-                </p>
+              {/* Spacer above WE EXPERTISE IN */}
+              <div style={{ height: 'clamp(30px, 5vw, 50px)' }}></div>
+
+              {/* Line 3: WE EXPERTISE IN */}
+              <div style={{ minHeight: 'clamp(24px, 3.5vw, 36px)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {typingStep === 2 && (
+                  <TypeAnimation
+                    sequence={[
+                      1000,
+                      'WE EXPERTISE IN',
+                      () => setTypingStep(3)
+                    ]}
+                    wrapper="h3"
+                    cursor={true}
+                    speed={200}
+                    style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: 'clamp(18px, 2.5vw, 28px)', fontWeight: '400', margin: 0, letterSpacing: '2px', color: '#ffffff', textShadow: '2px 2px 6px rgba(0,0,0,0.9)', lineHeight: '1' }}
+                  />
+                )}
+                {typingStep >= 3 && (
+                  <h3 style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: 'clamp(18px, 2.5vw, 28px)', fontWeight: '400', margin: 0, letterSpacing: '2px', color: '#ffffff', textShadow: '2px 2px 6px rgba(0,0,0,0.9)', lineHeight: '1' }}>
+                    WE EXPERTISE IN
+                  </h3>
+                )}
               </div>
 
-              <div className="km-triad-item">
-                <span className="km-triad-num">03</span>
-                <h3 className="km-triad-title">White-Glove Architecture</h3>
-                <p className="km-triad-desc">
-                  CAD book-match slab mapping, bespoke waterjet medallions, and fumigated 
-                  wooden crate packaging ensuring seamless delivery across India and worldwide.
-                </p>
+              {/* Spacer below WE EXPERTISE IN */}
+              <div style={{ height: 'clamp(15px, 3vw, 30px)' }}></div>
+
+              {/* Line 4: STONES */}
+              <div style={{ minHeight: 'clamp(32px, 5vw, 50px)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {typingStep === 3 && (
+                  <TypeAnimation
+                    sequence={[
+                      'GRANITES', 2000,
+                      'MARBLES', 2000,
+                      'SEMI PRECIOUS STONES', 2000,
+                    ]}
+                    wrapper="h2"
+                    cursor={true}
+                    speed={50}
+                    repeat={Infinity}
+                    style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: 'clamp(24px, 4vw, 42px)', fontWeight: '600', margin: 0, color: '#f3c669', fontStyle: 'italic', textShadow: '2px 2px 4px rgba(0,0,0,0.8)', lineHeight: '1' }}
+                  />
+                )}
               </div>
             </div>
           </div>
         </section>
 
-        {/* ============================================================
-            3. THE FOUR SIGNATURE STONE DISCIPLINES (ROYAL SHOWCASE)
-            ============================================================ */}
-        <section className="km-disciplines-section" id="collections">
-          <div className="km-section-header">
-            <span className="km-pre-title">Curated Slabs</span>
-            <h2 className="km-main-heading">The Four Signature Stone Disciplines</h2>
-            <p className="km-heading-desc">
-              Explore hand-selected natural stone varieties ready for monolithic fabrication.
-            </p>
-          </div>
-
-          <div className="km-disciplines-grid">
-            {ROYAL_COLLECTIONS.map((item) => (
-              <Link
-                key={item.id}
-                to={item.link}
-                className="km-discipline-card"
-                aria-label={`Explore ${item.title}`}
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="km-discipline-bg"
-                  loading="lazy"
-                />
-                <div className="km-discipline-overlay"></div>
-                <div className="km-discipline-content">
-                  <span className="km-discipline-tag">{item.tag}</span>
-                  <h3 className="km-discipline-title">{item.title}</h3>
-                  <p className="km-discipline-sub">{item.sub}</p>
-                  <span className="km-discipline-link">
-                    Explore Slabs &rarr;
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* ============================================================
-            4. ROYAL GEM STONES SHOWCASE (CINEMATIC BANNER)
-            ============================================================ */}
-        <section className="km-gemstones-section">
+        <section className="containerr" style={{ marginBottom: "clamp(16px, 2.5vw, 28px)" }}>
           <div
-            className="km-gemstones-card"
             onClick={() => navigate('/royal-gem-stones')}
+            style={{ cursor: "pointer", position: "relative", width: "100%", height: "100%", borderRadius: "20px", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}
           >
             <video
               src="/royal_gem_stones.mp4"
@@ -274,158 +193,207 @@ export default function Home() {
               muted
               playsInline
               preload="none"
-              className="km-gemstones-video"
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                zIndex: 1
+              }}
             ></video>
-            <div className="km-gemstones-overlay"></div>
-            <div className="km-gemstones-content">
-              <span className="km-gemstones-tag">
-                Haute Couture Natural Surfaces
-              </span>
-              <h2 className="km-gemstones-title">
-                The Royal Gemstone Collection
-              </h2>
-              <p className="km-gemstones-desc">
-                Handcrafted Agate, Amethyst, Petrified Wood & Translucent Quartz Slabs for Backlit Luxury Walls
-              </p>
-              <span className="km-btn-gold">
-                Discover Royal Gems &rarr;
-              </span>
-            </div>
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+                backgroundColor: "rgba(0, 0, 0, 0.4)",
+                zIndex: 2
+              }}
+            ></div>
+            <h1 style={{ position: "relative", zIndex: 3, color: "white", margin: 0, textTransform: "uppercase", letterSpacing: "3px" }}>EXPLORE LUXURY</h1>
           </div>
         </section>
 
-        {/* ============================================================
-            5. SPLIT APPLICATIONS SECTION (INTERIOR & EXTERIOR)
-            ============================================================ */}
-        <section className="km-split-app-section" id="application">
-          <div ref={intExtContainerRef} className="km-split-container">
+        <section className="containerr" id="application">
+          {/* <h1>Applications</h1> */}
+
+          <div ref={intExtContainerRef} style={{
+            position: "relative",
+            width: "100%",
+            height: "100%",
+            borderRadius: "20px",
+            overflow: "hidden",
+            border: "0.5px solid rgba(0,0,0,0.15)",
+            // backgroundColor: "#111"
+          }}>
             {/* Interior */}
-            <div
-              ref={interiorRef}
-              onClick={() => navigate('/application/interior')}
-              className="km-split-half km-split-interior"
-            >
-              <img
-                src="https://thethekedaar.in/assets/images/moreInfo/5.webp"
-                alt="Luxury Interior Stone Spaces"
-                className="km-split-img"
-              />
-              <div className="km-split-scrim"></div>
-              <div className="km-split-content-int">
-                <span className="km-app-tag">
-                  Interior Spaces
-                </span>
-                <span className="km-app-title">
-                  Kitchen Countertops, Flooring & Bespoke Vanities
-                </span>
-                <span className="km-app-sub">
-                  Explore Indoor Applications &rarr;
-                </span>
+            <div ref={interiorRef} onClick={() => { navigate('application/interior') }} style={{
+              position: "absolute",
+              inset: 0,
+              clipPath: "polygon(0 0, 60% 0, 40% 100%, 0 100%)",
+              cursor: "pointer",
+              transformOrigin: "center center"
+            }}>
+              <img src="https://thethekedaar.in/assets/images/moreInfo/5.webp" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <div style={{ position: "absolute", inset: 0, backgroundColor: "rgba(0,0,0,0.45)" }}></div>
+              <div style={{
+                position: "absolute",
+                top: 0, left: 0, bottom: 0, width: "45%",
+                display: "flex", flexDirection: "column",
+                alignItems: "flex-start", justifyContent: "center",
+                padding: "clamp(12px, 4%, 40px)", gap: "6px",
+                pointerEvents: "none"
+              }}>
+                <span style={{ fontSize: "clamp(11px, 2.5vw, 15px)", fontWeight: 500, color: "rgba(255,255,255,0.7)", letterSpacing: "0.06em", textTransform: "uppercase" }}>Interior</span>
+                <span style={{ fontSize: "clamp(13px, 3vw, 18px)", fontWeight: 500, color: "#fff", lineHeight: 1.3 }}>Indoor spaces &<br />built environments</span>
               </div>
             </div>
 
             {/* Exterior */}
-            <div
-              ref={exteriorRef}
-              onClick={() => navigate('/application/exterior')}
-              className="km-split-half km-split-exterior"
-            >
-              <img
-                src="https://www.maramani.com/cdn/shop/articles/house-2252301_640_4a79bfef-9331-4a70-a3ff-34fc1d2dd9ff.jpg"
-                alt="Exterior Natural Stone Architecture"
-                className="km-split-img"
-              />
-              <div className="km-split-scrim"></div>
-              <div className="km-split-content-ext">
-                <span className="km-app-tag">
-                  Exterior Architecture
-                </span>
-                <span className="km-app-title">
-                  Elevation Cladding, Paving & Poolside Landscapes
-                </span>
-                <span className="km-app-sub">
-                  Explore Outdoor Applications &rarr;
-                </span>
+            <div ref={exteriorRef} onClick={() => { navigate('application/exterior') }} style={{
+              position: "absolute",
+              inset: 0,
+              clipPath: "polygon(60% 0, 100% 0, 100% 100%, 40% 100%)",
+              cursor: "pointer",
+              transformOrigin: "center center"
+            }}>
+              <img src="https://www.maramani.com/cdn/shop/articles/house-2252301_640_4a79bfef-9331-4a70-a3ff-34fc1d2dd9ff.jpg" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <div style={{ position: "absolute", inset: 0, backgroundColor: "rgba(0,0,0,0.45)" }}></div>
+              <div style={{
+                position: "absolute",
+                top: 0, right: 0, bottom: 0, width: "55%",
+                display: "flex", flexDirection: "column",
+                alignItems: "flex-end", justifyContent: "center",
+                padding: "clamp(12px, 4%, 40px)", gap: "6px",
+                textAlign: "right",
+                pointerEvents: "none"
+              }}>
+                <span style={{ fontSize: "clamp(11px, 2.5vw, 15px)", fontWeight: 500, color: "rgba(255,255,255,0.7)", letterSpacing: "0.06em", textTransform: "uppercase" }}>Exterior</span>
+                <span style={{ fontSize: "clamp(13px, 3vw, 18px)", fontWeight: 500, color: "#fff", lineHeight: 1.3 }}>Outdoor spaces &<br />open environments</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ============================================================
-            6. ARCHITECTURAL TESTIMONIALS & REVIEWS
-            ============================================================ */}
-        <section style={{ padding: '20px 0 40px' }}>
+        <section style={{ backgroundColor: "#ffffff", color: "#111", padding: "clamp(40px, 8vw, 80px) 20px", fontFamily: "var(--font-body, 'Manrope', sans-serif)" }}>
+          <div style={{ maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "30px", textAlign: "center" }}>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: "clamp(36px, 8vw, 56px)", fontWeight: 500, letterSpacing: "2px" }}>
+                <CountUp end={1000} duration={2.5} enableScrollSpy scrollSpyOnce />+
+              </div>
+              <div style={{ fontSize: "clamp(12px, 3vw, 16px)", textTransform: "uppercase", letterSpacing: "2px", color: "#666" }}>Slabs & Varieties Available</div>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: "clamp(36px, 8vw, 56px)", fontWeight: 500, letterSpacing: "2px" }}>
+                <CountUp end={25} duration={2.5} enableScrollSpy scrollSpyOnce />+
+              </div>
+              <div style={{ fontSize: "clamp(12px, 3vw, 16px)", textTransform: "uppercase", letterSpacing: "2px", color: "#666" }}>Years in Industry</div>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: "clamp(36px, 8vw, 56px)", fontWeight: 500, letterSpacing: "2px" }}>
+                <CountUp end={180000} separator="," duration={2.5} enableScrollSpy scrollSpyOnce />+
+              </div>
+              <div style={{ fontSize: "clamp(12px, 3vw, 16px)", textTransform: "uppercase", letterSpacing: "2px", color: "#666" }}>Sq. Ft. Facility Area</div>
+            </div>
+
+          </div>
+        </section>
+        <section>
+          <GraniteCarousel />
+        </section>
+
+
+        {/* <section>
+          <MarbleCarousel />
+        </section> */}
+
+        <section>
+          <MarbleCarousel />
+        </section>
+
+        {/* <section>
+          <SandStoneCarousel />
+        </section> */}
+
+
+        <section>
           <ReviewsCarousel />
         </section>
 
-        {/* ============================================================
-            7. KM STONEX ATELIER & SHOWROOM (KISHANGARH)
-            ============================================================ */}
-        <section className="km-experience-section">
-          <div className="km-experience-card">
-            <div className="km-experience-info">
-              <span className="km-pre-title">Kishangarh Atelier & Showroom</span>
-              <h2>Experience Our Raw & Finished Slabs In Person</h2>
-              <p>
-                Visit our expansive stone yard and gallery in Kishangarh, Rajasthan. 
-                Touch raw natural stone textures, inspect book-matched slab arrangements, 
-                and consult with our architectural stone advisors for your residential or commercial project.
-              </p>
+        <ProjectGallery />
 
-              <div className="km-contact-rows">
-                <div className="km-contact-row-item">
-                  <div className="km-contact-icon-badge">📍</div>
-                  <div>
-                    <h4>Atelier Address</h4>
+        <FAQ />
+
+        {/* Showroom Section */}
+        <section className="luxury-showroom-section">
+          <div className="showroom-luxury-card">
+            <div className="showroom-info-col">
+              <h2>Visit Our Experience Centre</h2>
+              <p>
+                Explore 8,000+ premium natural stone slabs in-person. Our architectural consultants are there for private tours and sample viewing.
+              </p>
+              {/* <div className="showroom-details-grid">
+                <div className="showroom-detail-item">
+                  <div className="detail-icon-circle">📍</div>
+                  <div className="detail-text">
+                    <h4>Atelier & Showroom Address</h4>
                     <p>{COMPANY_INFO.address}</p>
                   </div>
                 </div>
-
-                <div className="km-contact-row-item">
-                  <div className="km-contact-icon-badge">⏰</div>
-                  <div>
+                <div className="showroom-detail-item">
+                  <div className="detail-icon-circle">🕐</div>
+                  <div className="detail-text">
                     <h4>Visiting Hours</h4>
-                    <p>{COMPANY_INFO.businessHours} (All 7 Days Open)</p>
+                    <p>{COMPANY_INFO.businessHours}</p>
                   </div>
                 </div>
-
-                <div className="km-contact-row-item">
-                  <div className="km-contact-icon-badge">📞</div>
-                  <div>
+                <div className="showroom-detail-item">
+                  <div className="detail-icon-circle">📞</div>
+                  <div className="detail-text">
                     <h4>Direct Specialist Line</h4>
                     <p>
-                      <a href={`tel:+91${COMPANY_INFO.phone}`}>+91-{COMPANY_INFO.phone}</a> | <a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a>
+                      <a href={`tel:${COMPANY_INFO.phone}`}>+91 {COMPANY_INFO.phone}</a>
                     </p>
                   </div>
                 </div>
-              </div>
-
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <a
-                  href="https://www.google.com/maps/dir//KM+Stonex,+Kali+Dungri,+Khatoli,+Rajasthan+305801/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="km-btn-gold"
-                >
-                  Get Directions in Google Maps &rarr;
-                </a>
-                <Link to="/get-quote" className="km-btn-glass" style={{ color: '#111', borderColor: '#ccc' }}>
-                  Schedule Private Tour
-                </Link>
-              </div>
+              </div> */}
             </div>
 
-            <div className="km-experience-map">
+            <div className="showroom-map-col">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.4872!2d74.8455201!3d26.6497679!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39695ef1819f25f_!2sKM+Stonex!5e0!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3567.89!2d74.8555761!3d26.6517835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396bf3273cae0989%3A0x40c392f780846f8c!2sStoneo%20India!5e0!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin"
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="KM Stonex Kishangarh Showroom Location"
+                title="Stoneo India Showroom Location"
               />
+              <div className="map-hover-banner">
+                <div className="map-banner-text">
+                  <span className="map-banner-title">Stoneo India</span>
+                  <span className="map-banner-address">Makrana Rd, Kali Dungri, Kishangarh, Rajasthan 305801</span>
+                </div>
+                <a
+                  href="https://maps.app.goo.gl/FUWE4KhZWtqct6VF7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="open-maps-chip"
+                >
+                  Open Google Maps
+                </a>
+              </div>
             </div>
           </div>
         </section>
+
+        {/* Call to Action */}
+
       </div>
     </>
   );

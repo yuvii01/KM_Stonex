@@ -102,15 +102,15 @@ export default function Blogs() {
                 <FadeUp>
                     <div className="editorial-badge-pill">
                         <span className="editorial-pulse-dot"></span>
-                        KM Stonex Journal • Insightful Blogs
+                        Stoneo Journal • Insightful Blogs
                     </div>
                 </FadeUp>
                 <FadeUp delay={0.1}>
-                    <h1>The KM Stonex Journal</h1>
+                    <h1>The Stoneo Journal</h1>
                 </FadeUp>
                 <FadeUp delay={0.2}>
                     <p>
-                        Discover masterclass design guides, quarry explorations, and expert natural stone curation from KM Stonex.
+                        Discover masterclass design guides, quarry explorations, and expert natural stone curation from Stoneo.
                     </p>
                 </FadeUp>
             </section>
@@ -119,7 +119,7 @@ export default function Blogs() {
             <section className="blogs-curation-section">
                 <div className="blogs-curation-bar">
                     <div className="search-input-wrapper">
-                        <span className="search-icon">ðŸ”</span>
+                        <span className="search-icon">🔍</span>
                         <input
                             type="text"
                             className="blog-search-input"
@@ -190,7 +190,7 @@ export default function Blogs() {
             {loading ? (
                 <div className="blogs-state-container">
                     <div className="blogs-loader-spinner"></div>
-                    <h3>Loading KM Stonex Journal...</h3>
+                    <h3>Loading Stoneo Journal...</h3>
                     <p>Curating the latest stone design guides and atelier features.</p>
                 </div>
             ) : filteredBlogs.length === 0 ? (
@@ -227,7 +227,7 @@ export default function Blogs() {
                                         {leadArticle.tags && leadArticle.tags.length > 0 && (
                                             <span className="article-tag-pill">#{leadArticle.tags[0]}</span>
                                         )}
-                                        <span className="article-read-time">• {leadArticle.readTime || '4 Min Read'} • {leadArticle.category || leadArticle.author || leadArticle.name || 'KM Stonex Editorial'}</span>
+                                        <span className="article-read-time">● {leadArticle.readTime || '4 Min Read'} • {leadArticle.category || leadArticle.author || leadArticle.name || 'Stoneo Editorial'}</span>
                                     </div>
                                     <h2 className="featured-title">{leadArticle.title}</h2>
                                     <p className="featured-excerpt">{leadArticle.excerpt}</p>
@@ -277,7 +277,7 @@ export default function Blogs() {
 
                                             <div className="card-footer">
                                                 <span className="card-read-more">Read Article →</span>
-                                                <span className="card-date">• {post.category || post.author || post.name || 'KM Stonex Editorial'}</span>
+                                                <span className="card-date">● {post.category || post.author || post.name || 'Stoneo Editorial'}</span>
                                             </div>
                                         </div>
                                     </div>

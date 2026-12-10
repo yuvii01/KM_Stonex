@@ -329,7 +329,7 @@ export default function VisualSearchModal({ isOpen, onClose }) {
 
         {mode === 'upload' ? (
           <div className="vs-upload-view">
-            <h2>KM Stonex Image Match</h2>
+            <h2>Stoneo Image Match</h2>
             <p>Upload an image and see similar items available for sampling.</p>
 
             <div className="vs-dropzone">

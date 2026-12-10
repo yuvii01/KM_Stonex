@@ -10,6 +10,95 @@ gsap.registerPlugin(ScrollTrigger);
 
 import { gemstoneImages } from '../gemstoneImages';
 
+export const STONE_NAME_MAP = {
+  // Agate
+  indianblueagate: "Indian Blue Agate",
+  blackagate: "Black Agate",
+  mixagate: "Mix Agate",
+  crystalagate: "Crystal Agate",
+  greyagate: "Grey Agate",
+  yellowagate: "Yellow Agate",
+  brownagate: "Brown Agate",
+  mossagate: "Moss Agate",
+  fossilagate: "Fossil Agate",
+
+  // Quartz
+  whitequartz: "White Quartz",
+  smokeyquartz: "Smokey Quartz",
+  rosequartz: "Rose Quartz",
+  greenaventurine: "Green Aventurine",
+  bluecalcite: "Blue Calcite",
+  greenfluorite: "Green Fluorite",
+  hemotiedquartz: "Hematoid Quartz",
+  amethyst: "Amethyst",
+  goldenquartz: "Golden Quartz",
+  lightgoldenquartz: "Light Golden Quartz",
+  crystalquartz: "Crystal Quartz",
+  smokeyquartzdark: "Dark Smokey Quartz",
+
+  // Gemstone
+  sodaliteblue: "Blue Sodalite",
+  tigereye: "Tiger Eye",
+  lapizlazuli: "Lapis Lazuli",
+  septaria: "Septarian",
+  sodalitepurple: "Purple Sodalite",
+  tigereyeblue: "Blue Tiger Eye",
+  amazonite: "Amazonite",
+  blueapatite: "Blue Apatite",
+  blackobsidian: "Black Obsidian",
+  blackobsidiansilver: "Silver Black Obsidian",
+  labrodorite: "Labradorite",
+  malachiteflower: "Malachite Flower",
+
+  // Shellstone
+  goldenmop: "Golden Mother of Pearl",
+  blackmop: "Black Mother of Pearl",
+  whitemop: "White Mother of Pearl",
+  greenabelone: "Green Abalone",
+
+  // Fossil
+  petrifiedwood: "Petrified Wood",
+  yellowfossil: "Yellow Fossil",
+  whitepetrifiedwood: "White Petrified Wood",
+  petrifiedwoodretro: "Retro Petrified Wood",
+
+  // Jasper
+  redjasper: "Red Jasper",
+  jamacianjasper: "Jamaican Jasper",
+  mockitejasper: "Mookaite Jasper",
+  greenjasper: "Green Jasper",
+  desertjasper: "Desert Jasper",
+  shellfintjasper: "Shell Flint Jasper",
+  angeljasper: "Angel Jasper"
+};
+
+export const formatStoneDisplayName = (rawName, categoryName) => {
+  if (!rawName) return categoryName || 'Natural Stone';
+  const cleanKey = rawName.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (STONE_NAME_MAP[cleanKey]) {
+    return STONE_NAME_MAP[cleanKey];
+  }
+  let formatted = rawName
+    .replace(/[-_]/g, ' ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/(agate|quartz|jasper|fossil|stone|calcite|aventurine|fluorite|sodalite|obsidian|wood)/gi, ' $1')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return formatted.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+};
+
+const COLLECTION_DESCRIPTIONS = {
+  'table-top': "Handcrafted luxury semi-precious stone table tops, custom-designed as opulent centerpieces for bespoke dining and living spaces.",
+  'wash-basin': "Artisanal sculpted gemstone wash basins combining rare natural minerals with sophisticated architectural elegance.",
+  'back-panel': "Luminous backlit semi-precious stone back panels engineered for breathtaking ambient feature walls and luxury bar cladding.",
+  'agate': "Mesmerizing semi-precious natural agate slabs with translucent concentric banding for luxury backlit architectural applications.",
+  'quartz': "Resilient crystalline quartz surfaces blending ethereal beauty with enduring scratch and heat resistance.",
+  'gemstone': "Rare specimen-grade gemstone slabs including Malachite and Lapis Lazuli, hand-assembled for elite luxury interiors.",
+  'shellstone': "Pearlescent organic shellstone surfaces infused with coastal marine treasures for refined luxury design.",
+  'fossil': "Authentic prehistoric fossil stone surfaces preserving deep geological history in museum-grade architectural slabs.",
+  'jasper': "Rich, dense natural jasper stone slabs showcasing bold organic veining and deep grounding warmth."
+};
+
 // Dummy products to populate the collection
 const STONE_TYPES = ["Agate", "Quartz", "Gemstone", "Shellstone", "Fossil", "Jasper"];
 
@@ -19,9 +108,8 @@ const generateDummyProducts = (categoryName, collectionId) => {
   if (images && images.length > 0) {
     return images.map((img, index) => {
       const isTranslucent = Math.random() > 0.5;
-      // Extract filename without extension to use as a better name
       const rawName = img.split('/').pop().replace(/\.[^/.]+$/, "");
-      const displayName = rawName.charAt(0).toUpperCase() + rawName.slice(1).replace(/([A-Z])/g, ' $1');
+      const displayName = formatStoneDisplayName(rawName, categoryName);
 
       return {
         id: index + 1,
@@ -112,13 +200,15 @@ const RoyalCollection = ({ showFilters = false }) => {
   return (
     <div className="royal-collection-page page">
       <SEOHead
-        pageKey="home"
-        title={`${categoryName} Collection | Royal Gem Stones`}
+        pageKey="royalCollection"
+        title={`${categoryName} Collection | Royal Gem Surfaces`}
+        description={COLLECTION_DESCRIPTIONS[collectionIdLower] || `Handcrafted semi-precious ${categoryName.toLowerCase()} surfaces designed for bespoke luxury interior architecture.`}
+        keywords={`${categoryName.toLowerCase()} collection, ${categoryName.toLowerCase()} slabs, semi precious ${categoryName.toLowerCase()}, luxury surfaces Kishangarh, Royal Gem Surfaces`}
       />
 
       <section className="collection-header">
         <h1>THE {categoryName} COLLECTION</h1>
-        <p>Explore our exclusive range of {categoryName.toLowerCase()} products, crafted for the ultimate luxurious aesthetic. Hand-selected for quality, elegance, and timeless beauty.</p>
+        <p>{COLLECTION_DESCRIPTIONS[collectionIdLower] || `Handcrafted semi-precious ${categoryName.toLowerCase()} surfaces designed for bespoke luxury interior architecture.`}</p>
       </section>
 
 
@@ -191,7 +281,7 @@ const RoyalCollection = ({ showFilters = false }) => {
           {/* 1. Raw Material Importation & Geological Origins */}
           <div className="knowledge-block">
             <div className="knowledge-text">
-              <h2>How {categoryName} is Imported &amp; Geological Origins</h2>
+              <h2>How Is {categoryName} Sourced &amp; Formed? Geological Origins</h2>
               {knowledge.importation && (
                 <p style={{ marginBottom: '20px', color: '#e0c080', fontWeight: '400' }}>
                   {knowledge.importation}

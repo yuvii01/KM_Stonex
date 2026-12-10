@@ -1,10 +1,6 @@
-require('dotenv').config();
+// require('dotenv').config();
 const dns = require('dns');
-try {
-    dns.setServers(['8.8.8.8', '8.8.4.4']); // Force Google DNS to fix SRV resolution issue on Windows
-} catch (e) {
-    // DNS setServers fallback
-}
+dns.setServers(['8.8.8.8', '8.8.4.4']); // Force Google DNS to fix SRV resolution issue in Node.js
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -14,138 +10,57 @@ const Product = require('./models/Product');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb+srv://Stoneo:Stoneo@stoneo.hydiprf.mongodb.net/?appName=stoneo";
 
 // Middleware
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
-let isDbConnected = false;
-
 // Connect to MongoDB
-mongoose.connect(MONGODB_URI, {
-    serverSelectionTimeoutMS: 5000,
-})
-.then(() => {
-    isDbConnected = true;
-    console.log("Connected to MongoDB Atlas successfully for KM Stonex!");
-})
-.catch((error) => {
-    isDbConnected = false;
-    console.warn("MongoDB connection warning:", error.message);
-});
-
-// Helper to sort products consistently
-const sortProductsByOrder = (arr) => {
-    if (!Array.isArray(arr)) return arr;
-    return arr.sort((a, b) => {
-        const orderA = (a && typeof a.sortOrder === 'number' && !isNaN(a.sortOrder)) ? a.sortOrder : 0;
-        const orderB = (b && typeof b.sortOrder === 'number' && !isNaN(b.sortOrder)) ? b.sortOrder : 0;
-        if (orderA !== orderB) {
-            return orderA - orderB;
-        }
-        const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-        const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-        if (timeA !== timeB) {
-            return timeB - timeA;
-        }
-        const idA = String(a._id || a.id || '');
-        const idB = String(b._id || b.id || '');
-        return idA.localeCompare(idB);
+mongoose.connect("mongodb+srv://Stoneo:Stoneo@stoneo.hydiprf.mongodb.net/?appName=stoneo")
+    .then(() => {
+        console.log("Connected to MongoDB successfully!");
+    })
+    .catch((error) => {
+        console.error("MongoDB connection error:", error);
     });
-};
 
-// Fallback blogs in case DB is offline
-const fallbackBlogs = [
-    {
-        id: "1",
-        _id: "1",
-        title: "The Ultimate Guide to Selecting Premium Granite for Modern Homes",
-        category: "Architectural Journal",
-        readTime: "5 Min Read",
-        excerpt: "Discover the best granite varieties, finishes, and durability factors to elevate your kitchen countertops and interior flooring.",
-        content: "Granite has long been celebrated as one of the most durable and visually stunning natural stones for architectural and interior design. From Black Galaxy to Alaska White, each slab carries unique veins and mineral compositions that tell a geological story millions of years in the making.\n\nAt KM Stonex, we source hand-selected granite blocks directly from top quarries to ensure unrivaled quality, stain resistance, and timeless elegance for both residential and commercial spaces.",
-        image: "/home_prod/black.png",
-        author: "KM Stonex Team",
-        date: "October 15, 2024",
-        tags: ["Granite", "Architecture", "Countertops"],
-        featuredProducts: ["Black Galaxy Granite", "Absolute Black Granite"]
-    },
-    {
-        id: "2",
-        _id: "2",
-        title: "Imported vs Indian Marble: Which is Right for Your Architecture?",
-        category: "Stone Guide",
-        readTime: "7 Min Read",
-        excerpt: "Compare imported Italian marble and rich Indian marble in terms of aesthetics, maintenance, and structural longevity.",
-        content: "When curating luxurious living spaces, the choice between imported and indigenous marble defines the character of the property. Imported varieties like Statuario and Botticino offer refined elegance and high luminosity, while Indian marbles like Makrana and Rainforest Green offer superior hardness and distinctive Indian heritage.\n\nUnderstanding porosity, sealing routines, and light reflection helps you make an informed decision for your project.",
-        image: "/marble/white.png",
-        author: "KM Stonex Team",
-        date: "October 28, 2024",
-        tags: ["Marble", "Italian Marble", "Indian Heritage"],
-        featuredProducts: ["Statuario Marble", "Makrana White"]
-    },
-    {
-        id: "3",
-        _id: "3",
-        title: "Sandstone Elegance: Transforming Exterior Facades and Landscapes",
-        category: "Landscape Design",
-        readTime: "4 Min Read",
-        excerpt: "Explore how naturally textured sandstone elevates patios, cladding, and walkways with weather-resistant charm.",
-        content: "Natural sandstone offers earthy tones, slip-resistant textures, and exceptional weather endurance. Perfect for external claddings, garden pathways, and poolside decks, sandstone effortlessly bridges interior luxury with outdoor natural aesthetics.\n\nLearn how our custom sizing and finish options can bring your architectural landscape visions to life.",
-        image: "/home_prod/gold.png",
-        author: "KM Stonex Team",
-        date: "November 02, 2024",
-        tags: ["Sandstone", "Exterior", "Landscape"],
-        featuredProducts: ["Kandla Grey Sandstone", "Teakwood Sandstone"]
-    }
-];
-
-// ===== BLOG ROUTES =====
 app.get('/api/blogs', async (req, res) => {
     try {
-        if (mongoose.connection.readyState === 1) {
-            const blogs = await Blog.find().sort({ createdAt: -1 });
-            if (blogs && blogs.length > 0) return res.json(blogs);
-        }
-        res.json(fallbackBlogs);
+        const blogs = await Blog.find().sort({ createdAt: -1 });
+        res.json(blogs);
     } catch (error) {
-        res.json(fallbackBlogs);
+        res.status(500).json({ message: "Error fetching blogs", error: error.message });
     }
 });
 
+// GET single blog by ID
 app.get('/api/blogs/:id', async (req, res) => {
     try {
-        if (mongoose.connection.readyState === 1) {
-            const blog = await Blog.findById(req.params.id);
-            if (blog) return res.json(blog);
-        }
-        const found = fallbackBlogs.find(b => b.id === req.params.id || b._id === req.params.id);
-        if (found) return res.json(found);
-        res.status(404).json({ message: "Blog not found" });
+        const blog = await Blog.findById(req.params.id);
+        if (!blog) return res.status(404).json({ message: "Blog not found" });
+        res.json(blog);
     } catch (error) {
-        const found = fallbackBlogs.find(b => b.id === req.params.id || b._id === req.params.id);
-        if (found) return res.json(found);
         res.status(500).json({ message: "Error fetching blog", error: error.message });
     }
 });
 
+// POST a new blog
 app.post('/api/blogs', async (req, res) => {
     try {
-        const { title, excerpt, content, image, author, date, tags, featuredProducts, category, readTime } = req.body;
+        const { title, excerpt, content, image, author, date, tags, featuredProducts } = req.body;
+
         const newBlog = new Blog({
             title,
-            category: category || 'Architectural Journal',
-            readTime: readTime || '5 Min Read',
             excerpt,
             content,
             image,
-            author: author || 'KM Stonex Team',
+            author,
             date,
             tags,
             featuredProducts
         });
+
         const savedBlog = await newBlog.save();
         res.status(201).json(savedBlog);
     } catch (error) {
@@ -153,6 +68,7 @@ app.post('/api/blogs', async (req, res) => {
     }
 });
 
+// PUT update a blog by ID
 app.put('/api/blogs/:id', async (req, res) => {
     try {
         const updatedBlog = await Blog.findByIdAndUpdate(
@@ -167,6 +83,7 @@ app.put('/api/blogs/:id', async (req, res) => {
     }
 });
 
+// DELETE a blog by ID
 app.delete('/api/blogs/:id', async (req, res) => {
     try {
         const deletedBlog = await Blog.findByIdAndDelete(req.params.id);
@@ -177,14 +94,40 @@ app.delete('/api/blogs/:id', async (req, res) => {
     }
 });
 
-// ===== PRODUCT ROUTES =====
+// ===== PRODUCT CRUD ROUTES =====
 
-// GET products list (lightweight metadata)
+// Helper to sort products consistently by sortOrder in Node.js memory
+// without exceeding MongoDB Atlas free tier 32MB in-database sort memory limit.
+const sortProductsByOrder = (arr) => {
+    if (!Array.isArray(arr)) return arr;
+    return arr.sort((a, b) => {
+        const orderA = (a && typeof a.sortOrder === 'number' && !isNaN(a.sortOrder)) ? a.sortOrder : 0;
+        const orderB = (b && typeof b.sortOrder === 'number' && !isNaN(b.sortOrder)) ? b.sortOrder : 0;
+        if (orderA !== orderB) {
+            return orderA - orderB;
+        }
+        // Stable sort fallback if sortOrder is identical
+        const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        if (timeA !== timeB) {
+            return timeB - timeA;
+        }
+        const idA = String(a._id || a.id || '');
+        const idB = String(b._id || b.id || '');
+        return idA.localeCompare(idB);
+    });
+};
+
+// GET all products (admin & frontend listing - lightweight without base64 images)
 app.get('/api/products/list', async (req, res) => {
     try {
         const filter = {};
         if (req.query.category && req.query.category !== 'All' && req.query.category !== 'all') {
-            filter.category = req.query.category;
+            if (req.query.category === 'Paving & Landscape' || req.query.category === 'Paving and Landscape') {
+                filter.category = { $in: ['Paving and Landscape', 'Paving & Landscape'] };
+            } else {
+                filter.category = req.query.category;
+            }
         }
         if (req.query.isRoyalGemStone !== undefined) {
             filter.isRoyalGemStone = req.query.isRoyalGemStone === 'true';
@@ -198,9 +141,12 @@ app.get('/api/products/list', async (req, res) => {
         if (req.query.interior) filter.interior = req.query.interior;
         if (req.query.exterior) filter.exterior = req.query.exterior;
 
+        // Exclude large base64 images array to keep payload ~170KB and query < 400ms, while keeping all metadata fields
         const products = await Product.find(filter, { images: 0 }).lean();
+
         sortProductsByOrder(products);
 
+        // Attach a lazy-load thumbnail URL endpoint so browser loads only visible card images on-demand
         const productsWithThumbnail = products.map(p => ({
             ...p,
             id: p._id || p.id,
@@ -213,7 +159,7 @@ app.get('/api/products/list', async (req, res) => {
     }
 });
 
-// GET single product thumbnail
+// GET single product thumbnail image (lazy loading for admin cards)
 app.get('/api/products/:id/thumbnail', async (req, res) => {
     try {
         const product = await Product.findById(req.params.id, { images: { $slice: 1 } }).lean();
@@ -223,26 +169,34 @@ app.get('/api/products/:id/thumbnail', async (req, res) => {
         const img = product.images[0];
         if (!img) return res.status(404).send('No image');
 
+        // If it's a base64 string, decode and send as binary image with Cache-Control
         const matches = img.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
         if (matches && matches.length === 3) {
             const contentType = matches[1];
             const buffer = Buffer.from(matches[2], 'base64');
             res.setHeader('Content-Type', contentType);
-            res.setHeader('Cache-Control', 'public, max-age=86400');
+            res.setHeader('Cache-Control', 'public, max-age=86400'); // Cache for 24 hours
             return res.send(buffer);
         }
 
+        // If it's a regular URL or path, redirect to it
         res.redirect(img);
     } catch (error) {
         res.status(500).send('Error loading thumbnail');
     }
 });
 
-// GET all products (full dataset)
+// GET all products (full data including images - used by frontend category pages)
 app.get('/api/products', async (req, res) => {
     try {
         const filter = {};
-        if (req.query.category && req.query.category !== 'All' && req.query.category !== 'all') filter.category = req.query.category;
+        if (req.query.category && req.query.category !== 'All' && req.query.category !== 'all') {
+            if (req.query.category === 'Paving & Landscape' || req.query.category === 'Paving and Landscape') {
+                filter.category = { $in: ['Paving and Landscape', 'Paving & Landscape'] };
+            } else {
+                filter.category = req.query.category;
+            }
+        }
         if (req.query.isRoyalGemStone !== undefined) {
             filter.isRoyalGemStone = req.query.isRoyalGemStone === 'true';
         }
@@ -255,6 +209,8 @@ app.get('/api/products', async (req, res) => {
         if (req.query.interior) filter.interior = req.query.interior;
         if (req.query.exterior) filter.exterior = req.query.exterior;
 
+        // NOTE: No .sort() in MongoDB query — large base64 images cause MongoDB Atlas free tier to exceed 32MB sort memory limit
+        // Sort in Node.js heap memory by sortOrder so customer UI matches admin panel order exactly.
         const products = await Product.find(filter).lean();
         sortProductsByOrder(products);
         res.json(products);
@@ -326,6 +282,53 @@ app.post('/api/products/seed', async (req, res) => {
     }
 });
 
+// POST convert product images to database Base64 URLs
+app.post('/api/products/convert-images', async (req, res) => {
+    const fs = require('fs');
+    const path = require('path');
+    try {
+        const products = await Product.find({});
+        const publicDir = path.join(__dirname, '../frontend/public');
+        let updatedCount = 0;
+        for (const p of products) {
+            let modified = false;
+            const newImages = [];
+            for (const img of (p.images || [])) {
+                if (!img || img.startsWith('data:image/')) {
+                    newImages.push(img);
+                    continue;
+                }
+                if (img.startsWith('/')) {
+                    const localPath = path.join(publicDir, img);
+                    if (fs.existsSync(localPath)) {
+                        try {
+                            const buffer = fs.readFileSync(localPath);
+                            const ext = path.extname(localPath).toLowerCase().replace('.', '') || 'jpeg';
+                            const mimeType = ext === 'jpg' ? 'image/jpeg' : `image/${ext}`;
+                            newImages.push(`data:${mimeType};base64,${buffer.toString('base64')}`);
+                            modified = true;
+                        } catch (e) {
+                            newImages.push(img);
+                        }
+                    } else {
+                        newImages.push(img);
+                    }
+                } else {
+                    newImages.push(img);
+                }
+            }
+            if (modified) {
+                p.images = newImages;
+                await p.save();
+                updatedCount++;
+            }
+        }
+        res.json({ message: `Successfully converted images to database URLs for ${updatedCount} products.` });
+    } catch (error) {
+        res.status(500).json({ message: "Error converting images", error: error.message });
+    }
+});
+
 // GET single product by ID
 app.get('/api/products/:id', async (req, res) => {
     try {
@@ -374,16 +377,16 @@ app.delete('/api/products/:id', async (req, res) => {
     }
 });
 
-// GET finish enum values
+// GET finish enum values (for frontend dropdowns)
 app.get('/api/enums/finish', (req, res) => {
     res.json(Product.FINISH_ENUM);
 });
 
-// GET category enum values
+// GET category enum values (for frontend dropdowns)
 app.get('/api/enums/category', (req, res) => {
     res.json(Product.CATEGORY_ENUM);
 });
 
 app.listen(PORT, () => {
-    console.log(`KM Stonex Backend Server running on port ${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });

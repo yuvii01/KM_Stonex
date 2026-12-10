@@ -94,7 +94,7 @@ export default function HomeDecor() {
     <>
       <SEOHead
         pageKey="home-decor"
-        title="Premium Home Decor | KM Stonex"
+        title="Premium Home Decor | Stoneo India"
         description="Discover the best natural stone home decor. Transform your space with warmth, elegance, and friendly aesthetics using our premium marble, granite, and sandstone."
       />
 

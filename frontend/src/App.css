@@ -4,7 +4,7 @@
   flex-direction: column;
   min-height: 100vh;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .main-content {
@@ -46,7 +46,8 @@ button {
 }
 
 /* Remove default list styles */
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
@@ -58,20 +59,29 @@ img {
 }
 
 /* Form elements */
-input, textarea, select {
+input,
+textarea,
+select {
   font-family: inherit;
   font-size: inherit;
   color: inherit;
 }
 
 /* Focus styles for accessibility */
-button:focus,
-input:focus,
-textarea:focus,
-select:focus,
-a:focus {
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+[tabindex]:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* Loading animation */
@@ -79,6 +89,7 @@ a:focus {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -96,33 +107,37 @@ a:focus {
     max-width: 100%;
     height: auto;
   }
-  
+
   /* Prevent layout shift on smaller screens */
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
-/* Mobile-first approach for touch targets */
+/* Safe mobile touch target adjustments for buttons and interactive controls */
 @media (max-width: 480px) {
   button,
-  a {
-    min-height: 44px;
-    min-width: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .btn,
+  .get-quote-btn,
+  .filter-btn {
+    min-height: 42px;
   }
-  
-  input, textarea, select {
-    font-size: 16px; /* Prevents zoom on iOS */
-    padding: 10px;
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    /* Prevents zoom on iOS */
+    padding: 10px 12px;
   }
 }
 
 /* Improve touch interaction on tablets */
 @media (min-width: 481px) and (max-width: 1024px) {
-  button, a {
+  button,
+  .btn,
+  .get-quote-btn,
+  .filter-btn {
     min-height: 40px;
   }
 }
@@ -131,5 +146,49 @@ a:focus {
 @media (max-width: 1024px) {
   .app {
     font-size: 16px;
+  }
+}
+
+/* Floating Demand Button */
+.floating-demand-btn {
+  position: fixed;
+  bottom: 90px;
+  right: 30px;
+  background-color: #3d2b0f;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 2147483647;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.floating-demand-badge {
+  background-color: #d4b400;
+  color: #1a1a0e;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .floating-demand-btn {
+    bottom: 80px;
+    right: 15px;
+    padding: 10px 16px;
+    font-size: 14px;
+    z-index: 2147483647;
   }
 }

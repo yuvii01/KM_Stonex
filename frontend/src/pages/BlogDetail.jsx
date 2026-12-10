@@ -145,7 +145,7 @@ export default function BlogDetail() {
             <div className="bd-page-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '75vh' }}>
                 <div style={{ textAlign: 'center' }}>
                     <h2 style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: '32px', color: '#111' }}>Loading Blog...</h2>
-                    <p style={{ color: '#777', marginTop: '10px' }}>Retrieving monograph from KM Stonex Editorial archives</p>
+                    <p style={{ color: '#777', marginTop: '10px' }}>Retrieving monograph from Stoneo Editorial archives</p>
                 </div>
             </div>
         );
@@ -198,7 +198,7 @@ export default function BlogDetail() {
                     </button>
 
                     <div className="bd-breadcrumb">
-                        <span>KM Stonex Editorial</span> /{' '}
+                        <span>Stoneo Editorial</span> /{' '}
                         <span>Architectural Journal</span> /{' '}
                         <span className="bd-breadcrumb-current">{post.category || 'Monograph'}</span>
                     </div>
@@ -216,7 +216,7 @@ export default function BlogDetail() {
                     <FadeUp>
                         <div className="bd-category-pill">
                             <span className="bd-pulse-dot"></span>
-                            ✦ KM STONEX ARCHITECTURAL MONOGRAPH • KM STONEX EDITORIAL
+                            ✦ STONEO ARCHITECTURAL MONOGRAPH • STONEO EDITORIAL
                         </div>
                     </FadeUp>
 
@@ -228,7 +228,7 @@ export default function BlogDetail() {
                         <div className="bd-meta-bar">
                             <div className="bd-meta-item">
                                 <div className="bd-author-avatar">SE</div>
-                                <span>By <strong className="bd-meta-author">{post.category || post.author || post.name || 'KM Stonex Editorial'}</strong></span>
+                                <span>By <strong className="bd-meta-author">{post.category || post.author || post.name || 'Stoneo Editorial'}</strong></span>
                             </div>
                             <span className="bd-meta-dot">•</span>
                             <div className="bd-meta-item">
@@ -236,7 +236,7 @@ export default function BlogDetail() {
                             </div>
                             <span className="bd-meta-dot">•</span>
                             <div className="bd-read-time-pill">
-                                • {post.readTime || '6 Min Read'}
+                                ● {post.readTime || '6 Min Read'}
                             </div>
                             {post.tags && post.tags.length > 0 && (
                                 <>
@@ -253,8 +253,8 @@ export default function BlogDetail() {
                 {/* ================= 3. CINEMATIC HERO IMAGE ================= */}
                 <div className="bd-hero-image-wrapper">
                     <div className="bd-hero-badges">
-                        <div className="bd-hero-badge">★ KM STONEX EDITORIAL FEATURE</div>
-                        <div className="bd-hero-badge">ðŸ“ ARCHITECTURAL STONE JOURNAL</div>
+                        <div className="bd-hero-badge">⭐ STONEO EDITORIAL FEATURE</div>
+                        <div className="bd-hero-badge">📍 ARCHITECTURAL STONE JOURNAL</div>
                     </div>
 
                     <img
@@ -264,7 +264,7 @@ export default function BlogDetail() {
                     />
 
                     <div className="bd-hero-caption">
-                        {post.title} — High-Resolution Natural Stone Archive • Photo Credit: KM Stonex Studios
+                        {post.title} — High-Resolution Natural Stone Archive • Photo Credit: Stoneo Studios
                     </div>
                 </div>
 
@@ -277,7 +277,7 @@ export default function BlogDetail() {
                         {/* Key Takeaway */}
                         <div className="bd-takeaway-box">
                             <div className="bd-takeaway-title">
-                                <span>✦ KM STONEX EDITORIAL TAKEAWAY</span>
+                                <span>✦ STONEO EDITORIAL TAKEAWAY</span>
                             </div>
                             <p className="bd-takeaway-text">
                                 {post.excerpt || 'Natural stone is an architectural heirloom. Proper material selection, finish specification, and sealing protocols ensure a lifetime of structural beauty and timeless elegance across luxury interiors.'}
@@ -302,7 +302,7 @@ export default function BlogDetail() {
                                         <div key={index} className="bd-pull-quote">
                                             {paragraph}
                                             <span className="bd-pull-quote-author">
-                                                — KM Stonex Editorial Journal
+                                                — Stoneo Editorial Journal
                                             </span>
                                         </div>
                                     );
@@ -322,7 +322,7 @@ export default function BlogDetail() {
                         <div className="bd-pull-quote">
                             "Natural stone is not manufactured; it is discovered. Our role as master fabricators is simply to reveal the geological symphony that nature composed over millions of years."
                             <span className="bd-pull-quote-author">
-                                — KM STONEX EDITORIAL CURATION PRINCIPLE
+                                — STONEO EDITORIAL CURATION PRINCIPLE
                             </span>
                         </div>
                     </div>
@@ -332,7 +332,7 @@ export default function BlogDetail() {
 
                         {/* Table of Contents Box */}
                         {/* <div className="bd-sidebar-card">
-                            <h3 className="bd-sidebar-title">📋 In This Chronicle</h3>
+                            <h3 className="bd-sidebar-title">📑 In This Chronicle</h3>
                             <ul className="bd-toc-list">
                                 <li className="bd-toc-item" onClick={() => scrollToSection('GEOLOGICAL')}>
                                     <span className="bd-toc-num">01.</span>
@@ -387,10 +387,10 @@ export default function BlogDetail() {
                         {/* Author Profile Box */}
                         <div className="bd-sidebar-card bd-author-box">
                             <div className="bd-author-avatar-large">SE</div>
-                            <h4 className="bd-author-name">KM Stonex Editorial</h4>
+                            <h4 className="bd-author-name">Stoneo Editorial</h4>
                             <div className="bd-author-role">Architectural Journal Curators</div>
                             <p className="bd-author-bio">
-                                KM Stonex Editorial delivers authoritative monographs, architectural guides, and masterclass natural stone curation for architects, interior designers, and luxury estates.
+                                Stoneo Editorial delivers authoritative monographs, architectural guides, and masterclass natural stone curation for architects, interior designers, and luxury estates.
                             </p>
                         </div>
                     </aside>
@@ -439,7 +439,7 @@ export default function BlogDetail() {
                 <div className="bd-reactions-section">
                     <h3 className="bd-reactions-title">Was This Architectural Chronicle Insightful?</h3>
                     <p className="bd-reactions-subtitle">
-                        Share your feedback with the KM Stonex Editorial team
+                        Share your feedback with the Stoneo Editorial team
                     </p>
 
                     <div className="bd-reaction-buttons">
@@ -448,7 +448,7 @@ export default function BlogDetail() {
                             className={`bd-reaction-btn ${reactions.helpful.active ? 'active' : ''}`}
                             onClick={() => toggleReaction('helpful')}
                         >
-                            <span>ðŸ‘ Helpful</span>
+                            <span>👍 Helpful</span>
                             <span className="bd-reaction-count">{reactions.helpful.count}</span>
                         </button>
 
@@ -457,7 +457,7 @@ export default function BlogDetail() {
                             className={`bd-reaction-btn ${reactions.insightful.active ? 'active' : ''}`}
                             onClick={() => toggleReaction('insightful')}
                         >
-                            <span>ðŸ’¡ Insightful</span>
+                            <span>💡 Insightful</span>
                             <span className="bd-reaction-count">{reactions.insightful.count}</span>
                         </button>
 
@@ -515,7 +515,7 @@ export default function BlogDetail() {
 
                                         <div className="bd-related-footer">
                                             <span>Read Chronicle →</span>
-                                            <span>• {item.readTime || '5 Min Read'}</span>
+                                            <span>● {item.readTime || '5 Min Read'}</span>
                                         </div>
                                     </div>
                                 </div>

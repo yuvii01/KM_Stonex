@@ -5,6 +5,14 @@ const blogSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  category: {
+    type: String,
+    default: 'Architectural Journal'
+  },
+  readTime: {
+    type: String,
+    default: '5 Min Read'
+  },
   excerpt: {
     type: String,
     required: true
@@ -19,12 +27,20 @@ const blogSchema = new mongoose.Schema({
   },
   author: {
     type: String,
-    default: 'KM Stonex Team'
+    default: 'Stoneo Editorial'
   },
   date: {
     type: String,
     default: () => new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: '2-digit' })
-  }
+  },
+  tags: [{
+    type: String,
+    trim: true
+  }],
+  featuredProducts: [{
+    type: String,
+    trim: true
+  }]
 }, { timestamps: true });
 
 // Convert _id to id when sending to frontend

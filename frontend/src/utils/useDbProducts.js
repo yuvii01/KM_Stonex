@@ -1,5 +1,15 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import PAVING_PRODUCTS from './paving_landscape.json';
+
+const pavingCategoryMap = new Map();
+if (Array.isArray(PAVING_PRODUCTS)) {
+  PAVING_PRODUCTS.forEach(p => {
+    if (p && p.name && p.category) {
+      pavingCategoryMap.set(p.name.toLowerCase().trim(), p.category);
+    }
+  });
+}
 
 const parsePrice = (val, fallback = 100) => {
   if (typeof val === 'number' && !isNaN(val)) return val;
@@ -12,17 +22,20 @@ const parsePrice = (val, fallback = 100) => {
   return fallback;
 };
 
-export function useDbProducts(categoryName) {
-  const [dbProducts, setDbProducts] = useState([]);
+export function useDbProducts(categoryName, fallbackData = []) {
+  const [dbProducts, setDbProducts] = useState(Array.isArray(fallbackData) && fallbackData.length > 0 ? fallbackData : []);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
-    const url = (!categoryName || categoryName === 'All' || categoryName === 'all')
+    const queryCategory = (categoryName === 'Paving & Landscape' || categoryName === 'Paving and Landscape')
+      ? 'Paving and Landscape'
+      : categoryName;
+    const url = (!queryCategory || queryCategory === 'All' || queryCategory === 'all')
       ? `${import.meta.env.VITE_BACKEND_URL}/api/products/list`
-      : `${import.meta.env.VITE_BACKEND_URL}/api/products/list?category=${encodeURIComponent(categoryName)}`;
+      : `${import.meta.env.VITE_BACKEND_URL}/api/products/list?category=${encodeURIComponent(queryCategory)}`;
 
     axios.get(url)
       .then(res => {
@@ -87,10 +100,15 @@ export function useDbProducts(categoryName) {
 
             let inferredCategory = p.color || p.colorCategory || p.category || 'Standard';
             if (categoryName === 'Paving & Landscape' || categoryName === 'Paving and Landscape') {
-              if (lowerName.includes('cobble')) inferredCategory = 'Cobbles';
-              else if (lowerName.includes('paver') || lowerName.includes('brick') || lowerName.includes('sandstone') || lowerName.includes('granite') || lowerName.includes('marble')) inferredCategory = 'Pavers';
-              else if (lowerName.includes('pebble') || lowerName.includes('step')) inferredCategory = 'Stones';
-              else inferredCategory = p.category || 'Pavers';
+              if (pavingCategoryMap.has(lowerName)) {
+                inferredCategory = pavingCategoryMap.get(lowerName);
+              } else if (lowerName.includes('cobble')) {
+                inferredCategory = 'Cobbles';
+              } else if (lowerName.includes('pebble') || lowerName.includes('step') || lowerName.includes('boulder') || lowerName.includes('rock') || lowerName.includes('slab') || lowerName.includes('block')) {
+                inferredCategory = 'Stones';
+              } else {
+                inferredCategory = 'Pavers';
+              }
             }
 
             return {
@@ -123,6 +141,8 @@ export function useDbProducts(categoryName) {
             };
           });
           setDbProducts(mapped);
+        } else if (Array.isArray(fallbackData) && fallbackData.length > 0) {
+          setDbProducts(fallbackData);
         } else {
           setDbProducts([]);
         }
@@ -130,7 +150,11 @@ export function useDbProducts(categoryName) {
       })
       .catch(e => {
         if (isMounted) {
-          setDbProducts([]);
+          if (Array.isArray(fallbackData) && fallbackData.length > 0) {
+            setDbProducts(fallbackData);
+          } else {
+            setDbProducts([]);
+          }
           setLoading(false);
         }
         console.error(`Failed to fetch database products for ${categoryName}:`, e);
