@@ -4,18 +4,23 @@ import axios from 'axios';
 import '../styles/Blogs.css';
 import FadeUp from '../components/animations/FadeUp';
 import StaggerGroup from '../components/animations/StaggerGroup';
+import SEOHead from '../components/SEOHead';
+import { getBreadcrumbSchema } from '../utils/seo';
+import { EDITORIAL_BLOGS } from '../data/editorialBlogs';
+
+const normalizeBrand = (val) => (typeof val === 'string' ? val.replace(/\bstoneo(\s*india)?\b/gi, 'KM Stonex') : val);
 
 export default function Blogs() {
     const navigate = useNavigate();
-    const [blogs, setBlogs] = useState([]);
+    const [blogs, setBlogs] = useState(EDITORIAL_BLOGS);
     const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedTags, setSelectedTags] = useState([]);
     const [showAllTags, setShowAllTags] = useState(false);
 
     // Derived state for tags
-    const [allTags, setAllTags] = useState(['granite', 'marble', 'tiles', 'cobbles', 'quartz', 'interior', 'countertops', 'paving', 'onyx', 'slate', 'cladding']);
-    const [topTags, setTopTags] = useState(['granite', 'marble', 'tiles', 'cobbles', 'quartz']);
+    const [allTags, setAllTags] = useState(['granite', 'marble', 'kishangarh', 'rk-marbles', 'mandir', 'countertops', 'tabletops', 'back-panels', 'quartz', 'onyx', 'sandstone']);
+    const [topTags, setTopTags] = useState(['granite', 'marble', 'kishangarh', 'rk-marbles', 'mandir']);
     const tagsContainerRef = useRef(null);
 
     // Handle click outside to close tags dropdown
@@ -33,32 +38,44 @@ export default function Blogs() {
 
     const fetchBlogs = useCallback(async () => {
         try {
-            const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/blogs`);
-            if (res.data && Array.isArray(res.data) && res.data.length > 0) {
-                setBlogs(res.data);
+            const backendUrl = import.meta.env.VITE_BACKEND_URL;
+            let mergedBlogs = [...EDITORIAL_BLOGS];
 
-                // Extract and process tags
-                const tagCounts = {};
-                res.data.forEach(blog => {
-                    if (blog.tags && Array.isArray(blog.tags)) {
-                        blog.tags.forEach(tag => {
-                            tagCounts[tag] = (tagCounts[tag] || 0) + 1;
-                        });
-                    }
-                });
-
-                const sortedTags = Object.entries(tagCounts)
-                    .sort((a, b) => b[1] - a[1])
-                    .map(entry => entry[0]);
-
-                const DEFAULT_TAGS = ['granite', 'marble', 'tiles', 'cobbles', 'quartz'];
-                const uniqueAllTags = Array.from(new Set([...DEFAULT_TAGS, ...sortedTags]));
-
-                setAllTags(uniqueAllTags);
-                setTopTags(DEFAULT_TAGS);
+            if (backendUrl) {
+                const res = await axios.get(`${backendUrl}/api/blogs`);
+                if (res.data && Array.isArray(res.data) && res.data.length > 0) {
+                    const seenTitles = new Set(res.data.map(b => (b.title || '').toLowerCase().trim()));
+                    const uniqueEditorial = EDITORIAL_BLOGS.filter(
+                        eb => !seenTitles.has((eb.title || '').toLowerCase().trim())
+                    );
+                    mergedBlogs = [...res.data, ...uniqueEditorial];
+                }
             }
+
+            setBlogs(mergedBlogs);
+
+            // Extract and process tags across merged blogs
+            const tagCounts = {};
+            mergedBlogs.forEach(blog => {
+                if (blog.tags && Array.isArray(blog.tags)) {
+                    blog.tags.forEach(tag => {
+                        tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+                    });
+                }
+            });
+
+            const sortedTags = Object.entries(tagCounts)
+                .sort((a, b) => b[1] - a[1])
+                .map(entry => entry[0]);
+
+            const DEFAULT_TAGS = ['granite', 'marble', 'kishangarh', 'rk-marbles', 'mandir'];
+            const uniqueAllTags = Array.from(new Set([...DEFAULT_TAGS, ...sortedTags]));
+
+            setAllTags(uniqueAllTags);
+            setTopTags(DEFAULT_TAGS);
         } catch (error) {
             console.warn("Backend blogs fetch warning (using default blogs fallback):", error.message);
+            setBlogs(EDITORIAL_BLOGS);
         } finally {
             setLoading(false);
         }
@@ -72,7 +89,8 @@ export default function Blogs() {
     const filteredBlogs = blogs.filter(blog => {
         const matchesSearch =
             blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            (blog.excerpt && blog.excerpt.toLowerCase().includes(searchQuery.toLowerCase()));
+            (blog.excerpt && blog.excerpt.toLowerCase().includes(searchQuery.toLowerCase())) ||
+            (blog.content && blog.content.toLowerCase().includes(searchQuery.toLowerCase()));
         const matchesTag =
             selectedTags.length > 0
                 ? (blog.tags && selectedTags.some(t => blog.tags.includes(t)))
@@ -91,26 +109,29 @@ export default function Blogs() {
     const gridArticles = filteredBlogs.length > 1 ? filteredBlogs.slice(1) : [];
 
     return (
+        <>
+        <SEOHead
+            pageKey="blogs"
+            structured={getBreadcrumbSchema([
+                { name: 'Home', path: '/' },
+                { name: 'KM Stonex Journal', path: '/blogs' }
+            ])}
+        />
         <div className="luxury-blogs-page">
             {/* ================= HERO HEADER ================= */}
-            <section
-                className="luxury-blogs-hero"
-                style={{
-                    background: "linear-gradient(180deg, rgba(15, 16, 19, 0.75) 0%, rgba(15, 16, 19, 0.85) 100%), url('/indian_marble_images/Black Forest.jpg') center/cover no-repeat"
-                }}
-            >
+            <section className="luxury-blogs-hero">
                 <FadeUp>
                     <div className="editorial-badge-pill">
                         <span className="editorial-pulse-dot"></span>
-                        Stoneo Journal • Insightful Blogs
+                        KM Stonex Journal • Insightful Blogs
                     </div>
                 </FadeUp>
                 <FadeUp delay={0.1}>
-                    <h1>The Stoneo Journal</h1>
+                    <h1>The KM Stonex Journal</h1>
                 </FadeUp>
                 <FadeUp delay={0.2}>
                     <p>
-                        Discover masterclass design guides, quarry explorations, and expert natural stone curation from Stoneo.
+                        Discover masterclass design guides on Kishangarh marble hubs (including RK Marbles), granite factories, puja mandir marble, countertops, tabletops, and backlit back panels from KM Stonex.
                     </p>
                 </FadeUp>
             </section>
@@ -190,8 +211,8 @@ export default function Blogs() {
             {loading ? (
                 <div className="blogs-state-container">
                     <div className="blogs-loader-spinner"></div>
-                    <h3>Loading Stoneo Journal...</h3>
-                    <p>Curating the latest stone design guides and atelier features.</p>
+                    <h3>Loading KM Stonex Journal...</h3>
+                    <p>Curating the latest stone design guides and studio features.</p>
                 </div>
             ) : filteredBlogs.length === 0 ? (
                 <div className="blogs-state-container">
@@ -213,12 +234,12 @@ export default function Blogs() {
                             <FadeUp>
                                 <div
                                     className="featured-article-card"
-                                    onClick={() => navigate(`/blogs/${leadArticle.id || leadArticle._id}`)}
+                                    onClick={() => navigate(`/blogs/${leadArticle.slug || leadArticle.id || leadArticle._id}`)}
                                 >
                                 <div className="featured-img-wrapper">
                                     <span className="lead-badge">✦ LEAD STORY</span>
                                     <img
-                                        src={leadArticle.image || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'}
+                                        src={leadArticle.image || '/indian_marble_images/Indian statuario marble.png'}
                                         alt={leadArticle.title}
                                     />
                                 </div>
@@ -227,10 +248,10 @@ export default function Blogs() {
                                         {leadArticle.tags && leadArticle.tags.length > 0 && (
                                             <span className="article-tag-pill">#{leadArticle.tags[0]}</span>
                                         )}
-                                        <span className="article-read-time">● {leadArticle.readTime || '4 Min Read'} • {leadArticle.category || leadArticle.author || leadArticle.name || 'Stoneo Editorial'}</span>
+                                        <span className="article-read-time">● {leadArticle.readTime || '4 Min Read'} • {normalizeBrand(leadArticle.category || leadArticle.author || leadArticle.name) || 'KM Stonex Editorial'}</span>
                                     </div>
-                                    <h2 className="featured-title">{leadArticle.title}</h2>
-                                    <p className="featured-excerpt">{leadArticle.excerpt}</p>
+                                    <h2 className="featured-title">{normalizeBrand(leadArticle.title)}</h2>
+                                    <p className="featured-excerpt">{normalizeBrand(leadArticle.excerpt)}</p>
                                     <span className="read-chronicle-link">
                                         Read Full Article →
                                     </span>
@@ -255,11 +276,11 @@ export default function Blogs() {
                                     <div
                                         key={post.id || post._id}
                                         className="luxury-blog-card"
-                                        onClick={() => navigate(`/blogs/${post.id || post._id}`)}
+                                        onClick={() => navigate(`/blogs/${post.slug || post.id || post._id}`)}
                                     >
                                         <div className="card-img-wrapper">
                                             <img
-                                                src={post.image || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80'}
+                                                src={post.image || '/indian_marble_images/Albeta white marble.png'}
                                                 alt={post.title}
                                             />
                                             {post.tags && post.tags.length > 0 && (
@@ -272,12 +293,12 @@ export default function Blogs() {
                                         </div>
 
                                         <div className="card-content">
-                                            <h3 className="card-title">{post.title}</h3>
-                                            <p className="card-excerpt">{post.excerpt}</p>
+                                            <h3 className="card-title">{normalizeBrand(post.title)}</h3>
+                                            <p className="card-excerpt">{normalizeBrand(post.excerpt)}</p>
 
                                             <div className="card-footer">
                                                 <span className="card-read-more">Read Article →</span>
-                                                <span className="card-date">● {post.category || post.author || post.name || 'Stoneo Editorial'}</span>
+                                                <span className="card-date">● {normalizeBrand(post.category || post.author || post.name) || 'KM Stonex Editorial'}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -288,5 +309,6 @@ export default function Blogs() {
                 </>
             )}
         </div>
+        </>
     );
 }

@@ -9,21 +9,7 @@ import { useDemand } from '../context/DemandContext';
 import { useDbProducts } from '../utils/useDbProducts';
 import FadeUp from '../components/animations/FadeUp';
 import StaggerGroup from '../components/animations/StaggerGroup';
-
-const PROJECT_SCOPES = [
-  "Residential Flooring",
-  "Kitchen & Vanity Countertop",
-  "Commercial Facade",
-  "Custom Interior Decor",
-  "Outdoor Landscaping"
-];
-
-const AREA_OPTIONS = [
-  "< 500 sq.ft",
-  "500 - 2,000 sq.ft",
-  "2,000 - 5,000 sq.ft",
-  "5,000+ sq.ft (Commercial)"
-];
+import ColorDot from '../components/ColorDot';
 
 const RECOMMENDED_GRANITES = [
   {
@@ -31,7 +17,6 @@ const RECOMMENDED_GRANITES = [
     image: "/granite_images/Absolute Black Granite.webp",
     category: "Black",
     finish: "Polished",
-    price: 110,
     features: ["Deep black uniformity", "High durability", "Scratch resistant"]
   },
   {
@@ -39,7 +24,6 @@ const RECOMMENDED_GRANITES = [
     image: "/granite_images/Black Galaxy Granite.webp",
     category: "Black",
     finish: "Polished",
-    price: 140,
     features: ["Golden speckles", "Premium gloss", "Heat resistant"]
   },
   {
@@ -47,7 +31,6 @@ const RECOMMENDED_GRANITES = [
     image: "/granite_images/Alaska White Granite.webp",
     category: "White",
     finish: "Polished",
-    price: 135,
     features: ["Exotic vein patterns", "Stain resistant", "Modern aesthetic"]
   },
   {
@@ -55,7 +38,6 @@ const RECOMMENDED_GRANITES = [
     image: "/granite_images/Colonial Gold Granite.webp",
     category: "Gold",
     finish: "Polished",
-    price: 125,
     features: ["Warm golden tones", "Classic luxury", "Weather resistant"]
   },
   {
@@ -63,7 +45,6 @@ const RECOMMENDED_GRANITES = [
     image: "/granite_images/Tan Brown Granite.jpg",
     category: "Brown",
     finish: "Polished",
-    price: 95,
     features: ["Rich brown mineral crystals", "Low maintenance", "All-weather surface"]
   },
   {
@@ -71,7 +52,6 @@ const RECOMMENDED_GRANITES = [
     image: "/granite_images/Kashmir White Granite.jpg",
     category: "White",
     finish: "Polished",
-    price: 105,
     features: ["Subtle grey & garnet specks", "Architectural grade", "Stain resistant"]
   },
   {
@@ -79,7 +59,6 @@ const RECOMMENDED_GRANITES = [
     image: "/granite_images/Black Forest Granite.webp",
     category: "Black",
     finish: "Polished",
-    price: 130,
     features: ["Striking white veins on black", "Exotic look", "Zero absorption"]
   },
   {
@@ -87,7 +66,6 @@ const RECOMMENDED_GRANITES = [
     image: "/granite_images/Blue Dunes Granite.jpg",
     category: "Blue",
     finish: "Polished",
-    price: 120,
     features: ["Unique earth & blue dunes", "Designer favorite", "High density"]
   },
   {
@@ -95,7 +73,6 @@ const RECOMMENDED_GRANITES = [
     image: "/granite_images/Viscon White Granite.webp",
     category: "White",
     finish: "Polished",
-    price: 115,
     features: ["Swirling grey & white waves", "Architectural grade", "Easy to clean"]
   },
   {
@@ -103,7 +80,6 @@ const RECOMMENDED_GRANITES = [
     image: "/granite_images/Imperial Gold Granite.webp",
     category: "Gold",
     finish: "Polished",
-    price: 135,
     features: ["Rich golden veins", "Royal elegance", "High durability"]
   }
 ];
@@ -193,7 +169,6 @@ export default function GetQuote() {
   }, [demands, graniteName]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [message, setMessage] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -214,7 +189,7 @@ export default function GetQuote() {
       (selectedArea ? `*Estimated Area:* ${selectedArea}\n` : '') +
       (graniteName ? `*Featured Stone:* ${graniteName}\n` : '') +
       `\n*Project Requirements / Selected Items:*\n${data.requirements}\n\n` +
-      `_Sent via Stoneo_`;
+      `_Sent via KM Stonex_`;
 
     const encodedMessage = encodeURIComponent(whatsappMessage);
 
@@ -227,11 +202,9 @@ export default function GetQuote() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setMessage('');
 
     try {
       sendWhatsAppMessage(formData);
-      setMessage('WhatsApp is opening! Please send the pre-filled message to complete your quotation request.');
 
       setFormData({
         name: '',
@@ -250,7 +223,6 @@ export default function GetQuote() {
 
     } catch (error) {
       console.error('Error opening WhatsApp:', error);
-      setMessage('Could not open WhatsApp. Please contact us directly at +91 92569 01351.');
     } finally {
       setIsSubmitting(false);
     }
@@ -274,7 +246,7 @@ export default function GetQuote() {
             </FadeUp>
             <FadeUp delay={0.2}>
               <p>
-                Review your natural stone portfolio and connect directly with our specialists for pricing & sample dispatch.
+                Review your natural stone portfolio and request Kishangarh granite factory pricing for good granites, Italian &amp; Indian marble, sandstone, semi-precious stones, kitchen countertops, tabletops, backlit back panels, and puja mandir slabs.
               </p>
             </FadeUp>
           </div>
@@ -322,7 +294,11 @@ export default function GetQuote() {
                       <div className="item-details-col">
                         <h3 className="item-name">{d.name}</h3>
                         <div className="item-specs-tags">
-                          {d.color && <span className="spec-tag">Color: {d.color}</span>}
+                          {d.color && (
+                            <span className="spec-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                              Color: <ColorDot color={d.color} size={10} /> <span>{d.color}</span>
+                            </span>
+                          )}
                           {d.finish && <span className="spec-tag">Finish: {d.finish}</span>}
                           {d.features && d.features.map((feat, idx) => (
                             <span key={idx} className="spec-tag">✓ {feat}</span>
@@ -424,7 +400,6 @@ export default function GetQuote() {
                           <h4 className="recommended-stone-name">{stone.name}</h4>
                           <div className="recommended-stone-meta">
                             <span>{Array.isArray(stone.finish) ? stone.finish[0] : (stone.finish || 'Polished')}</span>
-                            {stone.price && <span className="recommended-price">₹{stone.price}/sq.ft</span>}
                           </div>
                           <button
                             type="button"
@@ -444,7 +419,7 @@ export default function GetQuote() {
               )}
 
               <div className="portfolio-note-box">
-                <strong>Architectural Guarantee:</strong> Every stone sample in your portfolio is sourced from top-tier Indian & international quarries. Our specialists will provide exact lot photos, custom sizing, and logistics quotes within 15 minutes.
+                <strong>Architectural Guarantee:</strong> Searching for good granites near me or authentic marbles near me? Every granite, marble, sandstone, quartz, onyx, and mother-of-pearl semi-precious slab—from kitchen countertops and dining tabletops to illuminated back panels and puja mandir temple marble—is dispatched direct from our Kishangarh factory with exact lot photos and logistics quotes within 15 minutes.
               </div>
             </div>
 
@@ -573,19 +548,19 @@ export default function GetQuote() {
 
             <div className="showroom-map-col">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3567.89!2d74.8555761!3d26.6517835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396bf3273cae0989%3A0x40c392f780846f8c!2sStoneo%20India!5e0!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.4872!2d74.8455201!3d26.6497679!2m3!1f0!2f0!3f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39695ef1819f25f_!2sKM+Stonex!5e0!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin"
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Stoneo India Showroom Location"
+                title="KM Stonex Showroom Location"
               />
               <div className="map-hover-banner">
                 <div className="map-banner-text">
-                  <span className="map-banner-title">Stoneo India</span>
-                  <span className="map-banner-address">Makrana Rd, Kali Dungri, Kishangarh, Rajasthan 305801</span>
+                  <span className="map-banner-title">KM Stonex</span>
+                  <span className="map-banner-address">{COMPANY_INFO.address}</span>
                 </div>
                 <a
-                  href="https://maps.app.goo.gl/FUWE4KhZWtqct6VF7"
+                  href="https://www.google.com/maps/dir//KM+Stonex,+Kali+Dungri,+Khatoli,+Rajasthan+305801/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="open-maps-chip"

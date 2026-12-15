@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import PAVING_PRODUCTS from './paving_landscape.json';
+import { normalizeApplications } from './applications';
 
 const pavingCategoryMap = new Map();
 if (Array.isArray(PAVING_PRODUCTS)) {
@@ -11,31 +12,36 @@ if (Array.isArray(PAVING_PRODUCTS)) {
   });
 }
 
-const parsePrice = (val, fallback = 100) => {
-  if (typeof val === 'number' && !isNaN(val)) return val;
-  if (!val) return fallback;
-  const matches = String(val).match(/\d+(\.\d+)?/g);
-  if (matches && matches.length > 0) {
-    const parsed = parseFloat(matches[0]);
-    return isNaN(parsed) ? fallback : parsed;
-  }
-  return fallback;
-};
-
 export function useDbProducts(categoryName, fallbackData = []) {
-  const [dbProducts, setDbProducts] = useState(Array.isArray(fallbackData) && fallbackData.length > 0 ? fallbackData : []);
+  const [dbProducts, setDbProducts] = useState(
+    Array.isArray(fallbackData) && fallbackData.length > 0
+      ? fallbackData.map((p) => ({ ...p, applications: normalizeApplications(p) }))
+      : []
+  );
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    const backendUrl = import.meta.env.VITE_BACKEND_URL;
+    if (!backendUrl) {
+      setDbProducts(
+        Array.isArray(fallbackData) && fallbackData.length > 0
+          ? fallbackData.map((p) => ({ ...p, applications: normalizeApplications(p) }))
+          : []
+      );
+      setLoading(false);
+      return () => {
+        isMounted = false;
+      };
+    }
+
     setLoading(true);
     const queryCategory = (categoryName === 'Paving & Landscape' || categoryName === 'Paving and Landscape')
       ? 'Paving and Landscape'
       : categoryName;
     const url = (!queryCategory || queryCategory === 'All' || queryCategory === 'all')
-      ? `${import.meta.env.VITE_BACKEND_URL}/api/products/list`
-      : `${import.meta.env.VITE_BACKEND_URL}/api/products/list?category=${encodeURIComponent(queryCategory)}`;
+      ? `${backendUrl}/api/products/list`
+      : `${backendUrl}/api/products/list?category=${encodeURIComponent(queryCategory)}`;
 
     axios.get(url)
       .then(res => {
@@ -56,17 +62,17 @@ export function useDbProducts(categoryName, fallbackData = []) {
           const getImageUrl = (imgUrl) => {
             if (!imgUrl) return '';
             if (imgUrl.startsWith('http') || imgUrl.startsWith('data:')) return imgUrl;
-            return `${import.meta.env.VITE_BACKEND_URL}${imgUrl}`;
+            // Prefix /api/... endpoints with backendUrl; serve frontend public/ stone assets directly
+            if (imgUrl.startsWith('/api/')) return `${backendUrl}${imgUrl}`;
+            return imgUrl;
           };
 
           const mapped = sortedData.map((p, idx) => {
-            const parsedPrice = parsePrice(p.startingPrice || p.price || p.estimatedPrice, 100);
-            const minP = p.startingPrice ? parsePrice(p.startingPrice, Math.max(50, parsedPrice - 40)) : Math.max(50, parsedPrice - 40);
-            const maxP = p.maximumPrice ? parsePrice(p.maximumPrice, Math.min(500, parsedPrice + 40)) : Math.min(500, parsedPrice + 40);
-
-            const thumbUrl = p.thumbnail 
-              ? getImageUrl(p.thumbnail)
-              : ((p.images && p.images.length > 0) ? p.images[0] : (p.image || ''));
+            const rawPrimary = p.thumbnail || ((p.images && p.images.length > 0) ? p.images[0] : (p.image || ''));
+            const thumbUrl = getImageUrl(rawPrimary);
+            const normalizedImages = (Array.isArray(p.images) && p.images.length > 0)
+              ? p.images.map(getImageUrl).filter(Boolean)
+              : (thumbUrl ? [thumbUrl] : []);
 
             let inferredType = p.type || p.variety || '';
             const lowerName = (p.name || '').toLowerCase();
@@ -111,12 +117,14 @@ export function useDbProducts(categoryName, fallbackData = []) {
               }
             }
 
+            const normalizedApps = normalizeApplications(p);
+
             return {
               id: p.id || p._id || `db-${idx}`,
               sortOrder: typeof p.sortOrder === 'number' && !isNaN(p.sortOrder) ? p.sortOrder : idx,
               name: p.name || 'Product',
               image: thumbUrl,
-              images: (p.images && p.images.length > 0) ? p.images : [thumbUrl],
+              images: normalizedImages,
               thumbnail: thumbUrl,
               color: p.color || '',
               colorCategory: p.colorCategory || p.color || '',
@@ -126,23 +134,20 @@ export function useDbProducts(categoryName, fallbackData = []) {
               type: inferredType,
               stoneCategory: p.category || categoryName || '',
               material: p.category || categoryName || '',
-              price: parsedPrice,
-              pricePerSqft: parsedPrice,
-              minPrice: minP,
-              maxPrice: maxP,
               origin: p.origin || 'India',
               touch: Array.isArray(p.finish) && p.finish.length > 0 ? p.finish : ['Polished'],
               finish: Array.isArray(p.finish) && p.finish.length > 0 ? p.finish : ['Polished'],
-              thickness: Array.isArray(p.thickness) && p.thickness.length > 0 ? p.thickness : [18, 20],
+              thickness: Array.isArray(p.thickness) && p.thickness.length > 0 ? p.thickness : [16, 20],
               description: p.description || 'Premium architectural stone surface.',
               features: Array.isArray(p.features) && p.features.length > 0 ? p.features : ['Durable', 'Scratch resistant', 'Easy to maintain'],
-              interior: p.interior || [],
-              exterior: p.exterior || []
+              applications: normalizedApps,
+              interior: normalizedApps,
+              exterior: []
             };
           });
           setDbProducts(mapped);
         } else if (Array.isArray(fallbackData) && fallbackData.length > 0) {
-          setDbProducts(fallbackData);
+          setDbProducts(fallbackData.map((p) => ({ ...p, applications: normalizeApplications(p) })));
         } else {
           setDbProducts([]);
         }
@@ -151,7 +156,7 @@ export function useDbProducts(categoryName, fallbackData = []) {
       .catch(e => {
         if (isMounted) {
           if (Array.isArray(fallbackData) && fallbackData.length > 0) {
-            setDbProducts(fallbackData);
+            setDbProducts(fallbackData.map((p) => ({ ...p, applications: normalizeApplications(p) })));
           } else {
             setDbProducts([]);
           }
@@ -165,8 +170,10 @@ export function useDbProducts(categoryName, fallbackData = []) {
     };
   }, [categoryName]);
 
-  const result = [...dbProducts];
-  result.loading = loading;
-  return result;
+  return useMemo(() => {
+    const result = [...dbProducts];
+    result.loading = loading;
+    return result;
+  }, [dbProducts, loading]);
 }
 

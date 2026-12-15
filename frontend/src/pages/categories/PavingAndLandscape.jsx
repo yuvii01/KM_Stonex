@@ -2,15 +2,34 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom'; // Required for URL filtering
 import '../../styles/pages.css';
 import SEOHead from '../../components/SEOHead';
-import StonePriceSlider from '../../components/StonePriceSlider';
-import { getProductSchema, getBreadcrumbSchema } from '../../utils/seo';
+import { getBreadcrumbSchema } from '../../utils/seo';
 import { useDemand } from '../../context/DemandContext';
 import PAVING_PRODUCTS from '../../utils/paving_landscape.json';
 import ProductLoader from '../../components/ProductLoader';
 import NoProductsFound from '../../components/NoProductsFound';
 import { useDbProducts } from '../../utils/useDbProducts';
+import { useMobileFilterDrawer } from '../../utils/useMobileFilterDrawer';
+import CategorySEOBlock from '../../components/CategorySEOBlock';
 import FadeUp from '../../components/animations/FadeUp';
 import StaggerGroup from '../../components/animations/StaggerGroup';
+import ColorDot from '../../components/ColorDot';
+import { getAvailableColorOptions } from '../../utils/stoneColors';
+
+const PAVING_COLORS = [
+  { name: 'White', hex: '#ffffff' },
+  { name: 'Black', hex: '#000000' },
+  { name: 'Green', hex: '#2e8b57' },
+  { name: 'Pink', hex: '#ffc0cb' },
+  { name: 'Brown', hex: '#8b4513' },
+  { name: 'Grey', hex: '#808080' },
+  { name: 'Yellow', hex: '#ffd700' },
+  { name: 'Beige', hex: '#f5f5dc' },
+  { name: 'Ivory', hex: '#f5efd8' },
+  { name: 'Noce', hex: '#8a6240' },
+  { name: 'Red', hex: '#ff0000' },
+  { name: 'Blue', hex: '#0000ff' },
+  { name: 'Mixed', hex: 'conic-gradient(from 45deg, #c83e37, #d4af37, #2e8b57, #2f5fa8, #8e44ad, #c83e37)' }
+];
 
 // 1. Updated Data with Category Column
 
@@ -24,7 +43,7 @@ const PAVER_OPTIONS = ['Bricks', 'Sandstone', 'Travertino', 'Granite Pavers', 'M
 const STONE_OPTIONS = ['landscaping pebbles', 'Stepping stones'];
 const ALL_ORIGIN_OPTIONS = [...COBBLE_OPTIONS, ...PAVER_OPTIONS, ...STONE_OPTIONS];
 
-const THICKNESS_RANGE = ['10mm', '16mm', '20mm', '30mm', '40mm', '50mm', '60mm'];
+const THICKNESS_RANGE = ['16mm', '20mm', '30mm', '40mm', '50mm', '60mm'];
 const COLOR_OPTIONS = ['Red', 'Brown', 'Black', 'Grey', 'Blue', 'Green', 'Ivory', 'Noce', 'White', 'Yellow', 'Mixed'];
 
 const ALL_PRODUCTS = PAVING_PRODUCTS.map((csvItem, index) => {
@@ -38,11 +57,8 @@ const ALL_PRODUCTS = PAVING_PRODUCTS.map((csvItem, index) => {
     }
   }
 
-  const thickness = [];
-  const numThickness = (index % 3) + 2;
-  for (let i = 0; i < numThickness; i++) {
-    thickness.push(THICKNESS_RANGE[(index + i) % THICKNESS_RANGE.length]);
-  }
+  const endIdx = 1 + (index % (THICKNESS_RANGE.length - 1));
+  const thickness = THICKNESS_RANGE.slice(0, endIdx + 1);
 
   return {
     id: `paving-${index}`,
@@ -52,26 +68,16 @@ const ALL_PRODUCTS = PAVING_PRODUCTS.map((csvItem, index) => {
     description: 'High-quality paving and landscape stones for outdoor elegance.',
     features: ['Durable', 'Weather Resistant', 'Non-slip Surface', 'Easy Installation'],
     color: color,
-    price: 30 + ((index * 13) % 150),
-    minPrice: Math.max(20, 30 + ((index * 13) % 150) - 25),
-    maxPrice: Math.min(200, 30 + ((index * 13) % 150) + 25),
     thickness: thickness
   };
 });
 
-const MIN_PRICE = 30;
-const MAX_PRICE = 100;
-
 export default function PavingAndLandscape() {
   const productsList = useDbProducts('Paving and Landscape', ALL_PRODUCTS);
-  const dynamicMaxPrice = useMemo(() => {
-    if (!productsList || productsList.length === 0) return 100;
-    const maxVal = Math.max(...productsList.map(p => Number(p.maxPrice || p.price || 100)));
-    return Math.max(100, Math.ceil(maxVal));
-  }, [productsList]);
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { addDemand, removeDemand, demands } = useDemand();
+  const { isOpen: mobileFiltersOpen, close: closeMobileFilters, toggle: toggleMobileFilters } = useMobileFilterDrawer();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(12);
@@ -91,9 +97,7 @@ export default function PavingAndLandscape() {
     category: [],
     origin: [...ALL_ORIGIN_OPTIONS],
     color: [],
-    touch: [],
-    thickness: [],
-    maxPrice: undefined
+    thickness: []
   });
 
   useEffect(() => {
@@ -167,9 +171,6 @@ export default function PavingAndLandscape() {
 
   const handleFilterChange = (filterType, value) => {
     setFilters(prev => {
-      if (filterType === 'maxPrice') {
-        return { ...prev, maxPrice: value };
-      }
       const current = prev[filterType] || [];
       if (current.includes(value)) {
         return { ...prev, [filterType]: current.filter(item => item !== value) };
@@ -179,8 +180,8 @@ export default function PavingAndLandscape() {
     });
   };
 
-  // 3. Filtered List Logic
-  const filteredProducts = useMemo(() => {
+  // 3. Filtered List Logic (Origin/Type/Thickness first, then Color)
+  const baseProducts = useMemo(() => {
     return productsList.filter(p => {
       const matchesUrlCategory = categoryFilter === 'All' || (p.category && p.category.toLowerCase() === categoryFilter.toLowerCase());
       const matchesType = (filters.category || []).length === 0 || (filters.category || []).some(cat => {
@@ -210,15 +211,32 @@ export default function PavingAndLandscape() {
               return false;
             });
 
-      const matchesColor = (filters.color || []).length === 0 || (filters.color || []).includes(p.color);
       const matchesThickness = (filters.thickness || []).length === 0 || (filters.thickness || []).some(th => p.thickness.some(t => parseInt(t) === th));
-      const matchesTouch = (filters.touch || []).length === 0 || (p.touch && (filters.touch || []).some(tch => p.touch.includes(tch)));
-      const selectedPrice = filters.maxPrice !== undefined ? filters.maxPrice : (dynamicMaxPrice || 100);
-      const matchesPrice = (p.minPrice || p.price || 100) <= selectedPrice;
 
-      return matchesUrlCategory && matchesType && matchesOrigin && matchesColor && matchesThickness && matchesTouch && matchesPrice;
+      return matchesUrlCategory && matchesType && matchesOrigin && matchesThickness;
     });
-  }, [categoryFilter, filters, productsList, dynamicMaxPrice]);
+  }, [categoryFilter, filters.category, filters.origin, filters.thickness, productsList]);
+
+  const availableColors = useMemo(
+    () => getAvailableColorOptions(baseProducts, PAVING_COLORS, p => p.color),
+    [baseProducts]
+  );
+
+  useEffect(() => {
+    if (productsList.loading) return;
+    setFilters(prev => {
+      if (!prev.color || prev.color.length === 0) return prev;
+      const validNames = new Set(availableColors.map(c => c.name.toLowerCase()));
+      const nextColors = prev.color.filter(c => validNames.has(c.toLowerCase()));
+      return nextColors.length === prev.color.length ? prev : { ...prev, color: nextColors };
+    });
+  }, [availableColors, productsList.loading]);
+
+  const filteredProducts = useMemo(() => {
+    if ((filters.color || []).length === 0) return baseProducts;
+    const selectedColors = filters.color.map(c => c.toLowerCase());
+    return baseProducts.filter(p => selectedColors.includes(String(p.color || '').toLowerCase()));
+  }, [baseProducts, filters.color]);
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -234,13 +252,24 @@ export default function PavingAndLandscape() {
 
   const [selectedProduct, setSelectedProduct] = useState(filteredProducts[0] || ALL_PRODUCTS[0]);
 
-  // Sync selected product when filter changes and reset page to 1
+  // Sync selected product when filtered list changes
   useEffect(() => {
     if (filteredProducts.length > 0) {
       setSelectedProduct(filteredProducts[0]);
-      setCurrentPage(1);
     }
   }, [filteredProducts]);
+
+  // Reset to page 1 only when active filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [categoryFilter, filters]);
+
+  // Clamp current page if totalPages shrinks
+  useEffect(() => {
+    if (totalPages > 0 && currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [totalPages, currentPage]);
 
   return (
     <>
@@ -270,7 +299,7 @@ export default function PavingAndLandscape() {
               </h1>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <p>Premium selection of cobbles, pavers, and landscaping stones.</p>
+              <p>Slip-resistant stone cobbles, sandstone pavers, and exterior granites from our Kishangarh factory for temple courtyards, mandir pathways, driveways &amp; luxury landscapes.</p>
             </FadeUp>
           </div>
         </section>
@@ -279,11 +308,10 @@ export default function PavingAndLandscape() {
           <div className="container category-layout-container">
             {/* Mobile Filter Toggle */}
             <button
+              type="button"
               className="filter-mobile-toggle"
-              onClick={() => {
-                const sidebar = document.querySelector('.filter-sidebar');
-                if (sidebar) sidebar.classList.toggle('open');
-              }}
+              aria-expanded={mobileFiltersOpen}
+              onClick={toggleMobileFilters}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="4" y1="21" x2="4" y2="14"></line>
@@ -299,18 +327,25 @@ export default function PavingAndLandscape() {
               View Filters
             </button>
 
+            {mobileFiltersOpen && (
+              <div
+                className="km-filter-backdrop"
+                onClick={closeMobileFilters}
+                aria-hidden="true"
+              />
+            )}
+
             {/* Sidebar Filters */}
-            <aside className="filter-sidebar">
+            <aside className={`filter-sidebar ${mobileFiltersOpen ? 'open' : ''}`}>
               <div className="sidebar-mobile-header">
                 <h3>Filters</h3>
                 <button
+                  type="button"
                   className="close-sidebar-btn"
-                  onClick={() => {
-                    const sidebar = document.querySelector('.filter-sidebar');
-                    if (sidebar) sidebar.classList.remove('open');
-                  }}
+                  aria-label="Close filters"
+                  onClick={closeMobileFilters}
                 >
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
@@ -379,63 +414,37 @@ export default function PavingAndLandscape() {
 
               </div>
 
-              <div className="filter-section">
-                <StonePriceSlider
-                  minPrice={MIN_PRICE}
-                  maxPrice={dynamicMaxPrice}
-                  currentMaxPrice={filters.maxPrice}
-                  onChange={(val) => handleFilterChange('maxPrice', val)}
-                />
-              </div>
-
-              <div className="filter-section">
-                <h4>Color</h4>
-                <div className="color-swatches">
-                  {[
-                    { name: 'White', hex: '#ffffff' },
-                    { name: 'Black', hex: '#000000' },
-                    { name: 'Green', hex: '#2e8b57' },
-                    { name: 'Pink', hex: '#ffc0cb' },
-                    { name: 'Brown', hex: '#8b4513' },
-                    { name: 'Grey', hex: '#808080' },
-                    { name: 'Yellow', hex: '#ffd700' },
-                    { name: 'Beige', hex: '#f5f5dc' },
-                    { name: 'Red', hex: '#ff0000' },
-                    { name: 'Blue', hex: '#0000ff' }
-                  ].map(c => (
-                    <div
-                      key={c.name}
-                      className={`color-swatch-wrapper ${filters.color.includes(c.name) ? 'active' : ''}`}
-                      onClick={() => handleFilterChange('color', c.name)}
-                    >
-                      <div className="color-swatch" style={{ background: c.hex }}></div>
-                      <span className="color-swatch-label">{c.name}</span>
-                    </div>
-                  ))}
+              {availableColors.length > 0 && (
+                <div className="filter-section">
+                  <h4>Color</h4>
+                  <div className="color-swatches">
+                    {availableColors.map(c => (
+                      <div
+                        key={c.name}
+                        className={`color-swatch-wrapper ${filters.color.includes(c.name) ? 'active' : ''}`}
+                        onClick={() => handleFilterChange('color', c.name)}
+                      >
+                        <div className="color-swatch" style={{ background: c.hex }}></div>
+                        <span className="color-swatch-label">{c.name}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="filter-section">
-                <h4>Touch</h4>
-                <div className="filter-checkbox-group">
-                  {["Polished", "Honed", "Leather", "Brushed", "Bush Hammered", "Sandblasted"].map(tch => (
-                    <label key={tch} className="filter-checkbox-label">
-                      <input
-                        type="checkbox"
-                        checked={filters.touch.includes(tch)}
-                        onChange={() => handleFilterChange('touch', tch)}
-                      />
-                      {tch}
-                    </label>
-                  ))}
-                </div>
-              </div>
+              <button
+                type="button"
+                className="km-mobile-apply-btn"
+                onClick={closeMobileFilters}
+              >
+                Apply &amp; View Stones ({filteredProducts.length})
+              </button>
             </aside>
 
             {/* Products Area */}
             <div style={{ flex: 1 }}>
               {/* Active Filters Display */}
-              {((filters.category && filters.category.length > 0) || filters.origin.length !== ALL_ORIGIN_OPTIONS.length || filters.touch.length > 0 || filters.color.length > 0 || (filters.maxPrice !== undefined && filters.maxPrice < dynamicMaxPrice) || categoryFilter !== 'All') && (
+              {((filters.category && filters.category.length > 0) || filters.origin.length !== ALL_ORIGIN_OPTIONS.length || filters.color.length > 0 || categoryFilter !== 'All') && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px', alignItems: 'center' }}>
                   <span style={{ fontSize: '14px', color: '#555', marginRight: '8px' }}>Active Filters:</span>
 
@@ -453,30 +462,16 @@ export default function PavingAndLandscape() {
                     </div>
                   ))}
 
-                  {filters.touch.map(tch => (
-                    <div key={tch} style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      {tch}
-                      <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('touch', tch)}>×</span>
-                    </div>
-                  ))}
-
                   {filters.color.map(c => (
                     <div key={c} style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      Color: {c}
+                      Color: <ColorDot color={c} size={11} /> {c}
                       <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('color', c)}>×</span>
                     </div>
                   ))}
 
-                  {(filters.maxPrice !== undefined && filters.maxPrice < dynamicMaxPrice) && (
-                    <div style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      Up to ₹{filters.maxPrice}
-                      <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('maxPrice', dynamicMaxPrice)}>×</span>
-                    </div>
-                  )}
-
                   <button
                     onClick={() => {
-                      setFilters({ category: [], origin: [...ALL_ORIGIN_OPTIONS], color: [], touch: [], maxPrice: dynamicMaxPrice });
+                      setFilters({ category: [], origin: [...ALL_ORIGIN_OPTIONS], color: [] });
                       setSearchParams({});
                       navigate(window.location.pathname, { replace: true });
                     }}
@@ -495,7 +490,7 @@ export default function PavingAndLandscape() {
                     title="No Paving Stones Found"
                     description="We couldn't find any paving & landscaping stones matching your selected filters. Try clearing a filter or resetting all selections."
                     onReset={() => {
-                      setFilters({ category: [], origin: [...ALL_ORIGIN_OPTIONS], color: [], touch: [], maxPrice: undefined });
+                      setFilters({ category: [], origin: [...ALL_ORIGIN_OPTIONS], color: [] });
                       setSearchParams({});
                       navigate(window.location.pathname, { replace: true });
                     }}
@@ -527,8 +522,15 @@ export default function PavingAndLandscape() {
                       </div>
                       <div className="product-info">
                         <h3>{product.name}</h3>
-                        <p style={{ fontSize: '12px', color: '#666', marginBottom: '8px' }}>
-                          Origin: {product.origin || 'India'} | Thickness: {Array.isArray(product.thickness) && product.thickness.length > 0 ? `${product.thickness[0]}-${product.thickness[product.thickness.length - 1]}` : '20-40'}mm
+                        <p style={{ fontSize: '12px', color: '#666', marginBottom: '8px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '5px' }}>
+                          <span>Origin: {product.origin || 'India'} | Thickness: {Array.isArray(product.thickness) && product.thickness.length > 0 ? `16-${parseInt(product.thickness[product.thickness.length - 1], 10) || 40}` : '16-40'}mm</span>
+                          {product.color && (
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                              <span>|</span>
+                              <ColorDot color={product.color} size={11} />
+                              <span>{product.color}</span>
+                            </span>
+                          )}
                         </p>
                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                           <button
@@ -775,6 +777,32 @@ export default function PavingAndLandscape() {
             </div>
           </div>
         </section>
+
+        <CategorySEOBlock
+          tag="Outdoor Paving & Temple Landscaping"
+          title="Granite Cobbles, Sandstone Pavers & Mandapa Plinth Stones"
+          intro="Engineered for heavy vehicular loads, monsoon drainage, and bare-foot thermal comfort — KM Stonex supplies calibrated paving blocks and exterior landscaping stones directly from Kishangarh."
+          cards={[
+            {
+              heading: 'Temple & Mandir Courtyard Pavers',
+              text: 'Naturally cool honed and shot-blasted sandstone pavers provide serene, barefoot-safe flooring for temple circumambulation corridors, ashram gardens, and courtyard mandirs.',
+              link: '/category/sandstone',
+              linkLabel: 'Browse Sandstone Lots'
+            },
+            {
+              heading: 'Good Granite Cobbles & Driveways',
+              text: 'Flamed and split-face granite cobbles, kerbstones, and thick pavers resist wheel abrasion, oil stains, and heat for villa driveways and commercial drop-offs.',
+              link: '/category/granite',
+              linkLabel: 'See Factory Granites'
+            },
+            {
+              heading: 'Poolside Decking & Outdoor Tabletops',
+              text: 'Anti-skid textured flagstones and weather-sealed landscape stone benches and garden tabletops built to anchor resort decks and pergola lounges.',
+              link: '/application/exterior',
+              linkLabel: 'View Exterior Gallery'
+            }
+          ]}
+        />
       </div>
     </>
   );

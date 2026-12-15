@@ -1,4 +1,44 @@
 export const stoneKnowledge = {
+  "exotic-marble": {
+    importation: "How Is Exotic Marble Sourced & Processed? Rare exotic marble blocks are personally inspected and imported directly from renowned quarries in Italy, Spain, Brazil, and Greece. At our Kishangarh facility, each block undergoes multi-wire diamond gang-saw cutting, vacuum resin impregnation, and mirror-grade Italian polishing.",
+    rawMaterialImages: [
+      { src: "/collections/exotic-marble.jpg", label: "Imported Exotic Marble Block Selection" },
+      { src: "/collections/italian-marble-type.jpg", label: "Book-Matched Italian Slab Yard" }
+    ],
+    origins: "Exotic marble forms deep beneath ancient mountain ranges through intense heat and metamorphic pressure, crystallizing mineral impurities into sweeping emerald, gold, burgundy, and obsidian veins across crystalline calcite beds.",
+    whyUsed: "Unlike conventional stones, exotic marbles act as large-format architectural artworks. Book-matched veining, silky honed or high-gloss surfaces, and timeless prestige elevate luxury residences, penthouses, and flagship hospitality interiors.",
+    whereUsed: "Architects specify exotic marble for double-height lobby feature walls, book-matched living room flooring, sculptural island waterfalls, statement master bathrooms, and bespoke concierge desks."
+  },
+  quartzite: {
+    importation: "How Is Quartzite Sourced & Processed? High-density quartzite blocks—including Azure Macaubas and Amazonite—are ethically sourced from premier Brazilian quarries and precision-cut using diamond blade technology in Kishangarh for exceptional flatness and crystalline brilliance.",
+    rawMaterialImages: [
+      { src: "/collections/quartzite.jpg", label: "Brazilian Quartzite Slab Selection" }
+    ],
+    origins: "True geological quartzite begins as pure quartz sandstone subjected to tectonic heat and pressure until individual grains fuse into a rock harder than granite—often displaying ethereal marble-like veining alongside semi-precious mineral luminescence.",
+    whyUsed: "Quartzite unites the delicate aesthetic flow of Italian marble with superior Mohs-7 hardness, high heat resistance, and UV stability—making it resilient against etching and daily architectural wear.",
+    whereUsed: "Ideal for heavy-use luxury kitchen countertops, alfresco entertainment islands, high-traffic boutique flooring, waterfall bar counters, and sculptural wall elevations."
+  },
+  onyx: {
+    importation: "How Is Onyx Sourced & Processed? Translucent onyx blocks are selected from mineral hot-spring deposits in Turkey, Iran, Italy, and Pakistan. Each block is reinforced with fiberglass backing and calibrated to showcase maximum backlit luminescence.",
+    rawMaterialImages: [
+      { src: "/collections/onyx-marble-type.jpg", label: "Translucent Luxury Onyx Slab" }
+    ],
+    origins: "Formed through slow precipitation of calcium carbonate in warm subterranean springs, Onyx develops ethereal cloud-like bands of amber, honey, emerald, ocean blue, and rose calcite.",
+    whyUsed: "Natural translucency sets Onyx apart from every opaque stone. When paired with LED backlighting, entire walls and counters glow like sculptural alabaster lanterns with organic mineral depth.",
+    whereUsed: "Favored for luminous hotel reception desks, illuminated master mandir walls, luxury spa wet rooms, backlit bar facades, and statement vanity tops."
+  },
+  "semi-precious-stones": {
+    importation: "How Are Semi-Precious Slabs Crafted? Rough gemstone crystals—Agate geodes, Brazilian Amethyst, Madagascar Labradorite, African Malachite, and petrified fossils—are hand-sorted, sliced, arranged into harmonious compositions, and resin-bound under vacuum.",
+    rawMaterialImages: [
+      { src: "/gemstones/raw_material/roughagate.png", label: "Raw Geode Specimen" },
+      { src: "/gemstones/raw_material/roughamethyst.png", label: "Raw Amethyst Crystal" },
+      { src: "/gemstones/raw_material/roughmalachite.png", label: "Raw Malachite Mineral" },
+      { src: "/gemstones/raw_material/roughjasper.png", label: "Raw Jasper Block" }
+    ],
+    origins: "Spanning millions of years of volcanic geodes, hydrothermal quartz veins, prehistoric petrified forests, and coastal shell beds, the Rare Aura Semi-Precious Collection unites the earth's rarest collectible minerals into monumental slab formats.",
+    whyUsed: "Each semi-precious slab takes dozens of artisan hours to assemble by hand, pairing gallery-grade mineral rarity with scratch-resistant structural durability and dramatic backlight responsiveness.",
+    whereUsed: "Commissioned for ultra-luxury villas, private jets and superyacht lounges, bespoke dining table tops, glowing backlit back panels, sculpted wash basins, and collector powder rooms."
+  },
   agate: {
     importation: "How Is Agate Sourced & Processed? Raw Agate geodes and rough crystalline nodules are imported directly from pristine volcanic deposits in Brazil, Uruguay, and India. Upon arrival at our Kishangarh atelier, master gemologists inspect each rough stone for interior crystal clarity and concentric color banding before slicing them into ultra-luxury slabs.",
     rawMaterialImages: [

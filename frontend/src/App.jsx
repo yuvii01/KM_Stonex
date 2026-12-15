@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import axios from 'axios';
 import gsap from 'gsap';
@@ -21,24 +21,32 @@ import ScrollToTop from './pages/ScrollToTop';
 import Sandstone from './pages/categories/Sandstone';
 import Granite from './pages/categories/Granite';
 import Marble from './pages/categories/Marble';
-import Quartz from './pages/categories/Quartz';
-import Onyx from './pages/categories/Onyx';
 import PavingAndLandscape from './pages/categories/PavingAndLandscape';
 import OtherNaturalStones from './pages/categories/OtherNaturalStones';
-import Interior from './pages/applications/Interior';
-import Exterior from './pages/applications/Exterior';
-import TilePage from './pages/applications/TilePage';
+import Applications from './pages/applications/Applications';
+import FlooringPage from './pages/applications/FlooringPage';
+import FeatureWallsPage from './pages/applications/FeatureWallsPage';
+import StaircasesPage from './pages/applications/StaircasesPage';
+import BathroomsVanityPage from './pages/applications/BathroomsVanityPage';
+import KitchensCountertopsPage from './pages/applications/KitchensCountertopsPage';
+import MandirLuxuryInteriorsPage from './pages/applications/MandirLuxuryInteriorsPage';
 import Blogs from './pages/Blogs';
 import BlogDetail from './pages/BlogDetail';
 import ProductDetail from './pages/ProductDetail';
+import Projects from './pages/Projects';
 import RoyalGemStones from './pages/RoyalGemStones';
 import RoyalCollection from './pages/RoyalCollection';
-import HomeDecor from './pages/HomeDecor';
+import Catalogs from './pages/Catalogs';
+
+function LuxuryRedirect({ prefix }) {
+  const { collectionId } = useParams();
+  return <Navigate to={collectionId ? `${prefix}/${collectionId}` : prefix} replace />;
+}
 
 // Context
 import { DemandProvider } from './context/DemandContext';
 import BlogPopup from './components/BlogPopup';
-import ExpertAdviceButton from './components/ExpertAdviceButton';
+import FloatingContactDock from './components/FloatingContactDock';
 
 // Admin Imports
 import AdminLogin from './pages/admin/AdminLogin';
@@ -47,7 +55,7 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminBlogs from './pages/admin/AdminBlogs';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminRoyalGemStones from './pages/admin/AdminRoyalGemStones';
-import AdminHomeDecor from './pages/admin/AdminHomeDecor';
+import AdminEnquiries from './pages/admin/AdminEnquiries';
 import { useEffect } from 'react';
 
 function AppContent() {
@@ -56,16 +64,21 @@ function AppContent() {
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
-      const headings = document.querySelectorAll('h1, h2, h3');
+      const headings = document.querySelectorAll('main h1, main h2, main h3');
       headings.forEach((heading) => {
-        // Skip headings that are already animated by other components (FadeUp, StaggerGroup, etc.)
+        // Skip headings that are already animated by other components (FadeUp, StaggerGroup, etc.) or inside modals
         if (
           !heading.classList.contains('gsap-heading-animated') &&
           !heading.closest('.fade-up-anim') &&
           !heading.closest('.stagger-group-anim') &&
           !heading.closest('.hero-text-animate') &&
           !heading.classList.contains('hero-text-animate') &&
-          !heading.closest('.product-card')
+          !heading.closest('.product-card') &&
+          !heading.closest('.km-application-card') &&
+          !heading.closest('.pg-card') &&
+          !heading.closest('.km-guide-card') &&
+          !heading.closest('[role="dialog"]') &&
+          !heading.closest('.pg-modal-backdrop')
         ) {
           heading.classList.add('gsap-heading-animated');
           gsap.fromTo(heading,
@@ -78,7 +91,7 @@ function AppContent() {
               scrollTrigger: {
                 trigger: heading,
                 start: 'top 90%',
-                toggleActions: 'play none none reverse'
+                toggleActions: 'play none none none'
               }
             }
           );
@@ -103,25 +116,38 @@ function AppContent() {
           <Route path="/category/marble" element={<Marble />} />
           <Route path="/category/sandstone" element={<Sandstone />} />
           <Route path="/category/other-natural-stones" element={<OtherNaturalStones />} />
-          <Route path="/category/quartz" element={<Quartz />} />
-          <Route path="/category/onyx" element={<Onyx />} />
+          <Route path="/category/quartz" element={<Navigate to="/explore-luxury/stone/quartz" replace />} />
+          <Route path="/category/onyx" element={<Navigate to="/explore-luxury/stone/onyx" replace />} />
           <Route path="/category/paving-landscape" element={<PavingAndLandscape />} />
 
-          <Route path="/application/interior" element={<Interior />} />
-          <Route path="/application/exterior" element={<Exterior />} />
-          <Route path="/application/interior/:tileName" element={<TilePage />} />
-          <Route path="/application/exterior/:tileName" element={<TilePage />} />
+          <Route path="/applications" element={<Applications />} />
+          <Route path="/applications/flooring" element={<FlooringPage />} />
+          <Route path="/applications/feature-walls-bookmatch" element={<FeatureWallsPage />} />
+          <Route path="/applications/staircases" element={<StaircasesPage />} />
+          <Route path="/applications/bathrooms-vanity" element={<BathroomsVanityPage />} />
+          <Route path="/applications/kitchens-countertops" element={<KitchensCountertopsPage />} />
+          <Route path="/applications/mandir-luxury-interiors" element={<MandirLuxuryInteriorsPage />} />
+          <Route path="/applications/:appSlug" element={<Applications />} />
+          <Route path="/application/interior" element={<Applications />} />
+          <Route path="/application/exterior" element={<Applications />} />
+          <Route path="/application/interior/:tileName" element={<Applications />} />
+          <Route path="/application/exterior/:tileName" element={<Applications />} />
+          <Route path="/application/:appSlug" element={<Applications />} />
 
           {/* Other Pages */}
           <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/blogs/:id" element={<BlogDetail />} />
           <Route path="/get-quote" element={<GetQuote />} />
-          <Route path="/royal-gem-stones" element={<RoyalGemStones />} />
-          <Route path="/royal-gem-stones/application/:collectionId" element={<RoyalCollection showFilters={true} />} />
-          <Route path="/royal-gem-stones/stone/:collectionId" element={<RoyalCollection showFilters={false} />} />
-          <Route path="/home-decor" element={<HomeDecor />} />
+          <Route path="/catalogs" element={<Catalogs />} />
+          <Route path="/explore-luxury" element={<RoyalGemStones />} />
+          <Route path="/explore-luxury/application/:collectionId" element={<RoyalCollection showFilters={true} />} />
+          <Route path="/explore-luxury/stone/:collectionId" element={<RoyalCollection showFilters={false} />} />
+          <Route path="/royal-gem-stones" element={<Navigate to="/explore-luxury" replace />} />
+          <Route path="/royal-gem-stones/application/:collectionId" element={<LuxuryRedirect prefix="/explore-luxury/application" />} />
+          <Route path="/royal-gem-stones/stone/:collectionId" element={<LuxuryRedirect prefix="/explore-luxury/stone" />} />
 
           {/* Admin Routes */}
           <Route path="/admin/login" element={<AdminLogin />} />
@@ -131,8 +157,8 @@ function AppContent() {
               <Route path="dashboard" element={<Navigate to="../blogs" replace />} />
               <Route path="blogs" element={<AdminBlogs />} />
               <Route path="products" element={<AdminProducts />} />
-              <Route path="home-decor" element={<AdminHomeDecor />} />
               <Route path="royal-gem-stones" element={<AdminRoyalGemStones />} />
+              <Route path="enquiries" element={<AdminEnquiries />} />
             </Route>
           </Route>
 
@@ -142,7 +168,7 @@ function AppContent() {
       </main>
 
       {!isAdminRoute && <Footer />}
-      {!isAdminRoute && <ExpertAdviceButton />}
+      {!isAdminRoute && <FloatingContactDock />}
       {!isAdminRoute && <BlogPopup />}
     </div>
   );

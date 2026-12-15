@@ -5,102 +5,121 @@
 
 /* Page Header */
 .page-header {
-  background-image: linear-gradient(rgba(15, 16, 19, 0.7), rgba(15, 16, 19, 0.8)), url('https://www.regattagranitesindia.com/wp-content/uploads/2026/04/Stone-texture-Banner.webp');
+  background-color: #f6f2ed;
+  background-image: linear-gradient(180deg, rgba(255, 252, 249, 0.56) 0%, rgba(250, 247, 244, 0.72) 100%), url('/marble/white.png');
   background-size: cover;
-  color: var(--color-white);
-  padding: var(--spacing-3xl) var(--spacing-lg);
+  color: #1c1815;
+  padding: clamp(114px, 12vw, 150px) clamp(20px, 4vw, 48px) clamp(48px, 6vw, 72px);
   text-align: center;
   transition: all 0.3s ease;
   background-attachment: fixed;
   background-position: center;
   background-repeat: no-repeat;
-  height: 50vh;
+  min-height: clamp(320px, 44vh, 460px);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  border-bottom: 1px solid #e6ddd3;
 }
 
 @media (max-width: 1024px) {
   .page-header {
-    padding: var(--spacing-2xl) var(--spacing-lg);
+    padding: 112px 24px 48px;
   }
 }
 
 @media (max-width: 768px) {
   .page-header {
-    padding: var(--spacing-2xl) var(--spacing-md);
+    padding: 104px 20px 44px;
+    min-height: 290px;
     background-attachment: scroll;
   }
 }
 
 @media (max-width: 480px) {
   .page-header {
-    padding: var(--spacing-xl) var(--spacing-md);
+    padding: 96px 16px 38px;
+    min-height: 260px;
   }
 }
 
 .sandstone-header {
-  background-image: url('https://www.royalindianstones.com/assets/img/products/sandstone/agra-red/agra-red-sawn-wet-sandstone-tiles.jpg');
-  background-size: cover;
-}
-
-.marble-header {
-  background-image: url('https://petrosstone.com/wp-content/uploads/2021/12/1.png');
-  background-size: cover;
-}
-
-.granite-header {
-  background-image: linear-gradient(rgba(15, 16, 19, 0.6), rgba(15, 16, 19, 0.7)), url('/granite_images/Classic%20Paradiso%20Granite.webp');
+  background-image: linear-gradient(180deg, rgba(255, 252, 249, 0.52) 0%, rgba(250, 247, 244, 0.68) 100%), url('/sandstone_images/Bansi%20Pink%20Sandstone.jpg');
   background-size: cover;
   background-position: center;
 }
 
+.marble-header {
+  background-image: linear-gradient(180deg, rgba(255, 252, 249, 0.56) 0%, rgba(250, 247, 244, 0.72) 100%), url('/indian_marble_images/Statuario%20Venatino.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.granite-header {
+  background-image: linear-gradient(180deg, rgba(255, 252, 249, 0.56) 0%, rgba(250, 247, 244, 0.72) 100%), url('/granite_images/Alaska%20White%20Granite.webp');
+  background-size: cover;
+  background-position: center;
+}
 
 .paving-header {
-  background-image: url('https://www.royalindianstones.com/assets/img/products/pebbles/black-agate-polished-tumbled/black-polished-tumbled-agate-ornamental-stones-garden-pavement-nursery-decorative-pebbles.jpg');
+  background-image: linear-gradient(180deg, rgba(255, 252, 249, 0.56) 0%, rgba(250, 247, 244, 0.72) 100%), url('/granite_images/Colonial%20White%20Granite.webp');
   background-size: cover;
+  background-position: center;
 }
 
 .quartz-header {
-  background-image: url('/public/quartz_images/Zodiac_Black.jpg');
+  background-image: linear-gradient(180deg, rgba(20, 18, 16, 0.64) 0%, rgba(20, 16, 14, 0.82) 100%), url('/quartz_images/Zodiac_Black.jpg');
   background-size: cover;
+  background-position: center;
 }
 
 .onyx-header {
-  background-image: url('/public/onyx_images/Satin_Onyx.png');
+  background-image: linear-gradient(180deg, rgba(20, 18, 16, 0.64) 0%, rgba(20, 16, 14, 0.82) 100%), url('/onyx_images/Satin_Onyx.png');
   background-size: cover;
+  background-position: center;
 }
 
 .other-stones-header {
-  background-image: url('/granite_images/Fish%20Black%20Granite.webp');
+  background-image: linear-gradient(180deg, rgba(255, 252, 249, 0.52) 0%, rgba(250, 247, 244, 0.68) 100%), url('/marble/beige.png');
   background-size: cover;
+  background-position: center;
 }
 
 .marble-header-indian {
-  background-image: url('https://mawrbled.com/cdn/shop/files/REDITALIANMARBLE.jpg?v=1698314408&width=500');
+  background-image: linear-gradient(180deg, rgba(255, 252, 249, 0.54) 0%, rgba(250, 247, 244, 0.7) 100%), url('/indian_marble_images/Baltic%20Sea%20Wave.png');
   background-size: cover;
+  background-position: center;
 }
 
 .about-header {
-  background-image: url('https://www.regattagranitesindia.com/wp-content/uploads/2026/04/Stone-texture-Banner.webp');
+  background-image: linear-gradient(180deg, rgba(255, 252, 249, 0.56) 0%, rgba(250, 247, 244, 0.72) 100%), url('/marble/white.png');
   background-size: cover;
+  background-position: center;
 }
 
 .page-header h1 {
-  color: var(--color-white);
-  margin-bottom: var(--spacing-md);
-  line-height: 1.2;
+  font-family: var(--font-heading, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.35rem, 4.6vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.12;
+  color: #1c1815;
+  margin: 0 0 14px;
 }
 
 .page-header p {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: clamp(16px, 1.5vw, 18px);
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  color: #4a423b;
+  font-size: clamp(0.96rem, 1.35vw, 1.08rem);
+  line-height: 1.65;
+  max-width: 720px;
+  margin: 0 auto;
   transition: all 0.3s ease;
 }
 
 @media (max-width: 768px) {
   .page-header p {
-    font-size: var(--font-size-base);
+    font-size: 0.94rem;
   }
 }
 
@@ -277,7 +296,10 @@
 .hero {
   position: relative;
   overflow: hidden;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -288,37 +310,39 @@
 @media (max-width: 1024px) {
   .hero {
     height: 100vh;
+    height: 100dvh;
   }
 }
 
 @media (max-width: 768px) {
   .hero {
     height: 100vh;
-    padding: var(--spacing-2xl) 0;
+    height: 100dvh;
+    padding: 0;
   }
 }
 
 @media (max-width: 480px) {
   .hero {
     height: 100vh;
-    padding: var(--spacing-xl) 0;
+    height: 100dvh;
+    padding: 0;
   }
 }
 
 .hero-video {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   z-index: 0;
 }
 
 .hero-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.4);
@@ -327,8 +351,7 @@
 
 .hero-background {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   opacity: 1;
@@ -374,66 +397,10 @@
   flex-wrap: wrap;
 }
 
-/* Why Choose Us Section */
-.why-choose-us {
-  padding: var(--spacing-3xl) 0;
-  background-color: var(--color-bg-dark);
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: var(--spacing-2xl);
-  margin-top: var(--spacing-2xl);
-  transition: all 0.3s ease;
-}
-
-@media (max-width: 1024px) {
-  .features-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-xl);
-  }
-}
-
-@media (max-width: 768px) {
-  .features-grid {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
-  }
-}
-
-.feature-card {
-  background: var(--color-white);
-  padding: var(--spacing-2xl);
-  border-radius: var(--border-radius-lg);
-  text-align: center;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.3s ease;
-}
-
-.feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-}
-
-.feature-icon {
-  font-size: 48px;
-  margin-bottom: var(--spacing-md);
-}
-
-.feature-card h3 {
-  margin-bottom: var(--spacing-md);
-  color: var(--color-primary);
-}
-
-/* Featured Products Section */
-.featured-products {
-  padding-top: var(--spacing-3xl);
-}
-
+/* Products Grid Layout */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: var(--spacing-2xl);
   margin: var(--spacing-2xl) 0;
   transition: all 0.3s ease;
@@ -441,22 +408,23 @@
 
 @media (max-width: 1024px) {
   .products-grid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: var(--spacing-xl);
   }
 }
 
 @media (max-width: 768px) {
   .products-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 }
 
 @media (max-width: 540px) {
   .products-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0;
   }
 }
 
@@ -493,6 +461,7 @@
   display: flex !important;
   flex-direction: column !important;
   height: 100%;
+  min-width: 0;
 }
 
 .product-card:hover {
@@ -511,13 +480,20 @@
 
 @media (max-width: 768px) {
   .product-image {
-    height: 180px;
+    height: 156px;
   }
 }
 
 @media (max-width: 540px) {
   .product-image {
-    height: 230px;
+    height: 124px;
+  }
+
+  .product-image .category-tag {
+    top: 6px !important;
+    left: 6px !important;
+    font-size: 9.5px !important;
+    padding: 3px 7px !important;
   }
 }
 
@@ -553,6 +529,7 @@
 
 .product-info h3 {
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 19px !important;
   font-weight: 600;
   line-height: 1.35;
   margin: 0 0 8px 0;
@@ -560,8 +537,41 @@
 }
 
 @media (max-width: 768px) {
+  .product-info {
+    padding: 12px 12px 14px;
+  }
+
   .product-info h3 {
-    /* letting globals handle sizing */
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .product-info {
+    padding: 10px 10px 12px;
+  }
+
+  .product-info h3 {
+    font-size: 14px !important;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .product-info > div {
+    flex-wrap: wrap;
+    gap: 4px 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .product-info .product-category,
+  .product-info > div span {
+    font-size: 11px !important;
+  }
+
+  .product-info > .get-quote-btn {
+    padding: 8px 10px !important;
+    font-size: 11.5px !important;
+    border-radius: 8px !important;
   }
 }
 
@@ -612,102 +622,10 @@
   margin-top: var(--spacing-2xl);
 }
 
-/* Recent Projects Section */
-.recent-projects {
-  padding: var(--spacing-3xl) 0;
-  background-color: var(--color-bg-dark);
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--spacing-2xl);
-  margin: var(--spacing-2xl) 0;
-  transition: all 0.3s ease;
-}
-
-@media (max-width: 1024px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-xl);
-  }
-}
-
 @media (max-width: 768px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
-  }
-}
-
-.project-card {
-  background: var(--color-white);
-  border-radius: var(--border-radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.3s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
-}
-
-.project-image {
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-  background-color: var(--color-bg-dark);
-  transition: all 0.3s ease;
-}
-
-@media (max-width: 768px) {
-  .project-image {
-    height: 180px;
-  }
-
   .showroom-section {
     padding: 50px 0;
   }
-}
-
-@media (max-width: 480px) {
-  .project-image {
-    height: 150px;
-  }
-}
-
-.project-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.project-card:hover .project-image img {
-  transform: scale(1.05);
-}
-
-.project-info {
-  padding: var(--spacing-lg);
-}
-
-.project-info h3 {
-  margin-bottom: var(--spacing-md);
-}
-
-.project-location {
-  color: var(--color-primary);
-  font-weight: 600;
-  margin-bottom: var(--spacing-sm);
-  font-size: var(--font-size-small);
-}
-
-.project-type,
-.project-area {
-  color: var(--color-text-light);
-  font-size: var(--font-size-small);
-  margin-bottom: var(--spacing-sm);
 }
 
 /* Showroom Section */
@@ -3142,6 +3060,14 @@
   padding: 4px;
 }
 
+.km-filter-backdrop {
+  display: none;
+}
+
+.km-mobile-apply-btn {
+  display: none;
+}
+
 @media (max-width: 992px) {
   .category-layout-container {
     flex-direction: column;
@@ -3151,8 +3077,45 @@
     display: flex;
   }
 
+  .km-filter-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 15, 12, 0.54);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 2147483646;
+  }
+
   .sidebar-mobile-header {
     display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #ffffff;
+    margin: 0 -16px 14px;
+    padding: 16px 16px 14px;
+    border-bottom: 1px solid #e8dfd6;
+  }
+
+  .close-sidebar-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    line-height: 1;
+    border-radius: 50%;
+    border: 1px solid #d7c9bc;
+    background: #ffffff;
+    color: #1c1815;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .close-sidebar-btn:hover {
+    background: #9e4736;
+    border-color: #9e4736;
+    color: #ffffff;
   }
 
   .filter-sidebar {
@@ -3160,19 +3123,39 @@
   }
 
   .filter-sidebar.open {
-    display: block;
+    display: flex;
+    flex-direction: column;
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 400px;
-    height: 75vh;
-    max-height: 600px;
-    z-index: 1000;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: min(86vw, 350px);
+    max-width: 350px;
+    height: 100dvh;
+    max-height: 100dvh;
+    z-index: 2147483647;
     overflow-y: auto;
-    box-shadow: 0 0 0 100vw rgba(0, 0, 0, 0.5), 0 4px 20px rgba(0, 0, 0, 0.2);
-    border-radius: 12px;
+    padding: 0 16px 24px;
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.24);
+    border-radius: 0 20px 20px 0;
+  }
+
+  .km-mobile-apply-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: none;
+    background: #9e4736;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    box-shadow: 0 -4px 16px rgba(255, 255, 255, 0.9);
   }
 }
 

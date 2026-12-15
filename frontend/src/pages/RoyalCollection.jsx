@@ -4,13 +4,15 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../styles/RoyalCollection.css';
 import SEOHead from '../components/SEOHead';
+import CategorySEOBlock from '../components/CategorySEOBlock';
 import { stoneKnowledge } from '../stoneKnowledge';
+import { useDemand } from '../context/DemandContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 import { gemstoneImages } from '../gemstoneImages';
 
-export const STONE_NAME_MAP = {
+const STONE_NAME_MAP = {
   // Agate
   indianblueagate: "Indian Blue Agate",
   blackagate: "Black Agate",
@@ -72,7 +74,7 @@ export const STONE_NAME_MAP = {
   angeljasper: "Angel Jasper"
 };
 
-export const formatStoneDisplayName = (rawName, categoryName) => {
+const formatStoneDisplayName = (rawName, categoryName) => {
   if (!rawName) return categoryName || 'Natural Stone';
   const cleanKey = rawName.toLowerCase().replace(/[^a-z0-9]/g, '');
   if (STONE_NAME_MAP[cleanKey]) {
@@ -81,33 +83,81 @@ export const formatStoneDisplayName = (rawName, categoryName) => {
   let formatted = rawName
     .replace(/[-_]/g, ' ')
     .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replace(/(agate|quartz|jasper|fossil|stone|calcite|aventurine|fluorite|sodalite|obsidian|wood)/gi, ' $1')
+    .replace(/(quartzite|agate|quartz(?!ite)|jasper|fossil|stone|calcite|aventurine|fluorite|sodalite|obsidian|wood)/gi, ' $1')
     .replace(/\s+/g, ' ')
     .trim();
   return formatted.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 };
 
-const COLLECTION_DESCRIPTIONS = {
-  'table-top': "Handcrafted luxury semi-precious stone table tops, custom-designed as opulent centerpieces for bespoke dining and living spaces.",
-  'wash-basin': "Artisanal sculpted gemstone wash basins combining rare natural minerals with sophisticated architectural elegance.",
-  'back-panel': "Luminous backlit semi-precious stone back panels engineered for breathtaking ambient feature walls and luxury bar cladding.",
-  'agate': "Mesmerizing semi-precious natural agate slabs with translucent concentric banding for luxury backlit architectural applications.",
-  'quartz': "Resilient crystalline quartz surfaces blending ethereal beauty with enduring scratch and heat resistance.",
-  'gemstone': "Rare specimen-grade gemstone slabs including Malachite and Lapis Lazuli, hand-assembled for elite luxury interiors.",
-  'shellstone': "Pearlescent organic shellstone surfaces infused with coastal marine treasures for refined luxury design.",
-  'fossil': "Authentic prehistoric fossil stone surfaces preserving deep geological history in museum-grade architectural slabs.",
-  'jasper': "Rich, dense natural jasper stone slabs showcasing bold organic veining and deep grounding warmth."
+const COLLECTION_SLUG_ALIASES = {
+  gemstones: 'gemstone',
+  shellstones: 'shellstone'
 };
 
-// Dummy products to populate the collection
-const STONE_TYPES = ["Agate", "Quartz", "Gemstone", "Shellstone", "Fossil", "Jasper"];
+const SEMI_PRECIOUS_SLUGS = ['agate', 'quartz', 'gemstone', 'shellstone', 'fossil', 'jasper'];
 
-const generateDummyProducts = (categoryName, collectionId) => {
-  const images = collectionId && gemstoneImages[collectionId.toLowerCase()];
+const COLLECTION_DESCRIPTIONS = {
+  'exotic-marble': "Imported rare Italian and international exotic marbles curated in Kishangarh—book-matched Portoro, Statuario, Calacatta Gold, and sculptural natural art slabs.",
+  'quartzite': "Ultra-dense Brazilian and exotic quartzites combining flowing marble-like crystalline veins with superior Mohs-7 durability for statement interiors.",
+  'onyx': "Luminous translucent Onyx slabs selected for dramatic emerald, honey amber, and ocean-blue veining ideal for backlit architectural masterpieces.",
+  'semi-precious-stones': "The complete Rare Aura Semi-Precious Stone Collection spanning hand-crafted Agate, Crystal Quartz, Rare Gemstones, Mother of Pearl Shellstone, Fossil, and Jasper slabs.",
+  'back-panel': "Luminous backlit semi-precious stone, onyx, and exotic marble back panels engineered in Kishangarh for breathtaking TV feature walls, hotel lobby facades, bar counters, and serene puja mandir backdrops.",
+  'table-top': "Handcrafted semi-precious stone, exotic marble, and quartzite dining tabletops, coffee consoles, and center tables sculpted as bespoke luxury centerpieces.",
+  'counter-tops': "Precision-crafted kitchen islands, bar countertops, and bespoke stone worktops featuring quartzite hardness, exotic marble drama, and backlit semi-precious luxury.",
+  'wash-basin': "Artisanal carved gemstone, onyx, and marble wash basins combining rare minerals with sculptural architectural elegance for luxury powder rooms.",
+  'agate': "Mesmerizing semi-precious natural agate slabs with translucent concentric banding for luxury backlit back panels, countertops, and bespoke tabletops.",
+  'quartz': "Resilient crystalline white, rose, and crystal quartz slabs blending luminous backlit aesthetics with scratch and heat resistance for countertops and back panels.",
+  'gemstone': "Rare specimen-grade luxury gemstone slabs including Labradorite, Malachite, Tiger Eye, and Lapis Lazuli, hand-assembled in Kishangarh for bespoke stone tops and feature walls.",
+  'shellstone': "Pearlescent mother-of-pearl shellstone surfaces featuring White, Golden, and Black Mother of Pearl and green abalone — shimmering luxury pearl stone slabs for back panels, vanities & tabletops.",
+  'fossil': "Authentic prehistoric fossil stone surfaces preserving deep geological history in museum-grade luxury architectural slabs and bespoke tabletops.",
+  'jasper': "Rich, dense natural jasper semi-precious stone slabs showcasing bold organic veining for earthy luxury countertops, tabletops, and wall panels."
+};
+
+const STONE_TYPES = [
+  "Exotic Marble",
+  "Agate",
+  "Quartz",
+  "Quartzite",
+  "Onyx",
+  "Gemstones",
+  "Shellstones",
+  "Fossil",
+  "Jasper"
+];
+
+const ITEMS_PER_PAGE = 9;
+
+const generateCollectionProducts = (categoryName, collectionId) => {
+  const rawSlug = collectionId ? collectionId.toLowerCase() : '';
+  const canonicalSlug = COLLECTION_SLUG_ALIASES[rawSlug] || rawSlug;
+
+  if (canonicalSlug === 'semi-precious-stones') {
+    let idCounter = 1;
+    return SEMI_PRECIOUS_SLUGS.flatMap((subSlug) => {
+      const imgs = gemstoneImages[subSlug] || [];
+      const prettyType =
+        subSlug === 'gemstone'
+          ? 'Gemstones'
+          : subSlug === 'shellstone'
+            ? 'Shellstones'
+            : subSlug.charAt(0).toUpperCase() + subSlug.slice(1);
+      return imgs.map((img, idx) => {
+        const rawName = img.split('/').pop().replace(/\.[^/.]+$/, "");
+        const displayName = formatStoneDisplayName(rawName, prettyType);
+        return {
+          id: idCounter++,
+          name: displayName || `${prettyType} ${idx + 1}`,
+          stoneType: prettyType,
+          image: img
+        };
+      });
+    });
+  }
+
+  const images = canonicalSlug && gemstoneImages[canonicalSlug];
 
   if (images && images.length > 0) {
     return images.map((img, index) => {
-      const isTranslucent = Math.random() > 0.5;
       const rawName = img.split('/').pop().replace(/\.[^/.]+$/, "");
       const displayName = formatStoneDisplayName(rawName, categoryName);
 
@@ -115,21 +165,18 @@ const generateDummyProducts = (categoryName, collectionId) => {
         id: index + 1,
         name: displayName || `${categoryName} ${index + 1}`,
         stoneType: categoryName,
-        isTranslucent: isTranslucent,
         image: img
       };
     });
   }
 
-  return Array.from({ length: 12 }).map((_, index) => {
+  return Array.from({ length: 9 }).map((_, index) => {
     const stoneType = STONE_TYPES[index % STONE_TYPES.length];
-    const isTranslucent = Math.random() > 0.5;
     return {
       id: index + 1,
       name: `${stoneType} ${categoryName} ${index + 1}`,
-      stoneType: stoneType,
-      isTranslucent: isTranslucent,
-      image: `https://placehold.co/600x800/1a1a1a/d4af37?text=${stoneType}+${categoryName}`
+      stoneType,
+      image: `https://placehold.co/600x800/1a1a1a/d4af37?text=${encodeURIComponent(stoneType)}+${encodeURIComponent(categoryName)}`
     };
   });
 };
@@ -137,82 +184,113 @@ const generateDummyProducts = (categoryName, collectionId) => {
 const RoyalCollection = ({ showFilters = false }) => {
   const { collectionId } = useParams();
   const gridItemsRef = useRef([]);
+  const layoutTopRef = useRef(null);
+  const { demands, addDemand, removeDemand } = useDemand();
 
-  const collectionIdLower = collectionId ? collectionId.toLowerCase() : '';
-  const knowledge = stoneKnowledge[collectionIdLower];
-  const knowledgeImages = gemstoneImages[collectionIdLower] || [];
+  const rawSlug = collectionId ? collectionId.toLowerCase() : '';
+  const canonicalSlug = COLLECTION_SLUG_ALIASES[rawSlug] || rawSlug;
+  const knowledge = stoneKnowledge[canonicalSlug];
 
   const categoryName = collectionId ? collectionId.replace(/-/g, ' ').toUpperCase() : 'STONE';
-  // Use useMemo to avoid re-generating products on every render which breaks images
-  const products = React.useMemo(() => generateDummyProducts(categoryName, collectionId), [categoryName, collectionId]);
+  const products = React.useMemo(() => generateCollectionProducts(categoryName, collectionId), [categoryName, collectionId]);
+
+  const knowledgeImages = React.useMemo(() => {
+    if (canonicalSlug === 'semi-precious-stones') {
+      return products.slice(0, 4).map((p) => p.image);
+    }
+    return gemstoneImages[canonicalSlug] || [];
+  }, [canonicalSlug, products]);
 
   const [selectedStoneTypes, setSelectedStoneTypes] = useState([]);
-  const [selectedBacklight, setSelectedBacklight] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
 
   // Filter handlers
   const toggleStoneType = (type) => {
     setSelectedStoneTypes(prev =>
       prev.includes(type) ? prev.filter(t => t !== type) : [...prev, type]
     );
-  };
-
-  const toggleBacklight = (value) => {
-    setSelectedBacklight(prev =>
-      prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]
-    );
+    setCurrentPage(1);
   };
 
   const filteredProducts = showFilters ? products.filter(product => {
-    const matchStone = selectedStoneTypes.length === 0 || selectedStoneTypes.includes(product.stoneType);
-    const backlightValue = product.isTranslucent ? 'Translucent' : 'Non-Translucent';
-    const matchBacklight = selectedBacklight.length === 0 || selectedBacklight.includes(backlightValue);
-    return matchStone && matchBacklight;
+    return selectedStoneTypes.length === 0 || selectedStoneTypes.includes(product.stoneType);
   }) : products;
 
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedProducts = filteredProducts.slice(
+    (safePage - 1) * ITEMS_PER_PAGE,
+    safePage * ITEMS_PER_PAGE
+  );
+
+  const handlePageChange = (newPage) => {
+    if (newPage < 1 || newPage > totalPages) return;
+    setCurrentPage(newPage);
+    if (layoutTopRef.current) {
+      layoutTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleCartToggle = (e, product) => {
+    e.stopPropagation();
+    const isSaved = demands.some((d) => d.name === product.name);
+    if (isSaved) {
+      removeDemand(product.name);
+    } else {
+      addDemand({
+        name: product.name,
+        image: product.image,
+        category: product.stoneType || categoryName,
+        material: product.stoneType || categoryName
+      });
+    }
+  };
+
   useEffect(() => {
+    setCurrentPage(1);
+    setSelectedStoneTypes([]);
     window.scrollTo(0, 0);
   }, [collectionId]);
 
   useEffect(() => {
-    // Re-trigger animation when filteredProducts change
-    gridItemsRef.current = gridItemsRef.current.slice(0, filteredProducts.length);
+    gridItemsRef.current = gridItemsRef.current.slice(0, paginatedProducts.length);
     gridItemsRef.current.forEach((el, index) => {
       if (el) {
         gsap.fromTo(el,
-          { opacity: 0, y: 50 },
+          { opacity: 0, y: 40 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
+            duration: 0.7,
             ease: "power2.out",
-            delay: index * 0.05, // Faster stagger when filtering
+            delay: index * 0.05,
             scrollTrigger: {
               trigger: el,
-              start: "top 90%",
+              start: "top 92%",
               toggleActions: "play none none reverse"
             }
           }
         );
       }
     });
-  }, [filteredProducts]);
+  }, [safePage, filteredProducts.length, collectionId]);
 
   return (
     <div className="royal-collection-page page">
       <SEOHead
         pageKey="royalCollection"
-        title={`${categoryName} Collection | Royal Gem Surfaces`}
-        description={COLLECTION_DESCRIPTIONS[collectionIdLower] || `Handcrafted semi-precious ${categoryName.toLowerCase()} surfaces designed for bespoke luxury interior architecture.`}
-        keywords={`${categoryName.toLowerCase()} collection, ${categoryName.toLowerCase()} slabs, semi precious ${categoryName.toLowerCase()}, luxury surfaces Kishangarh, Royal Gem Surfaces`}
+        title={`${categoryName} Luxury Collection | Semi-Precious Stones & Stone Tops | KM Stonex Kishangarh`}
+        description={COLLECTION_DESCRIPTIONS[canonicalSlug] || `Handcrafted luxury ${categoryName.toLowerCase()} slabs, tabletops, countertops, and backlit back panels from KM Stonex Kishangarh.`}
+        keywords={`${categoryName.toLowerCase()}, ${categoryName.toLowerCase()} slabs, rare aura ${categoryName.toLowerCase()}, luxury stones Kishangarh, tabletops, countertops, back panels, mother of pearl shellstone, onyx, quartzite, exotic marble, KM Stonex`}
       />
 
       <section className="collection-header">
         <h1>THE {categoryName} COLLECTION</h1>
-        <p>{COLLECTION_DESCRIPTIONS[collectionIdLower] || `Handcrafted semi-precious ${categoryName.toLowerCase()} surfaces designed for bespoke luxury interior architecture.`}</p>
+        <p>{COLLECTION_DESCRIPTIONS[canonicalSlug] || `Handcrafted luxury ${categoryName.toLowerCase()} surfaces designed for bespoke architectural interiors.`}</p>
       </section>
 
 
-      <section className="collection-layout">
+      <section className="collection-layout" ref={layoutTopRef}>
         {showFilters && (
           <aside className="collection-sidebar">
             <div className="filter-group">
@@ -229,50 +307,86 @@ const RoyalCollection = ({ showFilters = false }) => {
                 </label>
               ))}
             </div>
-            <div className="filter-group">
-              <h3>Back Light</h3>
-              <label className="custom-checkbox">
-                <input
-                  type="checkbox"
-                  checked={selectedBacklight.includes('Translucent')}
-                  onChange={() => toggleBacklight('Translucent')}
-                />
-                <span className="checkmark"></span>
-                Translucent <span className="helper-text">(allows light to pass)</span>
-              </label>
-              <label className="custom-checkbox">
-                <input
-                  type="checkbox"
-                  checked={selectedBacklight.includes('Non-Translucent')}
-                  onChange={() => toggleBacklight('Non-Translucent')}
-                />
-                <span className="checkmark"></span>
-                Non-Translucent <span className="helper-text">(does not allow light to pass)</span>
-              </label>
-            </div>
           </aside>
         )}
 
         <div className="collection-grid-container">
           <div className="collection-grid">
-            {filteredProducts.map((product, index) => (
-              <div
-                key={product.id}
-                className="collection-item"
-                ref={el => gridItemsRef.current[index] = el}
-              >
-                <div className="item-image-container">
-                  <img src={product.image} alt={product.name} />
-                  <div className="item-overlay">
-                    <div className="item-details">
-                      <h3>{product.name}</h3>
-                      {/* <button className="btn-view-details">View Details</button> */}
+            {paginatedProducts.map((product, index) => {
+              const inCart = demands.some((d) => d.name === product.name);
+              return (
+                <div
+                  key={product.id}
+                  className="collection-item"
+                  ref={el => gridItemsRef.current[index] = el}
+                >
+                  <div className="item-image-container">
+                    <img src={product.image} alt={product.name} loading="lazy" />
+                    <div className="item-overlay">
+                      <div className="item-details">
+                        <h3>{product.name}</h3>
+                        <button
+                          type="button"
+                          className={`btn-luxury-cart ${inCart ? 'in-cart' : ''}`}
+                          onClick={(e) => handleCartToggle(e, product)}
+                          title={inCart ? 'Remove from Quote Basket' : 'Add to Quote Basket'}
+                          aria-label={inCart ? `Remove ${product.name} from quote` : `Add ${product.name} to quote`}
+                        >
+                          {inCart ? (
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                              <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                          ) : (
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <circle cx="9" cy="21" r="1" />
+                              <circle cx="20" cy="21" r="1" />
+                              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                            </svg>
+                          )}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
+
+          {filteredProducts.length > ITEMS_PER_PAGE && (
+            <div className="collection-pagination" role="navigation" aria-label="Collection pagination">
+              <button
+                type="button"
+                className="pagination-btn"
+                onClick={() => handlePageChange(safePage - 1)}
+                disabled={safePage === 1}
+              >
+                &larr; Previous
+              </button>
+              <div className="pagination-pages">
+                {Array.from({ length: totalPages }).map((_, idx) => {
+                  const pageNum = idx + 1;
+                  return (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      className={`pagination-page-num ${pageNum === safePage ? 'active' : ''}`}
+                      onClick={() => handlePageChange(pageNum)}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                className="pagination-btn"
+                onClick={() => handlePageChange(safePage + 1)}
+                disabled={safePage === totalPages}
+              >
+                Next &rarr;
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -324,6 +438,33 @@ const RoyalCollection = ({ showFilters = false }) => {
           </div>
         </section>
       )}
+
+      <CategorySEOBlock
+        dark={true}
+        tag="Custom Fabricated in Kishangarh"
+        title={`Order Custom ${categoryName} Back Panels, Tabletops & Countertops`}
+        intro={`Every ${categoryName.toLowerCase()} lot can be custom-sized at our Kishangarh's outlet for seamless luxury residential and hospitality installations across India.`}
+        cards={[
+          {
+            heading: 'Backlit Feature & Mandir Back Panels',
+            text: `Order calibrated backlit ${categoryName.toLowerCase()} panels engineered for uniform warm LED glow behind TV walls, hotel receptions, or sacred puja mandir niches.`,
+            link: '/explore-luxury/application/back-panel',
+            linkLabel: 'See All Back Panels'
+          },
+          {
+            heading: 'Dining Tabletops, Vanity & Bar Countertops',
+            text: `Protectively sealed and honeycomb-reinforced where needed for grand dining tabletops, center tables, and jewel-toned powder-room countertops.`,
+            link: '/explore-luxury/application/table-top',
+            linkLabel: 'Explore Tabletops'
+          },
+          {
+            heading: 'Mother of Pearl Pearls & Gemstone Finishes',
+            text: `Pair ${categoryName.toLowerCase()} surfaces with shimmering Mother of Pearl shellstone, sculpted wash basins, or book-matched Italian marble and good granites.`,
+            link: '/get-quote',
+            linkLabel: 'Request Custom Sizing'
+          }
+        ]}
+      />
     </div>
   );
 };

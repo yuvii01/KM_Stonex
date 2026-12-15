@@ -2,25 +2,47 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import '../../styles/pages.css';
 import SEOHead from '../../components/SEOHead';
-import StonePriceSlider from '../../components/StonePriceSlider';
 import { getBreadcrumbSchema } from '../../utils/seo';
 import { useDemand } from '../../context/DemandContext';
 import { OTHER_NATURAL_STONES } from '../../utils/constants';
 import ProductLoader from '../../components/ProductLoader';
 import NoProductsFound from '../../components/NoProductsFound';
 import { useDbProducts } from '../../utils/useDbProducts';
+import { useMobileFilterDrawer } from '../../utils/useMobileFilterDrawer';
+import CategorySEOBlock from '../../components/CategorySEOBlock';
 import FadeUp from '../../components/animations/FadeUp';
 import StaggerGroup from '../../components/animations/StaggerGroup';
+import ColorDot from '../../components/ColorDot';
+import { getAvailableColorOptions } from '../../utils/stoneColors';
+
+const OTHER_STONE_COLORS = [
+  { name: 'Black', hex: '#000000' },
+  { name: 'Green', hex: '#2e8b57' },
+  { name: 'Brown', hex: '#8b4513' },
+  { name: 'Red', hex: '#b22222' },
+  { name: 'Yellow', hex: '#ffd700' },
+  { name: 'Multicolor', hex: 'linear-gradient(45deg, red, blue, green)' },
+  { name: 'Beige', hex: '#f5f5dc' },
+  { name: 'Grey', hex: '#808080' },
+  { name: 'Blue', hex: '#4169e1' },
+  { name: 'White', hex: '#ffffff' }
+];
 
 const DEFAULT_DESCRIPTION = 'Exquisite natural stone sourced from verified quarries, engineered for architectural excellence.';
 const DEFAULT_FEATURES = ['Authentic natural texture', 'Weather & frost resistant', 'High compressive strength', 'Low maintenance'];
 
 const TOUCH_OPTIONS = ["Polished", "Honed", "Leather", "Tumbled", "Sandblasted", "Natural Cleft", "Bush Hammered", "Brushed"];
-const TYPE_OPTIONS = ["Quartzite", "Limestone", "Slate Stone", "Basalt", "Kota Stone", "Travertine"];
+const TYPE_OPTIONS = ["Limestone", "Slate Stone", "Basalt", "Kota Stone", "Travertine"];
 const THICKNESS_RANGE = [16, 18, 20, 22, 24, 26, 28, 30];
 
-// Prepare full product dataset with rich attributes
-const ALL_PRODUCTS = OTHER_NATURAL_STONES.map((item, index) => {
+// Prepare full product dataset with rich attributes (excluding Quartzite, which is under Explore Luxury only)
+const ALL_PRODUCTS = OTHER_NATURAL_STONES
+  .filter((item) => {
+    const t = (item.type || '').toLowerCase();
+    const m = (item.material || '').toLowerCase();
+    return t !== 'quartzite' && m !== 'quartzite';
+  })
+  .map((item, index) => {
   const numTouches = (index % 3) + 2;
   const touch = [];
   for (let i = 0; i < numTouches; i++) {
@@ -33,9 +55,6 @@ const ALL_PRODUCTS = OTHER_NATURAL_STONES.map((item, index) => {
     image: item.image,
     category: item.category || 'Grey',
     type: item.type || TYPE_OPTIONS[index % TYPE_OPTIONS.length],
-    price: 60 + ((index * 11) % 120),
-    minPrice: Math.max(40, 60 + ((index * 11) % 120) - 30),
-    maxPrice: Math.min(250, 60 + ((index * 11) % 120) + 30),
     touch,
     thickness: THICKNESS_RANGE,
     origin: 'India / Global Quarries',
@@ -44,20 +63,23 @@ const ALL_PRODUCTS = OTHER_NATURAL_STONES.map((item, index) => {
   };
 });
 
-const MIN_PRICE = 40;
-const MAX_PRICE = 100;
-
 export default function OtherNaturalStones() {
-  const productsList = useDbProducts('Other Natural Stones', ALL_PRODUCTS);
-  const dynamicMaxPrice = useMemo(() => {
-    if (!productsList || productsList.length === 0) return 100;
-    const maxVal = Math.max(...productsList.map(p => Number(p.maxPrice || p.price || 100)));
-    return Math.max(100, Math.ceil(maxVal));
-  }, [productsList]);
+  const rawProductsList = useDbProducts('Other Natural Stones', ALL_PRODUCTS);
+  const productsList = useMemo(
+    () =>
+      rawProductsList.filter((p) => {
+        const t = (p?.type || '').toLowerCase();
+        const m = (p?.material || '').toLowerCase();
+        const n = (p?.name || '').toLowerCase();
+        return t !== 'quartzite' && m !== 'quartzite' && !n.includes('quartzite');
+      }),
+    [rawProductsList]
+  );
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { addDemand, removeDemand, demands } = useDemand();
   const [currentSlide, setCurrentSlide] = useState(0);
+  const { isOpen: mobileFiltersOpen, close: closeMobileFilters, toggle: toggleMobileFilters } = useMobileFilterDrawer();
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(12);
 
@@ -75,20 +97,24 @@ export default function OtherNaturalStones() {
   const [filters, setFilters] = useState({
     type: [...TYPE_OPTIONS],
     color: [],
-    touch: [],
-    thickness: [],
-    maxPrice: undefined
+    thickness: []
   });
 
   useEffect(() => {
     const type = searchParams.get('type');
+    if (type === 'quartzite') {
+      navigate('/explore-luxury/stone/quartzite', { replace: true });
+      return;
+    }
     const newType = [];
     const newColor = [];
 
     if (type === 'slate' || type === 'slate_stone') newType.push('Slate Stone');
-    if (type === 'quartzite') newType.push('Quartzite');
     if (type === 'limestone') newType.push('Limestone');
     if (type === 'travertine') newType.push('Travertine');
+    if (type === 'travertine-limestone') {
+      newType.push('Travertine', 'Limestone');
+    }
     if (type === 'basalt') newType.push('Basalt');
     if (type === 'kota' || type === 'kota_stone') newType.push('Kota Stone');
     if (type === 'grey') newColor.push('Grey');
@@ -107,13 +133,10 @@ export default function OtherNaturalStones() {
       }
       return { ...prev, type: finalType, color: newColor };
     });
-  }, [searchParams]);
+  }, [searchParams, navigate]);
 
   const handleFilterChange = (category, value) => {
     setFilters(prev => {
-      if (category === 'maxPrice') {
-        return { ...prev, maxPrice: value };
-      }
       const current = prev[category] || [];
       if (current.includes(value)) {
         return { ...prev, [category]: current.filter(item => item !== value) };
@@ -123,10 +146,9 @@ export default function OtherNaturalStones() {
     });
   };
 
-  const filteredProducts = useMemo(() => {
+  const baseProducts = useMemo(() => {
     return productsList.filter(p => {
       const matchesUrlCategory = categoryFilter === 'All' || (p.category && p.category.toLowerCase() === categoryFilter.toLowerCase());
-      const matchesColor = (filters.color || []).length === 0 || (filters.color || []).includes(p.category);
       const isAllType = (filters.type || []).length === TYPE_OPTIONS.length;
       const matchesType = isAllType
         ? true
@@ -135,19 +157,35 @@ export default function OtherNaturalStones() {
           : (filters.type || []).some(t => {
         const pName = (p.name || '').toLowerCase();
         if (t === 'Slate Stone') return pName.includes('slate') || p.type === 'Slate Stone';
-        if (t === 'Quartzite') return pName.includes('quartzite') || p.type === 'Quartzite';
         if (t === 'Limestone') return pName.includes('limestone') || pName.includes('lime') || p.type === 'Limestone';
         if (t === 'Basalt') return pName.includes('basalt') || p.type === 'Basalt';
         if (t === 'Travertine') return pName.includes('travertine') || p.type === 'Travertine';
         return p.type === t;
       });
-      const matchesTouch = (filters.touch || []).length === 0 || (filters.touch || []).some(t => p.touch && p.touch.includes(t));
-      const selectedPrice = filters.maxPrice !== undefined ? filters.maxPrice : (dynamicMaxPrice || 100);
-      const matchesPrice = (p.minPrice || p.price || 100) <= selectedPrice;
-
-      return matchesUrlCategory && matchesColor && matchesType && matchesTouch && matchesPrice;
+      return matchesUrlCategory && matchesType;
     });
-  }, [categoryFilter, filters, productsList, dynamicMaxPrice]);
+  }, [categoryFilter, filters.type, productsList]);
+
+  const availableColors = useMemo(
+    () => getAvailableColorOptions(baseProducts, OTHER_STONE_COLORS, p => p.category),
+    [baseProducts]
+  );
+
+  useEffect(() => {
+    if (productsList.loading) return;
+    setFilters(prev => {
+      if (!prev.color || prev.color.length === 0) return prev;
+      const validNames = new Set(availableColors.map(c => c.name.toLowerCase()));
+      const nextColors = prev.color.filter(c => validNames.has(c.toLowerCase()));
+      return nextColors.length === prev.color.length ? prev : { ...prev, color: nextColors };
+    });
+  }, [availableColors, productsList.loading]);
+
+  const filteredProducts = useMemo(() => {
+    if ((filters.color || []).length === 0) return baseProducts;
+    const selectedColors = filters.color.map(c => c.toLowerCase());
+    return baseProducts.filter(p => selectedColors.includes(String(p.category || '').toLowerCase()));
+  }, [baseProducts, filters.color]);
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -166,37 +204,36 @@ export default function OtherNaturalStones() {
   useEffect(() => {
     if (filteredProducts.length > 0) {
       setSelectedProduct(filteredProducts[0]);
-      setCurrentPage(1);
     }
   }, [filteredProducts]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [categoryFilter, filters]);
+
+  useEffect(() => {
+    if (totalPages > 0 && currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [totalPages, currentPage]);
 
   return (
     <>
       <SEOHead
         pageKey="other_natural_stones"
-        title="Other Natural Stones - Quartzite, Limestone, Slate & Basalt | Stoneo"
-        description="Explore Stoneo's collection of specialty natural stones including Quartzite, Limestone, Slate, Basalt, and Kota Stone for luxury architectural landscaping and interiors."
         structured={getBreadcrumbSchema([
           { name: 'Home', path: '/' },
           { name: 'Other Natural Stones', path: '/category/other-natural-stones' }
         ])}
       />
       <div className="page products-page">
-        <section
-          className="other-stones-header page-header"
-          style={{
-            backgroundImage: 'linear-gradient(rgba(15, 16, 19, 0.65), rgba(15, 16, 19, 0.75)), url("/granite_images/Fish%20Black%20Granite.webp")',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
-          }}
-        >
+        <section className="other-stones-header page-header">
           <div className="container container-heading">
             <FadeUp>
               <h1>Our {categoryFilter !== 'All' ? categoryFilter : ''} Specialty Natural Stones</h1>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <p>Discover Quartzite, Limestone, Slate Stone, Basalt, and Kota Stone for enduring architectural design</p>
+              <p>Discover Limestone, Slate Stone, Basalt, Travertine, and Kota Stone from Kishangarh for luxury stone countertops, wall back panels, temple flooring &amp; architectural excellence</p>
             </FadeUp>
           </div>
         </section>
@@ -205,11 +242,10 @@ export default function OtherNaturalStones() {
           <div className="container category-layout-container">
             {/* Mobile Filter Toggle */}
             <button
+              type="button"
               className="filter-mobile-toggle"
-              onClick={() => {
-                const sidebar = document.querySelector('.filter-sidebar');
-                if (sidebar) sidebar.classList.toggle('open');
-              }}
+              aria-expanded={mobileFiltersOpen}
+              onClick={toggleMobileFilters}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="4" y1="21" x2="4" y2="14"></line>
@@ -225,18 +261,25 @@ export default function OtherNaturalStones() {
               View Filters
             </button>
 
+            {mobileFiltersOpen && (
+              <div
+                className="km-filter-backdrop"
+                onClick={closeMobileFilters}
+                aria-hidden="true"
+              />
+            )}
+
             {/* Sidebar Filters */}
-            <aside className="filter-sidebar">
+            <aside className={`filter-sidebar ${mobileFiltersOpen ? 'open' : ''}`}>
               <div className="sidebar-mobile-header">
                 <h3>Filters</h3>
                 <button
+                  type="button"
                   className="close-sidebar-btn"
-                  onClick={() => {
-                    const sidebar = document.querySelector('.filter-sidebar');
-                    if (sidebar) sidebar.classList.remove('open');
-                  }}
+                  aria-label="Close filters"
+                  onClick={closeMobileFilters}
                 >
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
@@ -274,62 +317,36 @@ export default function OtherNaturalStones() {
                 </div>
               </div>
 
-              <div className="filter-section">
-                <StonePriceSlider
-                  minPrice={MIN_PRICE}
-                  maxPrice={dynamicMaxPrice}
-                  currentMaxPrice={filters.maxPrice}
-                  onChange={(val) => handleFilterChange('maxPrice', val)}
-                />
-              </div>
-
-              <div className="filter-section">
-                <h4>Color</h4>
-                <div className="color-swatches">
-                  {[
-                    { name: 'Black', hex: '#000000' },
-                    { name: 'Green', hex: '#2e8b57' },
-                    { name: 'Brown', hex: '#8b4513' },
-                    { name: 'Red', hex: '#b22222' },
-                    { name: 'Yellow', hex: '#ffd700' },
-                    { name: 'Multicolor', hex: 'linear-gradient(45deg, red, blue, green)' },
-                    { name: 'Beige', hex: '#f5f5dc' },
-                    { name: 'Grey', hex: '#808080' },
-                    { name: 'Blue', hex: '#4169e1' },
-                    { name: 'White', hex: '#ffffff' }
-                  ].map(c => (
-                    <div
-                      key={c.name}
-                      className={`color-swatch-wrapper ${filters.color.includes(c.name) ? 'active' : ''}`}
-                      onClick={() => handleFilterChange('color', c.name)}
-                    >
-                      <div className="color-swatch" style={{ background: c.hex }}></div>
-                      <span className="color-swatch-label">{c.name}</span>
-                    </div>
-                  ))}
+              {availableColors.length > 0 && (
+                <div className="filter-section">
+                  <h4>Color</h4>
+                  <div className="color-swatches">
+                    {availableColors.map(c => (
+                      <div
+                        key={c.name}
+                        className={`color-swatch-wrapper ${filters.color.includes(c.name) ? 'active' : ''}`}
+                        onClick={() => handleFilterChange('color', c.name)}
+                      >
+                        <div className="color-swatch" style={{ background: c.hex }}></div>
+                        <span className="color-swatch-label">{c.name}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="filter-section">
-                <h4>Finish / Touch</h4>
-                <div className="filter-checkbox-group">
-                  {TOUCH_OPTIONS.map(tch => (
-                    <label key={tch} className="filter-checkbox-label">
-                      <input
-                        type="checkbox"
-                        checked={filters.touch.includes(tch)}
-                        onChange={() => handleFilterChange('touch', tch)}
-                      />
-                      {tch}
-                    </label>
-                  ))}
-                </div>
-              </div>
+              <button
+                type="button"
+                className="km-mobile-apply-btn"
+                onClick={closeMobileFilters}
+              >
+                Apply &amp; View Stones ({filteredProducts.length})
+              </button>
             </aside>
             {/* Products Area */}
             <div style={{ flex: 1 }}>
               {/* Active Filters Display */}
-              {(filters.type.length !== TYPE_OPTIONS.length || filters.color.length > 0 || filters.touch.length > 0 || filters.maxPrice < dynamicMaxPrice || categoryFilter !== 'All') && (
+              {(filters.type.length !== TYPE_OPTIONS.length || filters.color.length > 0 || categoryFilter !== 'All') && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px', alignItems: 'center' }}>
                   <span style={{ fontSize: '14px', color: '#555', marginRight: '8px' }}>Active Filters:</span>
 
@@ -349,28 +366,14 @@ export default function OtherNaturalStones() {
 
                   {filters.color.map(c => (
                     <div key={c} style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      Color: {c}
+                      Color: <ColorDot color={c} size={11} /> {c}
                       <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('color', c)}>×</span>
                     </div>
                   ))}
 
-                  {filters.touch.map(tch => (
-                    <div key={tch} style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      {tch}
-                      <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('touch', tch)}>×</span>
-                    </div>
-                  ))}
-
-                  {(filters.maxPrice !== undefined && filters.maxPrice < dynamicMaxPrice) && (
-                    <div style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      Up to ₹{filters.maxPrice}
-                      <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('maxPrice', dynamicMaxPrice)}>×</span>
-                    </div>
-                  )}
-
                   <button
                     onClick={() => {
-                      setFilters({ type: [...TYPE_OPTIONS], color: [], touch: [], maxPrice: dynamicMaxPrice });
+                      setFilters({ type: [...TYPE_OPTIONS], color: [] });
                       setSearchParams({});
                       navigate(window.location.pathname, { replace: true });
                     }}
@@ -389,7 +392,7 @@ export default function OtherNaturalStones() {
                     title="No Natural Stones Found"
                     description="We couldn't find any natural stone varieties matching your selected filters. Try clearing a filter or resetting all selections."
                     onReset={() => {
-                      setFilters({ type: [...TYPE_OPTIONS], color: [], touch: [], maxPrice: dynamicMaxPrice });
+                      setFilters({ type: [...TYPE_OPTIONS], color: [] });
                       setSearchParams({});
                       navigate(window.location.pathname, { replace: true });
                     }}
@@ -421,8 +424,13 @@ export default function OtherNaturalStones() {
                       </div>
                       <div className="product-info">
                         <h3>{product.name}</h3>
-                        <p style={{ fontSize: '12px', color: '#666', marginBottom: '8px' }}>
-                          Type: {product.type} | Color: {product.category} | Thickness: {Array.isArray(product.thickness) && product.thickness.length > 0 ? `${product.thickness[0]}-${product.thickness[product.thickness.length - 1]}` : '16-30'}mm
+                        <p style={{ fontSize: '12px', color: '#666', marginBottom: '8px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px' }}>
+                          <span>Type: {product.type} | Color:</span>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                            <ColorDot color={product.category} size={11} />
+                            <span>{product.category}</span>
+                          </span>
+                          <span>| Thickness: {Array.isArray(product.thickness) && product.thickness.length > 0 ? `16-${parseInt(product.thickness[product.thickness.length - 1], 10) || 30}` : '16-30'}mm</span>
                         </p>
                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                           <button
@@ -551,16 +559,16 @@ export default function OtherNaturalStones() {
                   <div>
                     <h3 style={{ fontSize: '26px', marginBottom: '18px', color: '#b48e5d' }}>What are Specialty Natural Stones?</h3>
                     <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#333' }}>
-                      Beyond granite and marble lies a prestigious spectrum of natural stones—including Quartzite, Limestone, Slate Stone, Basalt, and Kota Stone. Each stone brings distinct mineral formations, organic textures, and thermal properties tailored for luxury architectural landscaping, cladding, and interior flooring.
+                      Beyond granite and marble lies a prestigious spectrum of natural stones—including Limestone, Slate Stone, Basalt, Travertine, and Kota Stone. Each stone brings distinct mineral formations, organic textures, and thermal properties tailored for luxury architectural landscaping, cladding, and interior flooring.
                     </p>
                   </div>
                 )}
 
                 {currentSlide === 1 && (
                   <div>
-                    <h3 style={{ fontSize: '26px', marginBottom: '18px', color: '#b48e5d' }}>Quartzite & Basalt: Maximum Durability</h3>
+                    <h3 style={{ fontSize: '26px', marginBottom: '18px', color: '#b48e5d' }}>Basalt &amp; Kota Stone: Maximum Durability</h3>
                     <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#333' }}>
-                      Natural Quartzite combines the sophisticated veining of marble with a hardness that exceeds granite, making it ideal for kitchen countertops and high-traffic statement areas. Basalt offers dense volcanic durability and deep charcoal tones, perfect for modern architectural facades and outdoor driveways.
+                      Basalt offers dense volcanic durability and deep charcoal tones, perfect for modern architectural facades and outdoor driveways, while Kota Stone delivers reliable compressive strength and subtle matte finishes for high-traffic spaces.
                     </p>
                   </div>
                 )}
@@ -659,6 +667,32 @@ export default function OtherNaturalStones() {
             </div>
           </div>
         </section>
+
+        <CategorySEOBlock
+          tag="Specialty Natural Stones • Kishangarh"
+          title="Limestone, Slate, Basalt & Travertine for Bespoke Spaces"
+          intro="Beyond marble and granite, KM Stonex supplies honed limestone, textured slate, basalt, travertine, and Kota stones direct from Kishangarh for architectural facades, courtyards, and serene interiors."
+          cards={[
+            {
+              heading: 'Roman Travertine & Honed Limestone',
+              text: 'Combine warm architectural veining with natural matte character for serene feature walls, pool decks, and bespoke interior surfaces.',
+              link: '/explore-luxury/stone/quartzite',
+              linkLabel: 'Explore Quartzite in Luxury'
+            },
+            {
+              heading: 'Textured Slate & Limestone Back Panels',
+              text: 'Natural-cleft slate veneers and honed limestone slabs create tactile feature wall back panels, fireplace surrounds, and facade cladding across villas and hotels.',
+              link: '/application/interior',
+              linkLabel: 'Explore Interior Spaces'
+            },
+            {
+              heading: 'Temple Flagstones & Basalt Courtyard Stones',
+              text: 'Dense basalt and Kota limestone slabs offer calm matte aesthetics and long-term wear resistance for mandir verandas, courtyard temples, and semi-covered lounges.',
+              link: '/get-quote',
+              linkLabel: 'Request Stone Quote'
+            }
+          ]}
+        />
       </div>
     </>
   );
