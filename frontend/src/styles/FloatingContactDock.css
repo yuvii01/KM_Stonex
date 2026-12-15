@@ -1,0 +1,414 @@
+/* Fixed Bottom-Center Contact Dock */
+.km-floating-dock-wrap {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483645;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.2s ease;
+}
+
+body.km-mobile-nav-open .km-floating-dock-wrap {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .km-floating-dock-wrap {
+    bottom: 14px;
+  }
+}
+
+.km-floating-dock {
+  position: relative;
+  opacity: 0.78;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(158, 71, 54, 0.18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.km-floating-dock:hover,
+.km-floating-dock.has-items {
+  opacity: 0.96;
+  border-color: rgba(158, 71, 54, 0.38);
+}
+
+.km-dock-cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #9e4736;
+  color: #ffffff;
+  border: 2px solid #141414;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.km-dock-cart-badge:hover,
+.km-dock-cart-badge:focus-visible {
+  transform: scale(1.08);
+  background: #b85642;
+  outline: none;
+}
+
+.km-dock-cart-popover {
+  width: min(300px, calc(100vw - 32px));
+  background: rgba(20, 18, 17, 0.97);
+  color: #f5f2ed;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+  font-family: var(--font-body, 'Manrope', sans-serif);
+}
+
+.km-dock-cart-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #d4af37;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.km-dock-cart-clear {
+  background: transparent;
+  border: none;
+  color: #cf7a63;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.km-dock-cart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.km-dock-cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.km-dock-cart-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.km-dock-cart-remove {
+  background: transparent;
+  border: none;
+  color: #b5afa8;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.km-dock-cart-remove:hover {
+  color: #ffffff;
+}
+
+.km-dock-item {
+  width: 44px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #9e4736;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.km-dock-item-primary {
+  background-color: rgba(158, 71, 54, 0.08);
+  border-color: rgba(158, 71, 54, 0.12);
+}
+
+.km-dock-item:hover,
+.km-dock-item:focus-visible {
+  background-color: rgba(158, 71, 54, 0.14);
+  border-color: rgba(158, 71, 54, 0.24);
+  color: #843728;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Enquiry Modal Overlay & Card */
+.km-enquiry-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(12, 10, 9, 0.64);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.km-enquiry-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  color: #1a1a1a;
+  border-radius: 14px;
+  padding: 32px 28px 26px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+  font-family: var(--font-body, 'Manrope', sans-serif);
+}
+
+.km-enquiry-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #9e4736;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.km-enquiry-close:hover,
+.km-enquiry-close:focus-visible {
+  background-color: rgba(158, 71, 54, 0.1);
+  color: #7c3022;
+  outline: none;
+}
+
+.km-enquiry-heading {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.18;
+  text-align: center;
+  color: #111111;
+  margin: 0 0 20px;
+}
+
+.km-enquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.km-enquiry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.km-enquiry-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.km-enquiry-required {
+  color: #b84a39;
+  margin-left: 2px;
+}
+
+.km-enquiry-input,
+.km-enquiry-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #3f3a37;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #ffffff;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.km-enquiry-input::placeholder,
+.km-enquiry-textarea::placeholder {
+  color: #a8a39e;
+}
+
+.km-enquiry-input:focus,
+.km-enquiry-textarea:focus {
+  outline: none;
+  border-color: #9e4736;
+  box-shadow: 0 0 0 3px rgba(158, 71, 54, 0.14);
+}
+
+.km-enquiry-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.km-enquiry-error {
+  font-size: 13px;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+.km-enquiry-submit-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.km-enquiry-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+  background-color: #9e4736;
+  color: #ffffff;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(158, 71, 54, 0.28);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.km-enquiry-submit:hover:not(:disabled) {
+  background-color: #843728;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(158, 71, 54, 0.35);
+}
+
+.km-enquiry-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.km-enquiry-trust {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: #525252;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.km-enquiry-success-box {
+  text-align: center;
+  padding: 10px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.km-enquiry-success-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(39, 174, 96, 0.12);
+  color: #219653;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.km-enquiry-success-title {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  color: #111111;
+}
+
+.km-enquiry-success-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4f4b48;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .km-floating-dock {
+    bottom: 14px;
+    padding: 5px 8px;
+    gap: 4px;
+  }
+
+  .km-dock-item {
+    width: 42px;
+    height: 36px;
+  }
+
+  .km-enquiry-card {
+    padding: 26px 20px 22px;
+  }
+
+  .km-enquiry-heading {
+    font-size: 24px;
+  }
+}

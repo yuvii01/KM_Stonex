@@ -259,8 +259,8 @@
 
 .collection-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
 }
 
 .collection-item {
@@ -301,38 +301,138 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.25) 45%, transparent 100%);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.35s ease;
   display: flex;
   align-items: flex-end;
-  padding: 30px;
+  padding: 22px 24px;
 }
 
-.collection-item:hover .item-overlay {
+.collection-item:hover .item-overlay,
+.collection-item:focus-within .item-overlay {
   opacity: 1;
 }
 
 .item-details {
   width: 100%;
-  text-align: center;
-  transform: translateY(20px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  transform: translateY(14px);
   opacity: 0;
-  transition: all 0.4s ease;
-  transition-delay: 0.1s;
+  transition: all 0.35s ease;
+  transition-delay: 0.05s;
 }
 
-.collection-item:hover .item-details {
+.collection-item:hover .item-details,
+.collection-item:focus-within .item-details {
   transform: translateY(0);
   opacity: 1;
 }
 
 .item-details h3 {
   color: #fff;
-  font-size: 1.5rem;
-  margin-bottom: 10px;
-  letter-spacing: 2px;
+  font-size: 1.15rem;
+  margin: 0;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-luxury-cart {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(15, 15, 15, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  color: #d4af37;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.btn-luxury-cart:hover {
+  background: #d4af37;
+  color: #050505;
+  transform: scale(1.06);
+}
+
+.btn-luxury-cart.in-cart {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #050505;
+}
+
+.collection-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.pagination-btn {
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #f6e7b4;
+  padding: 9px 18px;
+  font-size: 0.82rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: #d4af37;
+  color: #050505;
+  border-color: #d4af37;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-page-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: transparent;
+  color: #cccccc;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pagination-page-num:hover {
+  border-color: #d4af37;
+  color: #ffffff;
+}
+
+.pagination-page-num.active {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #050505;
+  font-weight: 600;
 }
 
 .btn-view-details {
@@ -350,6 +450,13 @@
 .btn-view-details:hover {
   background-color: #d4af37;
   color: #000;
+}
+
+@media (max-width: 1024px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -370,23 +477,37 @@
   }
 
   .collection-grid {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .item-image-container {
-    height: 350px;
+    height: 220px;
   }
 }
 
 @media (max-width: 480px) {
   .collection-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .item-image-container {
-    height: 300px;
+    height: 175px;
+  }
+
+  .item-overlay {
+    padding: 12px;
+  }
+
+  .item-details h3 {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .btn-luxury-cart {
+    width: 32px;
+    height: 32px;
   }
 
   .collection-header {

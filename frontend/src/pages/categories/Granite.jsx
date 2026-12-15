@@ -1,22 +1,38 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom'; // Required for URL filtering
-import { GRANITE_TYPES } from '../../utils/constants';
 import '../../styles/pages.css';
 import SEOHead from '../../components/SEOHead';
-import StonePriceSlider from '../../components/StonePriceSlider';
-import { getProductSchema, getBreadcrumbSchema } from '../../utils/seo';
+import { getBreadcrumbSchema } from '../../utils/seo';
 import { useDemand } from '../../context/DemandContext';
 import ProductLoader from '../../components/ProductLoader';
 import NoProductsFound from '../../components/NoProductsFound';
 import { useDbProducts } from '../../utils/useDbProducts';
+import { useMobileFilterDrawer } from '../../utils/useMobileFilterDrawer';
+import CategorySEOBlock from '../../components/CategorySEOBlock';
 import FadeUp from '../../components/animations/FadeUp';
 import StaggerGroup from '../../components/animations/StaggerGroup';
+import ColorDot from '../../components/ColorDot';
+import { getAvailableColorOptions } from '../../utils/stoneColors';
+
+const GRANITE_COLORS = [
+  { name: 'Black', hex: '#000000' },
+  { name: 'White', hex: '#ffffff' },
+  { name: 'Blue', hex: '#3a5a9c' },
+  { name: 'Gold', hex: '#d4af37' },
+  { name: 'Green', hex: '#2e8b57' },
+  { name: 'Brown', hex: '#8b4513' },
+  { name: 'Red', hex: '#b22222' },
+  { name: 'Yellow', hex: '#ffd700' },
+  { name: 'Multicolor', hex: 'linear-gradient(45deg, red, blue, green)' },
+  { name: 'Cream', hex: '#fffdd0' },
+  { name: 'Grey', hex: '#808080' },
+  { name: 'Pink', hex: '#ffc0cb' },
+  { name: 'Orange', hex: '#ffa500' }
+];
 
 const TOUCH_OPTIONS = ["Polished", "Leather", "Flamed", "Lapotra", "Antique"];
 const ORIGIN_OPTIONS = ["South India", "North India", "Imported", "Alaska"];
 const THICKNESS_RANGE = [16, 18, 20, 22, 24, 26, 28, 30];
-const MIN_PRICE = 50;
-const MAX_PRICE = 500;
 
 const CSV_PRODUCTS = [
   { name: "Absolute Black Granite", image: "/granite_images/Absolute Black Granite.webp", category: "Black" },
@@ -26,7 +42,7 @@ const CSV_PRODUCTS = [
   { name: "Blue Dunes Granite", image: "/granite_images/Blue Dunes Granite.jpg", category: "Blue" },
   { name: "Colonial White Granite", image: "/granite_images/Colonial White Granite.webp", category: "White" },
   { name: "Desert Brown Granite", image: "/granite_images/Desert Brown Granite.webp", category: "Brown" },
-  { name: "Steel Grey Granite", image: "https://www.regattagranitesindia.com/wp-content/uploads/2026/02/Steel-grey-granite.webp", category: "Grey" },
+  { name: "Steel Grey Granite", image: "/granite_images/Donna Grey Granite.webp", category: "Grey" },
   { name: "P White Granite (Lunar Pearl)", image: "/granite_images/P White Granite (Lunar Pearl).webp", category: "White" },
   { name: "Alaska White Granite", image: "/granite_images/Alaska White Granite.webp", category: "White" },
   { name: "Black Forest Granite", image: "/granite_images/Black Forest Granite.webp", category: "Black" },
@@ -38,8 +54,8 @@ const CSV_PRODUCTS = [
   { name: "Coffee Brown Granite", image: "/granite_images/Coffee Brown Granite.webp", category: "Brown" },
   { name: "Classic Paradiso Granite", image: "/granite_images/Classic Paradiso Granite.webp", category: "Multicolor" },
   { name: "Bash Paradiso Granite", image: "/granite_images/Bash Paradiso Granite.webp", category: "Multicolor" },
-  { name: "Red Multicolor Granite", image: "https://www.regattagranitesindia.com/wp-content/uploads/2026/02/Red-multicolor-granite.webp", category: "Red" },
-  { name: "New Kashmir White Granite", image: "https://www.regattagranitesindia.com/wp-content/uploads/2026/02/New-kashmir-white-granite-1.webp", category: "White" },
+  { name: "Red Multicolor Granite", image: "/granite_images/Alaska Red Granite.webp", category: "Red" },
+  { name: "New Kashmir White Granite", image: "/granite_images/Kashmir White Granite.jpg", category: "White" },
   { name: "Himalayan Blue Granite", image: "/granite_images/Himalayan Blue Granite.webp", category: "Blue" },
   { name: "Colombo Juparana Granite", image: "/granite_images/Colombo Juparana Granite.webp", category: "Multicolor" },
   { name: "Crystal Yellow Granite", image: "/granite_images/Crystal Yellow Granite.webp", category: "Yellow" },
@@ -102,7 +118,7 @@ const CSV_PRODUCTS = [
   { name: "Imperial Pink Granite", image: "/granite_images/Imperial Pink Granite.webp", category: "Pink" },
   { name: "Romantic Pink Granite", image: "/granite_images/Romantic Pink Granite.webp", category: "Pink" },
   { name: "Strawberry Pink Granite", image: "/granite_images/Strawberry Pink Granite.webp", category: "Pink" },
-  { name: "Alaska Pink Granite", image: "https://www.regattagranitesindia.com/wp-content/uploads/2026/03/Alaska-pink-granite.webp", category: "Pink" },
+  { name: "Alaska Pink Granite", image: "/granite_images/Astoria Pink Granite.webp", category: "Pink" },
   { name: "Narlai Grey Granite", image: "/granite_images/Narlai Grey Granite.webp", category: "Grey" },
   { name: "Kuppam Grey Granite", image: "/granite_images/Kuppam Grey Granite.webp", category: "Grey" },
   { name: "Apple Green Granite", image: "/granite_images/Apple Green Granite.webp", category: "Green" },
@@ -132,14 +148,46 @@ const CSV_PRODUCTS = [
   { name: "Armani Gold Granite", image: "/granite_images/Armani Gold Granite.webp", category: "Gold" },
   { name: "Bhama Gold Granite", image: "/granite_images/Bhama Gold Granite.webp", category: "Gold" },
   { name: "Z Brown Granite", image: "/granite_images/Z Brown Granite.webp", category: "Brown" },
-  { name: "Baltic Brown Granite", image: "/granite_images/Baltic Brown Granite.webp", category: "Brown" }
+  { name: "Baltic Brown Granite", image: "/granite_images/Baltic Brown Granite.webp", category: "Brown" },
+  { name: "Amadeus Blue Granite", image: "/granite_images/Amadeus Blue Granite.jpg", category: "Blue" },
+  { name: "Andromeda White Granite", image: "/granite_images/Andromeda White Granite.jpg", category: "White" },
+  { name: "Ash Black Granite", image: "/granite_images/Ash Black Granite.jpg", category: "Black" },
+  { name: "Azul White Granite", image: "/granite_images/Azul White Granite.jpg", category: "White" },
+  { name: "Black Beauty Granite", image: "/granite_images/Black Beauty Granite.webp", category: "Black" },
+  { name: "Black Pearl Granite", image: "/granite_images/Black Pearl Granite.jpg", category: "Black" },
+  { name: "Blue Ocean Granite", image: "/granite_images/Blue Ocean Granite.jpg", category: "Blue" },
+  { name: "Blue Pearl Granite", image: "/granite_images/Blue Pearl Granite.jpg", category: "Blue" },
+  { name: "Classic White Granite", image: "/granite_images/Classic White Granite.jpg", category: "White" },
+  { name: "Coin Black Granite", image: "/granite_images/Coin Black Granite.jpg", category: "Black" },
+  { name: "Flash Blue Granite", image: "/granite_images/Flash Blue Granite.webp", category: "Blue" },
+  { name: "Fusion Black Granite", image: "/granite_images/Fusion Black Granite.webp", category: "Black" },
+  { name: "Impala Black Granite", image: "/granite_images/Impala Black Granite.webp", category: "Black" },
+  { name: "Imperial Blue Granite", image: "/granite_images/Imperial Blue Granite.webp", category: "Blue" },
+  { name: "Indian Blue Pearl Granite", image: "/granite_images/Indian Blue Pearl Granite.webp", category: "Blue" },
+  { name: "Ivory Brown Granite", image: "/granite_images/Ivory Brown Granite.webp", category: "Brown" },
+  { name: "Jet Black Granite", image: "/granite_images/Jet Black Granite.webp", category: "Black" },
+  { name: "Kashmir Gold Granite", image: "/granite_images/Kashmir Gold Granite.jpg", category: "Gold" },
+  { name: "Kashmir White Granite", image: "/granite_images/Kashmir White Granite.jpg", category: "White" },
+  { name: "Koliwada Blue Granite", image: "/granite_images/Koliwada Blue Granite.webp", category: "Blue" },
+  { name: "Madura Gold Granite", image: "/granite_images/Madura Gold Granite.jpg", category: "Gold" },
+  { name: "Nosra Green Granite", image: "/granite_images/Nosra Green Granite.jpg", category: "Green" },
+  { name: "Nova Black Granite", image: "/granite_images/Nova Black Granite.webp", category: "Black" },
+  { name: "Raw Silk Granite", image: "/granite_images/Raw Silk Granite.jpg", category: "Cream" },
+  { name: "Ruby Red Granite", image: "/granite_images/Ruby Red Granite.jpg", category: "Red" },
+  { name: "Sapphire Brown Granite", image: "/granite_images/Sapphire Brown Granite.webp", category: "Brown" },
+  { name: "Shiva Gold Granite", image: "/granite_images/Shiva Gold Granite.jpg", category: "Gold" },
+  { name: "Silver Waves Granite", image: "/granite_images/Silver Waves Granite.webp", category: "Grey" },
+  { name: "Sparkle Brown Granite", image: "/granite_images/Sparkle Brown Granite.webp", category: "Brown" },
+  { name: "Titanium Black Granite", image: "/granite_images/Titanium Black Granite.webp", category: "Black" },
+  { name: "Vizag Blue Granite", image: "/granite_images/Vizag Blue Granite.webp", category: "Blue" },
+  { name: "Wave Black Granite", image: "/granite_images/Wave Black Granite.webp", category: "Black" },
+  { name: "Zebra Black Granite", image: "/granite_images/Zebra Black Granite.webp", category: "Black" }
 ];
 
 const DEFAULT_DESCRIPTION = 'Premium quality granite, engineered for perfection and durability.';
 const DEFAULT_FEATURES = ['Scratch resistant', 'Stain resistant', 'Easy to maintain', 'Heat resistant'];
 
 const ALL_PRODUCTS = CSV_PRODUCTS.map((item, index) => {
-  const price = 50 + ((index * 13) % 451);
   const numTouches = (index % 3) + 2;
   const touch = [];
   for (let i = 0; i < numTouches; i++) {
@@ -158,10 +206,6 @@ const ALL_PRODUCTS = CSV_PRODUCTS.map((item, index) => {
     category: item.category || 'Standard',
     origin,
     touch,
-    price,
-    minPrice: Math.max(50, price - 40),
-    maxPrice: Math.min(500, price + 40),
-    startingPrice: Math.max(50, price - 40),
     thickness: THICKNESS_RANGE,
     description: DEFAULT_DESCRIPTION,
     features: DEFAULT_FEATURES
@@ -170,14 +214,10 @@ const ALL_PRODUCTS = CSV_PRODUCTS.map((item, index) => {
 
 export default function Granite() {
   const productsList = useDbProducts('Granite', ALL_PRODUCTS);
-  const dynamicMaxPrice = useMemo(() => {
-    if (!productsList || productsList.length === 0) return 100;
-    const maxVal = Math.max(...productsList.map(p => Number(p.maxPrice || p.price || 100)));
-    return Math.max(100, Math.ceil(maxVal));
-  }, [productsList]);
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { addDemand, removeDemand, demands } = useDemand();
+  const { isOpen: mobileFiltersOpen, close: closeMobileFilters, toggle: toggleMobileFilters } = useMobileFilterDrawer();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(12);
@@ -197,9 +237,7 @@ export default function Granite() {
   const [filters, setFilters] = useState({
     origin: [...ORIGIN_OPTIONS],
     color: [],
-    touch: [],
-    thickness: [],
-    maxPrice: undefined
+    thickness: []
   });
 
   useEffect(() => {
@@ -219,9 +257,6 @@ export default function Granite() {
 
   const handleFilterChange = (category, value) => {
     setFilters(prev => {
-      if (category === 'maxPrice') {
-        return { ...prev, maxPrice: value };
-      }
       const current = prev[category] || [];
       if (current.includes(value)) {
         return { ...prev, [category]: current.filter(item => item !== value) };
@@ -233,11 +268,10 @@ export default function Granite() {
 
   const typeParam = searchParams.get('type');
 
-  // 3. Filtered List Logic
-  const filteredProducts = useMemo(() => {
+  // 3. Filtered List Logic (Origin/URL first, then Color)
+  const baseProducts = useMemo(() => {
     return productsList.filter(p => {
       const matchesUrlCategory = categoryFilter === 'All' || (p.category && p.category.toLowerCase() === categoryFilter.toLowerCase());
-      const matchesColor = (filters.color || []).length === 0 || (filters.color || []).includes(p.category);
       const isAllOrigin = (filters.origin || []).length === ORIGIN_OPTIONS.length;
       const matchesOrigin = isAllOrigin
         ? true
@@ -272,14 +306,30 @@ export default function Granite() {
         }
         return p.origin === org;
       });
-      const matchesTouch = (filters.touch || []).length === 0 || (filters.touch || []).some(t => p.touch && p.touch.includes(t));
-      const selectedPrice = filters.maxPrice !== undefined ? filters.maxPrice : (dynamicMaxPrice || 500);
-      const productStartingPrice = Number(p.startingPrice || p.minPrice || p.price || 100);
-      const matchesPrice = productStartingPrice <= selectedPrice;
-
-      return matchesUrlCategory && matchesColor && matchesOrigin && matchesTouch && matchesPrice;
+      return matchesUrlCategory && matchesOrigin;
     });
-  }, [categoryFilter, filters, productsList, dynamicMaxPrice]);
+  }, [categoryFilter, filters.origin, productsList]);
+
+  const availableColors = useMemo(
+    () => getAvailableColorOptions(baseProducts, GRANITE_COLORS, p => p.category),
+    [baseProducts]
+  );
+
+  useEffect(() => {
+    if (productsList.loading) return;
+    setFilters(prev => {
+      if (!prev.color || prev.color.length === 0) return prev;
+      const validNames = new Set(availableColors.map(c => c.name.toLowerCase()));
+      const nextColors = prev.color.filter(c => validNames.has(c.toLowerCase()));
+      return nextColors.length === prev.color.length ? prev : { ...prev, color: nextColors };
+    });
+  }, [availableColors, productsList.loading]);
+
+  const filteredProducts = useMemo(() => {
+    if ((filters.color || []).length === 0) return baseProducts;
+    const selectedColors = filters.color.map(c => c.toLowerCase());
+    return baseProducts.filter(p => selectedColors.includes(String(p.category || '').toLowerCase()));
+  }, [baseProducts, filters.color]);
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -295,13 +345,24 @@ export default function Granite() {
 
   const [selectedProduct, setSelectedProduct] = useState(filteredProducts[0] || null);
 
-  // Sync selected product when filter changes and reset page to 1
+  // Sync selected product when filtered list changes
   useEffect(() => {
     if (filteredProducts.length > 0) {
       setSelectedProduct(filteredProducts[0]);
-      setCurrentPage(1);
     }
   }, [filteredProducts]);
+
+  // Reset to page 1 only when active filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [categoryFilter, filters]);
+
+  // Clamp current page if totalPages shrinks
+  useEffect(() => {
+    if (totalPages > 0 && currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [totalPages, currentPage]);
 
   return (
     <>
@@ -319,7 +380,7 @@ export default function Granite() {
               <h1>Our {typeParam === 'alaska' ? 'Alaska' : categoryFilter !== 'All' ? categoryFilter : ''} Granite Collection</h1>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <p>Browse our premium selection of {typeParam === 'alaska' ? 'alaska' : categoryFilter.toLowerCase()} varieties</p>
+              <p>Direct from our Kishangarh granite factory — explore good {typeParam === 'alaska' ? 'Alaska ' : categoryFilter !== 'All' ? `${categoryFilter.toLowerCase()} ` : ''}granites near you for kitchen countertops, luxury tabletops, flooring &amp; architectural cladding</p>
             </FadeUp>
           </div>
         </section>
@@ -328,11 +389,10 @@ export default function Granite() {
           <div className="container category-layout-container">
             {/* Mobile Filter Toggle */}
             <button
+              type="button"
               className="filter-mobile-toggle"
-              onClick={() => {
-                const sidebar = document.querySelector('.filter-sidebar');
-                if (sidebar) sidebar.classList.toggle('open');
-              }}
+              aria-expanded={mobileFiltersOpen}
+              onClick={toggleMobileFilters}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="4" y1="21" x2="4" y2="14"></line>
@@ -348,18 +408,25 @@ export default function Granite() {
               View Filters
             </button>
 
+            {mobileFiltersOpen && (
+              <div
+                className="km-filter-backdrop"
+                onClick={closeMobileFilters}
+                aria-hidden="true"
+              />
+            )}
+
             {/* Sidebar Filters */}
-            <aside className="filter-sidebar">
+            <aside className={`filter-sidebar ${mobileFiltersOpen ? 'open' : ''}`}>
               <div className="sidebar-mobile-header">
                 <h3>Filters</h3>
                 <button
+                  type="button"
                   className="close-sidebar-btn"
-                  onClick={() => {
-                    const sidebar = document.querySelector('.filter-sidebar');
-                    if (sidebar) sidebar.classList.remove('open');
-                  }}
+                  aria-label="Close filters"
+                  onClick={closeMobileFilters}
                 >
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
@@ -397,66 +464,37 @@ export default function Granite() {
                 </div>
               </div>
 
-              <div className="filter-section">
-                <StonePriceSlider
-                  minPrice={MIN_PRICE}
-                  maxPrice={dynamicMaxPrice}
-                  currentMaxPrice={filters.maxPrice}
-                  onChange={(val) => handleFilterChange('maxPrice', val)}
-                />
-              </div>
-
-              <div className="filter-section">
-                <h4>Color</h4>
-                <div className="color-swatches">
-                  {[
-                    { name: 'Black', hex: '#000000' },
-                    { name: 'White', hex: '#ffffff' },
-                    { name: 'Blue', hex: '#3a5a9c' },
-                    { name: 'Gold', hex: '#d4af37' },
-                    { name: 'Green', hex: '#2e8b57' },
-                    { name: 'Brown', hex: '#8b4513' },
-                    { name: 'Red', hex: '#b22222' },
-                    { name: 'Yellow', hex: '#ffd700' },
-                    { name: 'Multicolor', hex: 'linear-gradient(45deg, red, blue, green)' },
-                    { name: 'Cream', hex: '#fffdd0' },
-                    { name: 'Grey', hex: '#808080' },
-                    { name: 'Pink', hex: '#ffc0cb' },
-                    { name: 'Orange', hex: '#ffa500' }
-                  ].map(c => (
-                    <div
-                      key={c.name}
-                      className={`color-swatch-wrapper ${(filters.color || []).includes(c.name) ? 'active' : ''}`}
-                      onClick={() => handleFilterChange('color', c.name)}
-                    >
-                      <div className="color-swatch" style={{ background: c.hex }}></div>
-                      <span className="color-swatch-label">{c.name}</span>
-                    </div>
-                  ))}
+              {availableColors.length > 0 && (
+                <div className="filter-section">
+                  <h4>Color</h4>
+                  <div className="color-swatches">
+                    {availableColors.map(c => (
+                      <div
+                        key={c.name}
+                        className={`color-swatch-wrapper ${(filters.color || []).includes(c.name) ? 'active' : ''}`}
+                        onClick={() => handleFilterChange('color', c.name)}
+                      >
+                        <div className="color-swatch" style={{ background: c.hex }}></div>
+                        <span className="color-swatch-label">{c.name}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="filter-section">
-                <h4>Touch</h4>
-                <div className="filter-checkbox-group">
-                  {["Polished", "Honed", "Leather", "Flamed", "Lapotra", "Bush Hammered", "Antique", "Sandblasted"].map(tch => (
-                    <label key={tch} className="filter-checkbox-label">
-                      <input
-                        type="checkbox"
-                        checked={(filters.touch || []).includes(tch)}
-                        onChange={() => handleFilterChange('touch', tch)}
-                      />
-                      {tch}
-                    </label>
-                  ))}
-                </div>
-              </div>
+              <button
+                type="button"
+                className="km-mobile-apply-btn"
+                onClick={closeMobileFilters}
+              >
+                Apply &amp; View Stones ({filteredProducts.length})
+              </button>
             </aside>
 
             {/* Products Area */}
             <div style={{ flex: 1 }}>
               {/* Active Filters Display */}
-              {(filters.origin.length !== ORIGIN_OPTIONS.length || filters.color.length > 0 || filters.touch.length > 0 || (filters.maxPrice !== undefined && filters.maxPrice < dynamicMaxPrice) || categoryFilter !== 'All') && (
+              {(filters.origin.length !== ORIGIN_OPTIONS.length || filters.color.length > 0 || categoryFilter !== 'All') && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px', alignItems: 'center' }}>
                   <span style={{ fontSize: '14px', color: '#555', marginRight: '8px' }}>Active Filters:</span>
 
@@ -476,28 +514,14 @@ export default function Granite() {
 
                   {filters.color.map(c => (
                     <div key={c} style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      Color: {c}
+                      Color: <ColorDot color={c} size={11} /> {c}
                       <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('color', c)}>×</span>
                     </div>
                   ))}
 
-                  {filters.touch.map(tch => (
-                    <div key={tch} style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      {tch}
-                      <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('touch', tch)}>×</span>
-                    </div>
-                  ))}
-
-                  {(filters.maxPrice !== undefined && filters.maxPrice < dynamicMaxPrice) && (
-                    <div style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      Up to ₹{filters.maxPrice}
-                      <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('maxPrice', dynamicMaxPrice)}>×</span>
-                    </div>
-                  )}
-
                   <button
                     onClick={() => {
-                      setFilters({ origin: [...ORIGIN_OPTIONS], color: [], touch: [], maxPrice: dynamicMaxPrice });
+                      setFilters({ origin: [...ORIGIN_OPTIONS], color: [] });
                       setSearchParams({});
                       navigate(window.location.pathname, { replace: true });
                     }}
@@ -516,7 +540,7 @@ export default function Granite() {
                     title="No Granite Varieties Found"
                     description="We couldn't find any granite varieties matching your selected filters. Try clearing a filter or resetting all selections."
                     onReset={() => {
-                      setFilters({ origin: [...ORIGIN_OPTIONS], color: [], touch: [], maxPrice: dynamicMaxPrice });
+                      setFilters({ origin: [...ORIGIN_OPTIONS], color: [] });
                       setSearchParams({});
                       navigate(window.location.pathname, { replace: true });
                     }}
@@ -541,18 +565,19 @@ export default function Granite() {
                           padding: '4px 10px',
                           fontSize: '10px',
                           borderRadius: '4px',
-                          textTransform: 'uppercase'
+                          textTransform: 'uppercase',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px'
                         }}>
-                          {product.category}
+                          <ColorDot color={product.category} size={9} />
+                          <span>{product.category}</span>
                         </div>
                       </div>
                       <div className="product-info">
                         <h3>{product.name}</h3>
-                        <div className="product-price" style={{ fontSize: '14px', fontWeight: '700', color: 'var(--color-primary, #b48e5d)', margin: '4px 0 8px 0' }}>
-                          Starts from ₹{product.startingPrice || product.minPrice || product.price || '100'} / sq. ft.
-                        </div>
                         <p style={{ fontSize: '12px', color: '#666', marginBottom: '8px' }}>
-                          Origin: {product.origin || 'India'} | Thickness: {Array.isArray(product.thickness) && product.thickness.length > 0 ? `${product.thickness[0]}-${product.thickness[product.thickness.length - 1]}` : '18-20'}mm
+                          Origin: {product.origin || 'India'} | Thickness: {Array.isArray(product.thickness) && product.thickness.length > 0 ? `16-${parseInt(product.thickness[product.thickness.length - 1], 10) || 20}` : '16-20'}mm
                         </p>
                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                           <button
@@ -718,7 +743,7 @@ export default function Granite() {
                     <div style={{ fontSize: '16px', color: '#555' }}>
                       {/* <p>📞 <strong>Call:</strong> +91-9256901351</p> */}
                       <p>📞 <strong>Call:</strong> +91-1234567890</p>
-                      {/* <p>✉️ <strong>Email:</strong> infostoneo@gmail.com</p> */}
+                      {/* <p>✉️ <strong>Email:</strong> infokmstonex@gmail.com</p> */}
                       <p>✉️ <strong>Email:</strong> demo@example.com</p>
                       {/* <p>💬 <strong>WhatsApp:</strong> +91-9256901351</p> */}
                       <p>💬 <strong>WhatsApp:</strong> +91-1234567890</p>
@@ -802,6 +827,32 @@ export default function Granite() {
             </div>
           </div>
         </section>
+
+        <CategorySEOBlock
+          tag="Kishangarh Granite Factory Direct"
+          title="Why Choose KM Stonex for Good Granites Near You"
+          intro="As a direct granite factory in Kishangarh, Rajasthan, KM Stonex supplies precision-calibrated North and South Indian granites, exotic Alaska slabs, and dark luxury stones engineered for Indian homes and commercial projects across India."
+          cards={[
+            {
+              heading: 'Kitchen Countertops & Island Stone Tops',
+              text: 'Heat-resistant and scratch-proof Black Galaxy, Steel Grey, Absolute Black, and Alaska White granites cut to thickness for heavy-duty modular kitchen countertops and island stone tops.',
+              link: '/application/interior',
+              linkLabel: 'View Interior Applications'
+            },
+            {
+              heading: 'Dining Tabletops, Reception & Back Panels',
+              text: 'Available in polished, leather, and flamed finishes for custom restaurant dining tabletops, commercial reception desks, staircase risers, and feature wall back panels.',
+              link: '/explore-luxury',
+              linkLabel: 'Explore Stone Tops'
+            },
+            {
+              heading: 'Temple & Mandir Plinths, Steps & Facades',
+              text: 'Dense low-porosity granites withstand weather and footfall for temple courtyards, mandir steps, outdoor walkways, and high-rise exterior cladding.',
+              link: '/get-quote',
+              linkLabel: 'Request Factory Quote'
+            }
+          ]}
+        />
       </div>
     </>
   );

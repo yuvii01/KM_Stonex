@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import imageCompression from 'browser-image-compression';
-import { CSV_PRODUCTS } from '../../utils/constants';
+import { CANONICAL_APPLICATIONS, normalizeApplications, productMatchesApplication } from '../../utils/applications';
+import ColorDot from '../../components/ColorDot';
 import './Admin.css';
 
 const FINISH_ENUM = [
@@ -10,15 +11,7 @@ const FINISH_ENUM = [
     'High Gloss', 'Resin Encapsulated'
 ];
 
-const INTERIOR_OPTIONS = [
-    'Flooring', 'Wall Cladding', 'Kitchen Countertops',
-    'Bathroom & Vanity', 'Staircase', 'Pooja Room & Temples', 'Table Tops & Furniture'
-];
-
-const EXTERIOR_OPTIONS = [
-    'Elevation/Facade Cladding', 'Outdoor Flooring & Paving',
-    'Garden & Landscaping', 'Driveways & Pathways', 'Swimming Pool Areas'
-];
+const APPLICATION_OPTIONS = CANONICAL_APPLICATIONS;
 
 const STONE_CATEGORIES = [
     'Granite', 'Marble', 'Sandstone', 'Other Natural Stones', 'Quartz', 'Onyx', 'Paving and Landscape', 'Tiles'
@@ -74,16 +67,12 @@ const initialFormState = {
     name: '',
     color: '',
     origin: '',
-    startingPrice: '',
-    estimatedPrice: '',
-    price: '',
     category: 'Granite',
     categories: ['North Indian Granite'],
     variety: 'North Indian Granite',
     finish: ['Polished'],
     description: '',
-    interior: [],
-    exterior: [],
+    applications: [],
     images: []
 };
 
@@ -100,6 +89,7 @@ export default function AdminProducts() {
     const [originFilter, setOriginFilter] = useState('All');
     const [colorFilter, setColorFilter] = useState('All');
     const [finishFilter, setFinishFilter] = useState('All');
+    const [applicationFilter, setApplicationFilter] = useState('All');
     const [loading, setLoading] = useState(true);
 
     // Form state
@@ -119,10 +109,18 @@ export default function AdminProducts() {
     const fetchProducts = useCallback(async () => {
         try {
             setLoading(true);
+            const backendUrl = import.meta.env.VITE_BACKEND_URL;
+            if (!backendUrl) {
+                setProducts([]);
+                setLoading(false);
+                return;
+            }
             // Use lightweight list endpoint (no images) - avoids MongoDB 32MB sort memory limit crash
-            const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/products/list?isRoyalGemStone=false`);
-            const data = res.data || [];
-            const standardProducts = data.filter(p => !p.isRoyalGemStone && p.category !== 'Royal Gemstone');
+            const res = await axios.get(`${backendUrl}/api/products/list?isRoyalGemStone=false`);
+            const data = Array.isArray(res.data) ? res.data : [];
+            const standardProducts = data
+                .filter(p => !p.isRoyalGemStone && p.category !== 'Royal Gemstone')
+                .map(p => ({ ...p, applications: normalizeApplications(p) }));
             setProducts(standardProducts);
             setLoading(false);
         } catch (error) {
@@ -212,15 +210,6 @@ export default function AdminProducts() {
         } else if (name === 'category') {
             const firstVariety = (STONE_VARIETIES_MAP[value] && STONE_VARIETIES_MAP[value][0]) || value;
             setFormData(prev => ({ ...prev, category: value, categories: [firstVariety], variety: firstVariety }));
-        } else if (name === 'startingPrice') {
-            setFormData(prev => ({
-                ...prev,
-                startingPrice: value,
-                price: value,
-                estimatedPrice: value
-            }));
-        } else if (name === 'estimatedPrice' || name === 'price') {
-            setFormData(prev => ({ ...prev, estimatedPrice: value, price: value }));
         } else {
             setFormData(prev => ({ ...prev, [name]: value }));
         }
@@ -249,17 +238,18 @@ export default function AdminProducts() {
             return;
         }
 
+        const normalizedApps = normalizeApplications(formData.applications);
         const payload = {
             ...formData,
+            applications: normalizedApps,
+            interior: normalizedApps,
+            exterior: [],
             isRoyalGemStone: false,
             color: formData.color || '',
             colorCategory: formData.color || formData.colorCategory || '',
             variety: Array.isArray(formData.categories) ? formData.categories.join(', ') : (formData.variety || ''),
             categories: formData.categories,
-            origin: formData.origin || '',
-            startingPrice: formData.startingPrice || '',
-            estimatedPrice: formData.startingPrice || formData.estimatedPrice || formData.price || '',
-            price: formData.startingPrice || formData.price || formData.estimatedPrice || ''
+            origin: formData.origin || ''
         };
 
         try {
@@ -293,16 +283,12 @@ export default function AdminProducts() {
                 name: fullProduct.name || '',
                 color: fullProduct.color || '',
                 origin: fullProduct.origin || '',
-                startingPrice: fullProduct.startingPrice || fullProduct.price || fullProduct.minPrice || '',
-                estimatedPrice: fullProduct.startingPrice || fullProduct.estimatedPrice || fullProduct.price || '',
-                price: fullProduct.startingPrice || fullProduct.price || fullProduct.estimatedPrice || '',
                 category: fullProduct.category || 'Granite',
                 categories: loadedCategories,
                 variety: fullProduct.variety || loadedCategories.join(', '),
                 finish: fullProduct.finish || ['Polished'],
                 description: fullProduct.description || '',
-                interior: fullProduct.interior || [],
-                exterior: fullProduct.exterior || [],
+                applications: normalizeApplications(fullProduct),
                 images: fullProduct.images || (fullProduct.image ? [fullProduct.image] : [])
             });
             setEditingId(fullProduct.id || fullProduct._id);
@@ -343,25 +329,6 @@ export default function AdminProducts() {
         }
     };
 
-    const moveProductToTarget = async (productId, targetId) => {
-        if (!targetId || productId === targetId) return;
-        const currentIndex = products.findIndex(p => (p.id || p._id) === productId);
-        const targetIndex = products.findIndex(p => (p.id || p._id) === targetId);
-        if (currentIndex === -1 || targetIndex === -1) return;
-        const updated = [...products];
-        const [movedItem] = updated.splice(currentIndex, 1);
-        const newTargetIndex = updated.findIndex(p => (p.id || p._id) === targetId);
-        updated.splice(newTargetIndex, 0, movedItem);
-        setProducts(updated);
-        try {
-            await axios.put(`${import.meta.env.VITE_BACKEND_URL}/api/products/reorder`, {
-                products: updated.map((p, idx) => ({ id: p.id || p._id, sortOrder: idx }))
-            });
-        } catch (error) {
-            console.error("Error saving reorder:", error);
-        }
-    };
-
     const filteredProducts = products.filter(p => {
         const matchesSearch = !searchQuery ||
             (p.name && p.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
@@ -374,8 +341,9 @@ export default function AdminProducts() {
         const matchesOrigin = originFilter === 'All' || (p.origin && p.origin.toLowerCase().includes(originFilter.toLowerCase()));
         const matchesColor = colorFilter === 'All' || (p.color && p.color.toLowerCase().includes(colorFilter.toLowerCase())) || (p.colorCategory && p.colorCategory.toLowerCase().includes(colorFilter.toLowerCase()));
         const matchesFinish = finishFilter === 'All' || (p.finish && Array.isArray(p.finish) && p.finish.some(f => f.toLowerCase().includes(finishFilter.toLowerCase())));
+        const matchesApp = applicationFilter === 'All' || productMatchesApplication(p, applicationFilter);
 
-        return matchesSearch && matchesCat && matchesOrigin && matchesColor && matchesFinish;
+        return matchesSearch && matchesCat && matchesOrigin && matchesColor && matchesFinish && matchesApp;
     });
 
     const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
@@ -521,18 +489,6 @@ export default function AdminProducts() {
                                     style={{ padding: "11px", width: "100%", border: "1px solid #ddd", borderRadius: "6px", fontSize: '15px' }}
                                 />
                             </div>
-                            <div>
-                                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>Starting Price (₹ / sq. ft.) *</label>
-                                <input
-                                    type="number"
-                                    name="startingPrice"
-                                    value={formData.startingPrice}
-                                    onChange={handleInputChange}
-                                    placeholder="e.g. 150"
-                                    required
-                                    style={{ padding: "11px", width: "100%", border: "1px solid #ddd", borderRadius: "6px", fontSize: '15px' }}
-                                />
-                            </div>
                             <div style={{ gridColumn: '1 / -1' }}>
                                 <label style={{ display: 'block', marginBottom: '10px', fontWeight: 'bold', color: '#111' }}>
                                     Primary Color / Shade *
@@ -668,48 +624,23 @@ export default function AdminProducts() {
                             </div>
                         </div>
 
-                        {/* 4. STANDARD APPLICATIONS */}
+                        {/* 4. UNIFIED 6 APPLICATIONS */}
                         <div>
-                            <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>Interior Applications</label>
+                            <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>Applications (6 Core Spaces)</label>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                                {INTERIOR_OPTIONS.map(opt => (
+                                {APPLICATION_OPTIONS.map(opt => (
                                     <span
                                         key={opt}
-                                        onClick={() => toggleMultiSelect('interior', opt)}
+                                        onClick={() => toggleMultiSelect('applications', opt)}
                                         style={{
                                             padding: '7px 14px',
                                             borderRadius: '20px',
                                             fontSize: '13px',
                                             cursor: 'pointer',
-                                            backgroundColor: formData.interior.includes(opt) ? '#111' : '#f0f0f0',
-                                            color: formData.interior.includes(opt) ? '#fff' : '#333',
+                                            backgroundColor: (formData.applications || []).includes(opt) ? '#111' : '#f0f0f0',
+                                            color: (formData.applications || []).includes(opt) ? '#fff' : '#333',
                                             border: '1px solid',
-                                            borderColor: formData.interior.includes(opt) ? '#111' : '#ddd',
-                                            transition: 'all 0.2s'
-                                        }}
-                                    >
-                                        {opt}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div>
-                            <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>Exterior Applications</label>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                                {EXTERIOR_OPTIONS.map(opt => (
-                                    <span
-                                        key={opt}
-                                        onClick={() => toggleMultiSelect('exterior', opt)}
-                                        style={{
-                                            padding: '7px 14px',
-                                            borderRadius: '20px',
-                                            fontSize: '13px',
-                                            cursor: 'pointer',
-                                            backgroundColor: formData.exterior.includes(opt) ? '#111' : '#f0f0f0',
-                                            color: formData.exterior.includes(opt) ? '#fff' : '#333',
-                                            border: '1px solid',
-                                            borderColor: formData.exterior.includes(opt) ? '#111' : '#ddd',
+                                            borderColor: (formData.applications || []).includes(opt) ? '#111' : '#ddd',
                                             transition: 'all 0.2s'
                                         }}
                                     >
@@ -721,14 +652,20 @@ export default function AdminProducts() {
 
                         {/* 5. IMAGE UPLOADS */}
                         <div>
-                            <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>
+                            <label style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>
                                 Product Images (Up to 3)
                             </label>
+                            <p style={{ margin: '0 0 10px 0', fontSize: '12px', color: '#666' }}>
+                                1st image: Close-up slab photo • 2nd &amp; 3rd images: How it appears when applied
+                            </p>
 
                             <div style={{ display: 'flex', gap: '15px', marginBottom: '15px', flexWrap: 'wrap' }}>
                                 {formData.images.map((img, idx) => (
                                     <div key={idx} style={{ position: 'relative', width: '130px', height: '130px', borderRadius: '8px', overflow: 'hidden', border: '2px solid #ddd' }}>
                                         <img src={img} alt={`Product ${idx}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'rgba(0,0,0,0.7)', color: '#fff', fontSize: '11px', fontWeight: 600, textAlign: 'center', padding: '4px 6px' }}>
+                                            {idx === 0 ? 'Close-Up' : `Applied View ${idx}`}
+                                        </div>
                                         <button
                                             type="button"
                                             onClick={() => removeImage(idx)}
@@ -861,6 +798,16 @@ export default function AdminProducts() {
                             <option key={fin} value={fin}>{fin}</option>
                         ))}
                     </select>
+                    <select
+                        value={applicationFilter}
+                        onChange={(e) => { setApplicationFilter(e.target.value); resetPage(); }}
+                        style={{ padding: '10px 14px', fontSize: '14px', borderRadius: '6px', border: '1px solid #ddd', background: '#fff' }}
+                    >
+                        <option value="All">All Applications</option>
+                        {APPLICATION_OPTIONS.map(app => (
+                            <option key={app} value={app}>{app}</option>
+                        ))}
+                    </select>
                 </div>
             </div>
 
@@ -921,15 +868,22 @@ export default function AdminProducts() {
                                         )}
 
                                         <div style={{ fontSize: '14px', color: '#666', marginBottom: '16px', flex: 1 }}>
-                                            {product.color && <div style={{ marginBottom: '4px' }}><strong>Color:</strong> {product.color}</div>}
-                                            {(product.startingPrice || product.price || product.minPrice) && (
-                                                <div style={{ marginBottom: '4px', color: '#111', fontWeight: '600' }}>
-                                                    <strong>Starting Price:</strong> Starts from ₹{product.startingPrice || product.price || product.minPrice || '100'} / sq. ft.
+                                            {product.color && (
+                                                <div style={{ marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                                    <strong>Color:</strong>
+                                                    <ColorDot color={product.color} size={12} />
+                                                    <span>{product.color}</span>
                                                 </div>
                                             )}
                                             {(product.finish && product.finish.length > 0) && <div style={{ marginBottom: '4px' }}><strong>Finish:</strong> {product.finish.join(', ')}</div>}
-                                            {(product.interior && product.interior.length > 0) && <div style={{ marginBottom: '4px', fontSize: '12px', color: '#888' }}>{product.interior.length} interior options</div>}
-                                            {(product.exterior && product.exterior.length > 0) && <div style={{ marginBottom: '4px', fontSize: '12px', color: '#888' }}>{product.exterior.length} exterior options</div>}
+                                            {(() => {
+                                                const apps = normalizeApplications(product);
+                                                return apps.length > 0 ? (
+                                                    <div style={{ marginBottom: '4px', fontSize: '12px', color: '#888' }}>
+                                                        <strong>Applications:</strong> {apps.join(', ')}
+                                                    </div>
+                                                ) : null;
+                                            })()}
                                         </div>
 
                                         {/* Reorder Controls */}
