@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import CountUpPkg from 'react-countup';
 const CountUp = CountUpPkg.default || CountUpPkg;
 import { COMPANY_INFO } from '../utils/constants';
@@ -6,14 +6,16 @@ import '../styles/pages.css';
 import SEOHead from '../components/SEOHead';
 import { getOrganizationSchema, getLocalBusinessSchema, getFAQSchema } from '../utils/seo';
 
-import ReviewsCarousel from './corousal/ReviewsCorousal';
 import StoneCollectionsSlider from '../components/StoneCollectionsSlider';
-// import ExploreLuxurySection from '../components/ExploreLuxurySection';
-import ProjectGallery from '../components/ProjectGallery';
-import GuidesSection from '../components/GuidesSection';
-import FAQ, { HOME_FAQS } from '../components/FAQ';
-import ApplicationsSection from '../components/ApplicationsSection';
-// import ExploreStoneTypesSection from '../components/ExploreStoneTypesSection';
+import LazySection from '../components/LazySection';
+import { HOME_FAQS } from '../components/FAQ';
+
+// Code-split & lazy-mount below-the-fold homepage sections so the hero video loads with zero contention
+const ApplicationsSection = lazy(() => import('../components/ApplicationsSection'));
+const ReviewsCarousel = lazy(() => import('./corousal/ReviewsCorousal'));
+const ProjectGallery = lazy(() => import('../components/ProjectGallery'));
+const GuidesSection = lazy(() => import('../components/GuidesSection'));
+const FAQ = lazy(() => import('../components/FAQ'));
 
 export default function Home() {
   return (
@@ -40,7 +42,7 @@ export default function Home() {
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="auto"
               className="hero-video"
             ></video>
             <div className="hero-overlay"></div>
@@ -64,7 +66,7 @@ export default function Home() {
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
-            backgroundAttachment: "fixed",
+            backgroundAttachment: "scroll",
             color: "#111",
             padding: "clamp(48px, 8vw, 84px) 20px",
             fontFamily: "var(--font-body, 'Manrope', sans-serif)",
@@ -103,17 +105,37 @@ export default function Home() {
 
           </div>
         </section>
-        <ApplicationsSection />
+        <LazySection id="applications-lazy" minHeight="420px">
+          <Suspense fallback={null}>
+            <ApplicationsSection />
+          </Suspense>
+        </LazySection>
 
-        <section>
-          <ReviewsCarousel />
-        </section>
+        <LazySection id="reviews-lazy" minHeight="380px">
+          <Suspense fallback={null}>
+            <section>
+              <ReviewsCarousel />
+            </section>
+          </Suspense>
+        </LazySection>
 
-        <ProjectGallery />
+        <LazySection id="project-gallery-lazy" minHeight="520px">
+          <Suspense fallback={null}>
+            <ProjectGallery />
+          </Suspense>
+        </LazySection>
 
-        <GuidesSection />
+        <LazySection id="guides-lazy" minHeight="420px">
+          <Suspense fallback={null}>
+            <GuidesSection />
+          </Suspense>
+        </LazySection>
 
-        <FAQ />
+        <LazySection id="faq-lazy" minHeight="360px">
+          <Suspense fallback={null}>
+            <FAQ />
+          </Suspense>
+        </LazySection>
 
         {/* Showroom Section */}
         <section className="luxury-showroom-section">
@@ -126,13 +148,15 @@ export default function Home() {
             </div>
 
             <div className="showroom-map-col">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.4872!2d74.8455201!3d26.6497679!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39695ef1819f25f_!2sKM+Stonex!5e0!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin"
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="KM Stonex Showroom Location"
-              />
+              <LazySection minHeight="320px" rootMargin="250px 0px">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.4872!2d74.8455201!3d26.6497679!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39695ef1819f25f_!2sKM+Stonex!5e0!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin"
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="KM Stonex Showroom Location"
+                />
+              </LazySection>
               <div className="map-hover-banner">
                 <div className="map-banner-text">
                   <span className="map-banner-title">KM Stonex</span>

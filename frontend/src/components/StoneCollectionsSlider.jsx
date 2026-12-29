@@ -16,7 +16,7 @@ const COLLECTION_TABS = [
       },
       {
         name: 'Michelangelo',
-        image: '/marble/pink.png',
+        image: '/marble/pink.webp',
         path: '/category/marble?type=imported',
         alt: 'Michelangelo Italian marble slab with warm gold veining',
       },
@@ -47,37 +47,37 @@ const COLLECTION_TABS = [
     items: [
       {
         name: 'Black Granite',
-        image: '/home_prod/black.png',
+        image: '/home_prod/black.webp',
         path: '/category/granite?category=Black',
         alt: 'Black Granite slab by KM Stonex',
       },
       {
         name: 'White Granite',
-        image: '/home_prod/white.png',
+        image: '/home_prod/white.webp',
         path: '/category/granite?category=White',
         alt: 'White Granite slab by KM Stonex',
       },
       {
         name: 'Gold Granite',
-        image: '/home_prod/gold.png',
+        image: '/home_prod/gold.webp',
         path: '/category/granite?category=Gold',
         alt: 'Gold Granite slab by KM Stonex',
       },
       {
         name: 'Blue Granite',
-        image: '/home_prod/blue.png',
+        image: '/home_prod/blue.webp',
         path: '/category/granite?category=Blue',
         alt: 'Blue Granite slab by KM Stonex',
       },
       {
         name: 'Brown Granite',
-        image: '/home_prod/brown.png',
+        image: '/home_prod/brown.webp',
         path: '/category/granite?category=Brown',
         alt: 'Brown Granite slab by KM Stonex',
       },
       {
         name: 'Red Granite',
-        image: '/home_prod/red.png',
+        image: '/home_prod/red.webp',
         path: '/category/granite?category=Red',
         alt: 'Red Granite slab by KM Stonex',
       },
@@ -89,7 +89,7 @@ const COLLECTION_TABS = [
       },
       {
         name: 'Green Granite',
-        image: '/home_prod/green.png',
+        image: '/home_prod/green.webp',
         path: '/category/granite?category=Green',
         alt: 'Green Granite slab by KM Stonex',
       },
@@ -126,37 +126,37 @@ const COLLECTION_TABS = [
     items: [
       {
         name: 'White Marble',
-        image: '/marble/white.png',
+        image: '/marble/white.webp',
         path: '/category/marble?category=White',
         alt: 'White Marble slab by KM Stonex',
       },
       {
         name: 'Beige Marble',
-        image: '/marble/beige.png',
+        image: '/marble/beige.webp',
         path: '/category/marble?category=Beige',
         alt: 'Beige Marble slab by KM Stonex',
       },
       {
         name: 'Black Marble',
-        image: '/marble/black.png',
+        image: '/marble/black.webp',
         path: '/category/marble?category=Black',
         alt: 'Black Marble slab by KM Stonex',
       },
       {
         name: 'Brown Marble',
-        image: '/marble/brown.png',
+        image: '/marble/brown.webp',
         path: '/category/marble?category=Brown',
         alt: 'Brown Marble slab by KM Stonex',
       },
       {
         name: 'Green Marble',
-        image: '/marble/green.png',
+        image: '/marble/green.webp',
         path: '/category/marble?category=Green',
         alt: 'Green Marble slab by KM Stonex',
       },
       {
         name: 'Yellow Marble',
-        image: '/marble/yellow.png',
+        image: '/marble/yellow.webp',
         path: '/category/marble?category=Yellow',
         alt: 'Yellow Marble slab by KM Stonex',
       },
@@ -399,7 +399,7 @@ export default function StoneCollectionsSlider() {
                       alt={item.alt}
                       className="km-collection-card-img"
                       draggable={false}
-                      loading="eager" decoding="async" />
+                      loading="lazy" decoding="async" />
                   </div>
                   <span className="km-collection-caption">{item.name}</span>
                 </button>
