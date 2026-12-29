@@ -34,7 +34,7 @@ export default function Home() {
         <section className="hero" style={{ marginBottom: 0 }}>
           <div className="hero-background">
             <video
-              src="/hero.mp4"
+              src="/header.mp4"
               poster="/hero-poster.webp"
               autoPlay
               loop

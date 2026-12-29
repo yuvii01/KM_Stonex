@@ -479,7 +479,7 @@ export default function ProductDetail() {
                                             onClick={() => setActiveImageIndex(idx)}
                                         >
                                             <div className="pd-thumb-media">
-                                                <img src={item.src} alt={`${product.name} ${item.label}`} />
+                                                <img src={item.src} alt={`${product.name} ${item.label}`} loading="lazy" decoding="async" />
                                             </div>
                                             <div className="pd-thumb-footer">
                                                 <span className="pd-thumb-num">{item.tag}</span>
@@ -705,7 +705,7 @@ export default function ProductDetail() {
                             </>
                         )}
 
-                        <img src={currentGalleryItem.src} alt={`${product.name} - ${currentGalleryItem.label}`} />
+                        <img src={currentGalleryItem.src} alt={`${product.name} - ${currentGalleryItem.label}`} loading="lazy" decoding="async" />
 
                         <div className="pd-lightbox-footer">
                             <span className="pd-lightbox-caption">

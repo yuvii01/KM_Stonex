@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { EXOTIC_MARBLE_PRODUCTS } from '../../utils/constants';
 import '../../styles/pages.css';
 import SEOHead from '../../components/SEOHead';
 import { getBreadcrumbSchema } from '../../utils/seo';
 import { useDemand } from '../../context/DemandContext';
 import NoProductsFound from '../../components/NoProductsFound';
-import FadeUp from '../../components/animations/FadeUp';
-import StaggerGroup from '../../components/animations/StaggerGroup';
 
 const COLOR_FILTERS = ['All', 'White', 'Cream & Gold', 'Red & Pink', 'Green', 'Blue', 'Grey', 'Dark'];
 const TYPE_FILTERS = ['All', 'Exotic Marble', 'Quartzite', 'Onyx'];
@@ -32,7 +30,7 @@ export default function ExoticMarble() {
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState('slab'); // 'slab' | 'room' | 'kitchen'
-  const [hoveredId, setHoveredId] = useState(null);
+  const [previewRoomMap, setPreviewRoomMap] = useState({}); // mobile/click toggle per card id
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 16;
 
@@ -50,21 +48,21 @@ export default function ExoticMarble() {
       const f = searchParams.get('filter') || '';
       if (f === 'top-15') {
         list = list
-          .filter(p => p.topBackPanelRank !== null && p.topBackPanelRank !== undefined)
+          .filter((p) => p.topBackPanelRank !== null && p.topBackPanelRank !== undefined)
           .sort((a, b) => (a.topBackPanelRank || 99) - (b.topBackPanelRank || 99));
       } else {
-        list = list.filter(p => p.recommendedForBackPanel);
+        list = list.filter((p) => p.recommendedForBackPanel);
       }
     }
 
     if (activeColor !== 'All') {
-      list = list.filter(p =>
+      list = list.filter((p) =>
         Array.isArray(p.colorFamilies) && p.colorFamilies.includes(activeColor)
       );
     }
 
     if (activeType !== 'All') {
-      list = list.filter(p => {
+      list = list.filter((p) => {
         const mat = (p.material || '').toLowerCase();
         if (activeType === 'Quartzite') return mat.includes('quartzite');
         if (activeType === 'Onyx') return mat.includes('onyx');
@@ -74,8 +72,8 @@ export default function ExoticMarble() {
 
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
-      list = list.filter(p => {
-        const aliasMatch = Array.isArray(p.aliases) && p.aliases.some(a => a.toLowerCase().includes(q));
+      list = list.filter((p) => {
+        const aliasMatch = Array.isArray(p.aliases) && p.aliases.some((a) => a.toLowerCase().includes(q));
         return (
           p.name.toLowerCase().includes(q) ||
           (p.tagline || '').toLowerCase().includes(q) ||
@@ -106,14 +104,24 @@ export default function ExoticMarble() {
     setSearchParams({});
   };
 
-  const getCardImage = (product) => {
-    if (hoveredId === product.id && viewMode === 'slab' && product.roomImage) {
-      return product.roomImage;
-    }
+  const toggleRoomPreview = (e, id) => {
+    e.stopPropagation();
+    setPreviewRoomMap((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const getPrimaryImage = (product) => {
     if (viewMode === 'room' && product.roomImage) return product.roomImage;
     if (viewMode === 'kitchen' && product.kitchenImage) return product.kitchenImage;
     return product.slabImage || product.image;
   };
+
+  const getSecondaryImage = (product) => {
+    if (viewMode === 'room') return product.slabImage || product.image;
+    if (viewMode === 'kitchen') return product.slabImage || product.image;
+    return product.roomImage || product.kitchenImage || product.image;
+  };
+
+  const getSecondaryLabel = () => (viewMode === 'slab' ? 'Back Panel View' : 'Whole Slab View');
 
   return (
     <>
@@ -121,21 +129,20 @@ export default function ExoticMarble() {
         pageKey="exoticMarble"
         structured={getBreadcrumbSchema([
           { name: 'Home', path: '/' },
-          { name: 'Marble', path: '/category/marble' },
-          { name: 'Exotic Marble Collection', path: '/category/exotic-marble' }
+          { name: 'Explore Luxury', path: '/explore-luxury' },
+          { name: 'Exotic Marble Collection', path: '/explore-luxury/stone/exotic-marble' }
         ])}
       />
       <div className="page products-page">
         <section className="exotic-marble-header page-header">
           <div className="container container-heading">
-            <FadeUp>
-              <h1>Exotic Marble Collection</h1>
-            </FadeUp>
-            <FadeUp delay={0.15}>
-              <p>
-                47 curated imported marble, quartzite &amp; onyx slabs — whole slab photos, room visualisations &amp; bookmatch back-panel selections.
-              </p>
-            </FadeUp>
+            <Link to="/explore-luxury" className="exotic-marble-back-link">
+              &larr; Back to Explore Luxury
+            </Link>
+            <h1>Exotic Marble Collection</h1>
+            <p>
+              47 curated imported marble, quartzite &amp; onyx slabs — hover or tap &ldquo;Room View&rdquo; on any stone to preview how it looks on a back panel wall.
+            </p>
           </div>
         </section>
 
@@ -180,13 +187,16 @@ export default function ExoticMarble() {
                   <span style={{ fontSize: '12px', color: '#6b6359', fontWeight: 600, marginRight: '4px' }}>Preview:</span>
                   {[
                     { key: 'slab', label: 'Whole Slab' },
-                    { key: 'room', label: 'Wall / Room' },
+                    { key: 'room', label: 'Back Panel / Room' },
                     { key: 'kitchen', label: 'Kitchen Back Wall' }
-                  ].map(m => (
+                  ].map((m) => (
                     <button
                       key={m.key}
                       type="button"
-                      onClick={() => setViewMode(m.key)}
+                      onClick={() => {
+                        setViewMode(m.key);
+                        setPreviewRoomMap({});
+                      }}
                       style={{
                         padding: '7px 14px',
                         borderRadius: '20px',
@@ -207,7 +217,7 @@ export default function ExoticMarble() {
 
               {/* Color Family Chips */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginBottom: '12px' }}>
-                {COLOR_FILTERS.map(color => (
+                {COLOR_FILTERS.map((color) => (
                   <button
                     key={color}
                     type="button"
@@ -238,7 +248,7 @@ export default function ExoticMarble() {
               {/* Stone Type + Back Panel Quick Filter */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-                  {TYPE_FILTERS.map(t => (
+                  {TYPE_FILTERS.map((t) => (
                     <button
                       key={t}
                       type="button"
@@ -308,8 +318,8 @@ export default function ExoticMarble() {
               </div>
             </div>
 
-            {/* Grid */}
-            <StaggerGroup className="products-grid" itemSelector=".product-card">
+            {/* Grid — pure CSS hover crossfade (zero re-render flicker!) */}
+            <div className="products-grid">
               {paginatedProducts.length === 0 ? (
                 <NoProductsFound
                   title="No Exotic Marbles Found"
@@ -318,25 +328,42 @@ export default function ExoticMarble() {
                 />
               ) : (
                 paginatedProducts.map((product) => {
-                  const isInDemand = demands.some(d => d.name === product.name);
+                  const isInDemand = demands.some((d) => d.name === product.name);
+                  const isRoomToggled = Boolean(previewRoomMap[product.id]);
+                  const primaryImg = getPrimaryImage(product);
+                  const secondaryImg = getSecondaryImage(product);
+                  const hasSecondary = secondaryImg && secondaryImg !== primaryImg;
+
                   return (
                     <div
                       key={product.id}
-                      className="product-card exotic-card"
+                      className={`product-card exotic-card ${isRoomToggled ? 'show-room' : ''}`}
                       style={{ cursor: 'pointer' }}
-                      onMouseEnter={() => setHoveredId(product.id)}
-                      onMouseLeave={() => setHoveredId(null)}
                       onClick={() => navigate(`/products/${encodeURIComponent(product.name)}`, { state: { product } })}
                     >
-                      <div className="product-image" style={{ position: 'relative', overflow: 'hidden' }}>
-                        <img src={getCardImage(product)}
+                      <div className="product-image km-hover-media">
+                        <img
+                          src={primaryImg}
                           alt={product.slabAlt || product.name}
                           loading="lazy"
-                          style={{ transition: 'transform 0.45s ease' }} decoding="async" />
+                          decoding="async"
+                          className="km-img-primary"
+                        />
+                        {hasSecondary && (
+                          <img
+                            src={secondaryImg}
+                            alt={`${product.name} implemented back panel view`}
+                            loading="lazy"
+                            decoding="async"
+                            className="km-img-secondary"
+                          />
+                        )}
+
                         <div className="category-tag" style={{
                           position: 'absolute',
                           top: '10px',
                           left: '10px',
+                          zIndex: 4,
                           background: 'rgba(0,0,0,0.72)',
                           color: 'white',
                           padding: '4px 10px',
@@ -353,6 +380,7 @@ export default function ExoticMarble() {
                             position: 'absolute',
                             top: '10px',
                             right: '10px',
+                            zIndex: 4,
                             background: 'linear-gradient(135deg, #d4af37, #9a6d20)',
                             color: '#141518',
                             padding: '4px 8px',
@@ -365,20 +393,18 @@ export default function ExoticMarble() {
                           </div>
                         )}
 
-                        {hoveredId === product.id && viewMode === 'slab' && (
-                          <div style={{
-                            position: 'absolute',
-                            bottom: '8px',
-                            right: '8px',
-                            background: 'rgba(20, 21, 24, 0.78)',
-                            color: '#f3dcc2',
-                            fontSize: '10px',
-                            padding: '3px 8px',
-                            borderRadius: '4px',
-                            letterSpacing: '0.04em'
-                          }}>
-                            Room Preview
-                          </div>
+                        {hasSecondary && (
+                          <>
+                            <span className="km-room-badge">{getSecondaryLabel()}</span>
+                            <button
+                              type="button"
+                              className={`km-room-toggle-btn ${isRoomToggled ? 'active' : ''}`}
+                              onClick={(e) => toggleRoomPreview(e, product.id)}
+                              aria-label={isRoomToggled ? `Show slab view of ${product.name}` : `Show back panel view of ${product.name}`}
+                            >
+                              {isRoomToggled ? 'Slab View' : 'Room View'}
+                            </button>
+                          </>
                         )}
                       </div>
 
@@ -394,6 +420,7 @@ export default function ExoticMarble() {
                         </p>
                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                           <button
+                            type="button"
                             className="get-quote-btn"
                             style={isInDemand ? { backgroundColor: '#d9534f', color: 'white' } : {}}
                             onClick={(e) => {
@@ -410,7 +437,7 @@ export default function ExoticMarble() {
                   );
                 })
               )}
-            </StaggerGroup>
+            </div>
 
             {/* Pagination Controls */}
             {filteredProducts.length > itemsPerPage && (
@@ -424,6 +451,7 @@ export default function ExoticMarble() {
                 flexWrap: 'wrap'
               }}>
                 <button
+                  type="button"
                   onClick={() => {
                     setCurrentPage(Math.max(1, currentPage - 1));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -446,6 +474,7 @@ export default function ExoticMarble() {
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                     <button
+                      type="button"
                       key={page}
                       onClick={() => {
                         setCurrentPage(page);
@@ -470,6 +499,7 @@ export default function ExoticMarble() {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => {
                     setCurrentPage(Math.min(totalPages, currentPage + 1));
                     window.scrollTo({ top: 0, behavior: 'smooth' });

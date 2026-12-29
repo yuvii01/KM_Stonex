@@ -151,6 +151,7 @@ function AppContent() {
           <Route path="/export-quote" element={<ExportQuoteSheet defaultTab="quote" />} />
           <Route path="/catalogs" element={<Catalogs />} />
           <Route path="/explore-luxury" element={<RoyalGemStones />} />
+          <Route path="/explore-luxury/stone/exotic-marble" element={<ExoticMarble />} />
           <Route path="/explore-luxury/application/:collectionId" element={<RoyalCollection showFilters={true} />} />
           <Route path="/explore-luxury/stone/:collectionId" element={<RoyalCollection showFilters={false} />} />
           <Route path="/royal-gem-stones" element={<Navigate to="/explore-luxury" replace />} />

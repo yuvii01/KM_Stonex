@@ -3244,9 +3244,138 @@
 
 
 .exotic-marble-header {
-  background-image: linear-gradient(rgba(15, 16, 19, 0.58), rgba(15, 16, 19, 0.72)), url('/exotic_marble_images/picasso-room.webp');
+  background-color: #141518;
+  background-image: linear-gradient(180deg, rgba(12, 13, 16, 0.66) 0%, rgba(12, 13, 16, 0.80) 100%), url('/exotic_marble_images/picasso-room.webp');
   background-size: cover;
   background-position: center;
+  color: #ffffff;
+}
+
+.exotic-marble-header h1 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.exotic-marble-header p {
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.exotic-marble-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(20, 21, 24, 0.55);
+  color: #f3dcc2;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.exotic-marble-back-link:hover {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: #d4af37;
+  color: #ffffff;
+}
+
+/* Pure CSS zero-flicker Slab <-> Implemented Room crossfade */
+.km-hover-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.km-hover-media .km-img-primary,
+.km-hover-media .km-img-secondary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.38s ease, transform 0.5s ease;
+}
+
+.km-hover-media .km-img-primary {
+  opacity: 1;
+  z-index: 1;
+}
+
+.km-hover-media .km-img-secondary {
+  opacity: 0;
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .exotic-card:hover .km-hover-media .km-img-secondary,
+  .product-card:hover .km-hover-media .km-img-secondary {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  .exotic-card:hover .km-hover-media .km-img-primary,
+  .product-card:hover .km-hover-media .km-img-primary {
+    transform: scale(1.04);
+  }
+  .exotic-card:hover .km-room-badge {
+    opacity: 1;
+  }
+}
+
+.exotic-card.show-room .km-hover-media .km-img-secondary,
+.product-card.show-room .km-hover-media .km-img-secondary {
+  opacity: 1;
+}
+
+.km-room-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 4;
+  background: rgba(20, 21, 24, 0.82);
+  color: #f3dcc2;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.exotic-card.show-room .km-room-badge,
+.product-card.show-room .km-room-badge {
+  opacity: 1;
+}
+
+.km-room-toggle-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 5;
+  background: rgba(20, 21, 24, 0.82);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.km-room-toggle-btn:hover,
+.km-room-toggle-btn.active {
+  background: #b48e5d;
+  border-color: #d4af37;
+  color: #fff;
 }
 
 .exotic-card:hover .product-image img {

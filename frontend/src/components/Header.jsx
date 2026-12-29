@@ -229,14 +229,14 @@ export default function Header() {
     window.dispatchEvent(new CustomEvent('km:open-enquiry'));
   };
 
+  const isHomePage = location.pathname === '/';
   const isExoticMarbleActive =
     location.pathname.startsWith('/category/exotic-marble') ||
-    location.pathname.startsWith('/explore-luxury/stone/exotic-marble');
+    location.pathname.startsWith('/explore-luxury') ||
+    location.pathname.startsWith('/royal-gem-stones');
   const isCollectionsActive =
     !isExoticMarbleActive &&
     (location.pathname.startsWith('/category/') ||
-      location.pathname.startsWith('/explore-luxury') ||
-      location.pathname.startsWith('/royal-gem-stones') ||
       location.pathname.startsWith('/products/'));
   const isApplicationsActive =
     location.pathname.startsWith('/applications') || location.pathname.startsWith('/application/');
@@ -329,6 +329,19 @@ export default function Header() {
                 </svg>
               </button>
             </div>
+
+            {!isHomePage && (
+              <Link
+                to="/"
+                className="nav-link"
+                onClick={() => {
+                  closeMenus();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                Home
+              </Link>
+            )}
 
             <div
               className="nav-item dropdown"
@@ -425,7 +438,7 @@ export default function Header() {
                   <Link to="/explore-luxury" onClick={closeMenus}>
                     Semi-Precious Stones
                   </Link>
-                  <Link to="/category/exotic-marble" onClick={closeMenus}>
+                  <Link to="/explore-luxury/stone/exotic-marble" onClick={closeMenus}>
                     Exotic Marble
                   </Link>
                   <Link to="/explore-luxury/stone/quartzite" onClick={closeMenus}>
@@ -556,7 +569,7 @@ export default function Header() {
             </div>
 
             <Link
-              to="/category/exotic-marble"
+              to="/explore-luxury"
               className={`nav-link ${isExoticMarbleActive ? 'is-active' : ''}`}
               onClick={closeMenus}
             >

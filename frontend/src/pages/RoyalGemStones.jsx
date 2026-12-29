@@ -8,6 +8,7 @@ import '../styles/RoyalGemStones.css';
 import SEOHead from '../components/SEOHead';
 import CategorySEOBlock from '../components/CategorySEOBlock';
 import { gemstoneImages } from '../gemstoneImages';
+import { EXOTIC_MARBLE_PRODUCTS } from '../utils/constants';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -122,8 +123,15 @@ const RoyalGemStones = () => {
     {
       name: "EXOTIC MARBLE",
       slug: "exotic-marble",
-      description: "Imported rare Italian and international marbles celebrated for sweeping artistic veins, mirror-grade sheen, and timeless spatial grandeur.",
-      images: gemstoneImages['exotic-marble'] || []
+      description: "Imported rare Italian and international exotic marbles, quartzites, and onyx slabs including Picasso, Paonazzo (Pavonazzo), Amazon Green, Gold Patagonia, and Michelangelo.",
+      images: [
+        '/exotic_marble_images/picasso-room.webp',
+        '/exotic_marble_images/paonazzo-room.webp',
+        '/exotic_marble_images/amazon-green-room.webp',
+        '/exotic_marble_images/gold-patagonia-room.webp',
+        '/exotic_marble_images/azul-bahia-room.webp',
+        ...EXOTIC_MARBLE_PRODUCTS.slice(0, 3).map((p) => p.slabImage).filter(Boolean)
+      ]
     },
     {
       name: "AGATE",

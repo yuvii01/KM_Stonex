@@ -152,7 +152,6 @@ export default function Footer() {
               <li><Link to="/category/marble?type=statuario" onClick={scrollToTop}>Statuario Marble</Link></li>
               <li><Link to="/category/granite" onClick={scrollToTop}>Granites Collection</Link></li>
               <li><Link to="/explore-luxury" onClick={scrollToTop}>Semi-Precious Stones</Link></li>
-              <li><Link to="/category/exotic-marble" onClick={scrollToTop}>Exotic Marble Collection</Link></li>
               <li><Link to="/explore-luxury/stone/exotic-marble" onClick={scrollToTop}>Exotic Marble</Link></li>
               <li><Link to="/explore-luxury/stone/quartzite" onClick={scrollToTop}>Quartzite Stone</Link></li>
               <li><Link to="/category/other-natural-stones?type=travertine-limestone" onClick={scrollToTop}>Travertine &amp; Limestone</Link></li>

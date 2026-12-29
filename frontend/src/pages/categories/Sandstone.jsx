@@ -424,8 +424,20 @@ export default function Sandstone() {
                       style={{ cursor: 'pointer' }}
                       onClick={() => navigate(`/products/${encodeURIComponent(product.name || product.id || product._id)}`, { state: { product } })}
                     >
-                      <div className="product-image">
-                        <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
+                      <div className="product-image km-hover-media">
+                        <img src={product.image} alt={product.name} loading="lazy" decoding="async" className="km-img-primary" />
+                        {(product.roomImage || (Array.isArray(product.images) && product.images.find((u) => u && u !== product.image))) && (
+                          <>
+                            <img
+                              src={product.roomImage || product.images.find((u) => u && u !== product.image)}
+                              alt={`${product.name} implemented view`}
+                              loading="lazy"
+                              decoding="async"
+                              className="km-img-secondary"
+                            />
+                            <span className="km-room-badge">Room Preview</span>
+                          </>
+                        )}
 
                         <div className="category-tag" style={{
                           position: 'absolute',

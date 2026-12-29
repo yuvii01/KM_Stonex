@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../styles/RoyalCollection.css';
@@ -181,11 +181,30 @@ const generateCollectionProducts = (categoryName, collectionId) => {
   });
 };
 
+const IMPLEMENTATION_PREVIEW_MAP = {
+  'exotic-marble': '/exotic_marble_images/picasso-room.webp',
+  'semi-precious-stones': '/applications/luxury-back-panel.jpg',
+  'agate': '/applications/luxury-back-panel.jpg',
+  'quartz': '/applications/kitchens-countertops.jpg',
+  'quartzite': '/applications/feature-walls.jpg',
+  'onyx': '/applications/luxury-back-panel.jpg',
+  'gemstone': '/applications/luxury-table-top.jpg',
+  'shellstone': '/applications/luxury-wash-basin.jpg',
+  'fossil': '/applications/luxury-table-top.jpg',
+  'jasper': '/applications/luxury-back-panel.jpg',
+  'back-panel': '/applications/luxury-back-panel.jpg',
+  'table-top': '/applications/luxury-table-top.jpg',
+  'counter-tops': '/applications/kitchens-countertops.jpg',
+  'wash-basin': '/applications/luxury-wash-basin.jpg'
+};
+
 const RoyalCollection = ({ showFilters = false }) => {
   const { collectionId } = useParams();
+  const navigate = useNavigate();
   const gridItemsRef = useRef([]);
   const layoutTopRef = useRef(null);
   const { demands, addDemand, removeDemand } = useDemand();
+  const [previewRoomMap, setPreviewRoomMap] = useState({});
 
   const rawSlug = collectionId ? collectionId.toLowerCase() : '';
   const canonicalSlug = COLLECTION_SLUG_ALIASES[rawSlug] || rawSlug;
@@ -285,6 +304,9 @@ const RoyalCollection = ({ showFilters = false }) => {
       />
 
       <section className="collection-header">
+        <Link to="/explore-luxury" className="exotic-marble-back-link">
+          &larr; Back to Explore Luxury
+        </Link>
         <h1>THE {categoryName} COLLECTION</h1>
         <p>{COLLECTION_DESCRIPTIONS[canonicalSlug] || `Handcrafted luxury ${categoryName.toLowerCase()} surfaces designed for bespoke architectural interiors.`}</p>
       </section>
@@ -314,14 +336,29 @@ const RoyalCollection = ({ showFilters = false }) => {
           <div className="collection-grid">
             {paginatedProducts.map((product, index) => {
               const inCart = demands.some((d) => d.name === product.name);
+              const isPreviewing = Boolean(previewRoomMap[product.id]);
+              const implPreview = IMPLEMENTATION_PREVIEW_MAP[canonicalSlug] || '/applications/luxury-back-panel.jpg';
               return (
                 <div
                   key={product.id}
-                  className="collection-item"
+                  className={`collection-item ${isPreviewing ? 'show-room' : ''}`}
                   ref={el => gridItemsRef.current[index] = el}
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => navigate('/explore-luxury')}
                 >
-                  <div className="item-image-container">
-                    <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
+                  <div className="item-image-container royal-hover-media">
+                    <img src={product.image} alt={product.name} loading="lazy" decoding="async" className="royal-img-primary" />
+                    <img src={implPreview} alt={`${product.name} implemented view`} loading="lazy" decoding="async" className="royal-img-secondary" />
+                    <button
+                      type="button"
+                      className={`km-room-toggle-btn ${isPreviewing ? 'active' : ''}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setPreviewRoomMap((prev) => ({ ...prev, [product.id]: !prev[product.id] }));
+                      }}
+                    >
+                      {isPreviewing ? 'Slab View' : 'Room View'}
+                    </button>
                     <div className="item-overlay">
                       <div className="item-details">
                         <h3>{product.name}</h3>

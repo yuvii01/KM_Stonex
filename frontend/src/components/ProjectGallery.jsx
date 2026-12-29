@@ -192,7 +192,7 @@ export default function ProjectGallery() {
             </button>
 
             <div className="pg-modal-image-col">
-              <img src={selectedProject.image} alt={selectedProject.title} />
+              <img src={selectedProject.image} alt={selectedProject.title} loading="lazy" decoding="async" />
               {selectedProject.stoneImage && (
                 <div className="pg-modal-stone-chip">
                   <img
