@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
-import { CSV_PRODUCTS } from '../../utils/constants';
+import { CANONICAL_APPLICATIONS, normalizeApplications } from '../../utils/applications';
+import ColorDot from '../../components/ColorDot';
 import './Admin.css';
 
 const GEMSTONE_VARIETIES = [
@@ -9,11 +10,7 @@ const GEMSTONE_VARIETIES = [
     'Petrified Wood', 'Shellstone', 'Fossil'
 ];
 
-const GEMSTONE_APPLICATIONS = [
-    'Back Panel (Backlit / Feature Wall)',
-    'Wash Basin & Vanity Bowl',
-    'Table Top & Luxury Furniture'
-];
+const GEMSTONE_APPLICATIONS = CANONICAL_APPLICATIONS;
 
 const DEFAULT_STONE_COLORS = [
     { name: 'Gold', hex: '#d4af37' },
@@ -30,12 +27,8 @@ const initialFormState = {
     name: '',
     color: '',
     origin: '',
-    startingPrice: '',
-    maximumPrice: '',
-    estimatedPrice: '',
-    price: '',
     gemstoneVariety: 'Agate',
-    gemstoneApplications: ['Back Panel (Backlit / Feature Wall)', 'Wash Basin & Vanity Bowl', 'Table Top & Luxury Furniture'],
+    gemstoneApplications: ['Feature Walls & Bookmatch', 'Bathrooms & Vanity', 'Mandir & Luxury Interiors'],
     isBacklit: true,
     finish: ['Polished', 'High Gloss'],
     description: '',
@@ -68,9 +61,17 @@ export default function AdminRoyalGemStones() {
     const fetchProducts = useCallback(async () => {
         try {
             setLoading(true);
+            const backendUrl = import.meta.env.VITE_BACKEND_URL;
+            if (!backendUrl) {
+                setProducts([]);
+                setLoading(false);
+                return;
+            }
             // Use lightweight list endpoint (no images) - avoids MongoDB 32MB sort memory limit crash
-            const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/products/list?isRoyalGemStone=true`);
-            const royalProducts = (res.data || []).filter(p => p.isRoyalGemStone || p.category === 'Royal Gemstone');
+            const res = await axios.get(`${backendUrl}/api/products/list?isRoyalGemStone=true`);
+            const royalProducts = (Array.isArray(res.data) ? res.data : [])
+                .filter(p => p.isRoyalGemStone || p.category === 'Royal Gemstone')
+                .map(p => ({ ...p, applications: normalizeApplications(p) }));
             setProducts(royalProducts);
             setLoading(false);
         } catch (error) {
@@ -87,16 +88,6 @@ export default function AdminRoyalGemStones() {
         const { name, value, type, checked } = e.target;
         if (type === 'checkbox') {
             setFormData(prev => ({ ...prev, [name]: checked }));
-        } else if (name === 'startingPrice' || name === 'maximumPrice') {
-            const sp = name === 'startingPrice' ? value : formData.startingPrice;
-            const mp = name === 'maximumPrice' ? value : formData.maximumPrice;
-            const formatted = sp && mp ? `₹${sp} - ₹${mp}` : (sp ? `₹${sp}` : (mp ? `₹${mp}` : ''));
-            setFormData(prev => ({ 
-                ...prev, 
-                [name]: value, 
-                price: formatted,
-                estimatedPrice: formatted
-            }));
         } else {
             setFormData(prev => ({ ...prev, [name]: value }));
         }
@@ -122,18 +113,17 @@ export default function AdminRoyalGemStones() {
             return;
         }
 
+        const normalizedApps = normalizeApplications(formData.gemstoneApplications);
         const payload = {
             ...formData,
             category: 'Royal Gemstone',
             isRoyalGemStone: true,
             variety: formData.gemstoneVariety,
-            interior: formData.gemstoneApplications,
-            applications: formData.gemstoneApplications,
-            finish: (formData.finish && formData.finish.length > 0) ? formData.finish : ['Polished', 'High Gloss'],
-            startingPrice: formData.startingPrice || '',
-            maximumPrice: formData.maximumPrice || '',
-            estimatedPrice: formData.estimatedPrice || formData.price || '',
-            price: formData.price || formData.estimatedPrice || ''
+            interior: normalizedApps,
+            exterior: [],
+            applications: normalizedApps,
+            gemstoneApplications: normalizedApps,
+            finish: (formData.finish && formData.finish.length > 0) ? formData.finish : ['Polished', 'High Gloss']
         };
 
         try {
@@ -163,12 +153,11 @@ export default function AdminRoyalGemStones() {
                 name: fullProduct.name || '',
                 color: fullProduct.color || '',
                 origin: fullProduct.origin || '',
-                startingPrice: fullProduct.startingPrice || '',
-                maximumPrice: fullProduct.maximumPrice || '',
-                estimatedPrice: fullProduct.estimatedPrice || fullProduct.price || '',
-                price: fullProduct.price || fullProduct.estimatedPrice || '',
                 gemstoneVariety: fullProduct.variety || fullProduct.gemstoneVariety || 'Agate',
-                gemstoneApplications: fullProduct.interior || fullProduct.applications || ['Back Panel (Backlit / Feature Wall)', 'Wash Basin & Vanity Bowl', 'Table Top & Luxury Furniture'],
+                gemstoneApplications: (() => {
+                    const mapped = normalizeApplications(fullProduct);
+                    return mapped.length > 0 ? mapped : ['Feature Walls & Bookmatch', 'Bathrooms & Vanity', 'Mandir & Luxury Interiors'];
+                })(),
                 isBacklit: fullProduct.isBacklit !== undefined ? fullProduct.isBacklit : true,
                 finish: fullProduct.finish || ['Polished', 'High Gloss'],
                 description: fullProduct.description || '',
@@ -373,10 +362,10 @@ export default function AdminRoyalGemStones() {
                                 </div>
                             </div>
 
-                            {/* APPLICATIONS (Back Panel, Wash Basin, Table Top) */}
+                            {/* APPLICATIONS (6 Canonical Spaces) */}
                             <div>
                                 <label style={{ display: 'block', marginBottom: '10px', fontWeight: 'bold', color: '#b48e5d' }}>
-                                    Luxury Application Areas (Back Panel, Wash Basin, Table Top, etc.) *
+                                    Applications (6 Core Spaces) *
                                 </label>
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '10px' }}>
                                     {GEMSTONE_APPLICATIONS.map(app => (
@@ -432,28 +421,6 @@ export default function AdminRoyalGemStones() {
                                     value={formData.origin}
                                     onChange={handleInputChange}
                                     placeholder="e.g. Madagascar / Brazil / India"
-                                    style={{ padding: "11px", width: "100%", border: "1px solid #ddd", borderRadius: "6px", fontSize: '15px' }}
-                                />
-                            </div>
-                            <div>
-                                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>Starting Price (₹ / sq. ft.)</label>
-                                <input
-                                    type="number"
-                                    name="startingPrice"
-                                    value={formData.startingPrice}
-                                    onChange={handleInputChange}
-                                    placeholder="e.g. 1800"
-                                    style={{ padding: "11px", width: "100%", border: "1px solid #ddd", borderRadius: "6px", fontSize: '15px' }}
-                                />
-                            </div>
-                            <div>
-                                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>Maximum Price (₹ / sq. ft.)</label>
-                                <input
-                                    type="number"
-                                    name="maximumPrice"
-                                    value={formData.maximumPrice}
-                                    onChange={handleInputChange}
-                                    placeholder="e.g. 4500"
                                     style={{ padding: "11px", width: "100%", border: "1px solid #ddd", borderRadius: "6px", fontSize: '15px' }}
                                 />
                             </div>
@@ -684,7 +651,6 @@ export default function AdminRoyalGemStones() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                         {filteredProducts.map((product) => {
                             const globalIndex = products.findIndex(p => (p.id || p._id) === (product.id || product._id));
-                            const isRoyal = true;
                             return (
                                 <div key={product.id || product._id} style={{ display: 'flex', backgroundColor: '#fff', border: '1px solid #e8dec8', borderRadius: '8px', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
                                     <div style={{ width: '180px', height: '180px', backgroundColor: '#f5f5f5', flexShrink: 0, position: 'relative' }}>
@@ -707,14 +673,15 @@ export default function AdminRoyalGemStones() {
                                             </div>
                                         )}
                                         <div style={{ fontSize: '14px', color: '#666', marginBottom: '16px', flex: 1 }}>
-                                            {product.color && <div style={{ marginBottom: '4px' }}><strong>Color:</strong> {product.color}</div>}
-                                            {(product.startingPrice || product.maximumPrice || product.price) && (
-                                                <div style={{ marginBottom: '4px', color: '#111', fontWeight: '600' }}>
-                                                    <strong>Price Range:</strong> {product.startingPrice && product.maximumPrice ? `₹${product.startingPrice} - ₹${product.maximumPrice}` : (product.price || product.startingPrice || product.maximumPrice)} / sq. ft.
+                                            {product.color && (
+                                                <div style={{ marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                                    <strong>Color:</strong>
+                                                    <ColorDot color={product.color} size={12} />
+                                                    <span>{product.color}</span>
                                                 </div>
                                             )}
                                             <div style={{ marginTop: '8px', padding: '8px', background: '#fffcf0', borderRadius: '6px', fontSize: '12px', color: '#7a5a2a', border: '1px solid #e8dec8' }}>
-                                                <strong>Luxury Applications:</strong> {(product.interior || product.applications || []).slice(0, 3).join(' • ')}
+                                                <strong>Applications:</strong> {normalizeApplications(product).join(' • ') || 'Feature Walls & Bookmatch'}
                                             </div>
                                         </div>
                                         {/* Reorder Controls */}

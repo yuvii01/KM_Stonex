@@ -1,5 +1,23 @@
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { getPageSEO, SEO_CONFIG } from '../utils/seo';
+
+const DEDUPE_SELECTORS = [
+  'meta[name="title"]',
+  'meta[name="description"]',
+  'meta[name="keywords"]',
+  'link[rel="canonical"]',
+  'meta[property="og:type"]',
+  'meta[property="og:url"]',
+  'meta[property="og:title"]',
+  'meta[property="og:description"]',
+  'meta[property="og:image"]',
+  'meta[name="twitter:card"]',
+  'meta[name="twitter:url"]',
+  'meta[name="twitter:title"]',
+  'meta[name="twitter:description"]',
+  'meta[name="twitter:image"]',
+];
 
 /**
  * SEO Head Component
@@ -24,6 +42,22 @@ export default function SEOHead({
   if (description) seo.description = description;
   if (keywords) seo.keywords = keywords;
   if (image) seo.ogImage = image;
+
+  useEffect(() => {
+    // Keep only the latest active Helmet-managed tag so static index.html fallbacks do not duplicate in <head>
+    const dedupeHeadTags = () => {
+      DEDUPE_SELECTORS.forEach((selector) => {
+        const nodes = document.head.querySelectorAll(selector);
+        for (let i = 0; i < nodes.length - 1; i += 1) {
+          nodes[i].remove();
+        }
+      });
+    };
+
+    dedupeHeadTags();
+    const rafId = window.requestAnimationFrame(dedupeHeadTags);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [seo.title, seo.description, seo.keywords, seo.canonical, seo.ogImage, seo.ogUrl]);
 
   return (
     <Helmet>

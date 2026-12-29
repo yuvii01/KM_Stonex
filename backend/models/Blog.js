@@ -27,7 +27,7 @@ const blogSchema = new mongoose.Schema({
   },
   author: {
     type: String,
-    default: 'Stoneo Editorial'
+    default: 'KM Stonex Editorial'
   },
   date: {
     type: String,

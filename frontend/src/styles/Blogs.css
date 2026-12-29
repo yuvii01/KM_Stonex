@@ -5,18 +5,18 @@
 /* Fonts imported globally in index.html */
 
 :root {
-  --blog-bg-primary: #ffffff;
+  --blog-bg-primary: #faf7f4;
   --blog-bg-surface: #f8f6f2;
   --blog-card-bg: #ffffff;
   --blog-card-hover: #ffffff;
   --blog-gold: #b88554;
   --blog-gold-bright: #9a6b3e;
   --blog-gold-glow: rgba(184, 133, 84, 0.15);
-  --blog-border: #e6e2da;
+  --blog-border: #e6ddd3;
   --blog-border-hover: #c89666;
-  --blog-text-primary: #141518;
-  --blog-text-secondary: #555a64;
-  --blog-text-muted: #8c929e;
+  --blog-text-primary: #1c1815;
+  --blog-text-secondary: #4f463e;
+  --blog-text-muted: #7a7067;
   --blog-radius-lg: 20px;
   --blog-radius-md: 14px;
   --blog-radius-sm: 8px;
@@ -24,6 +24,18 @@
 
 .luxury-blogs-page {
   background-color: var(--blog-bg-primary);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 252, 249, 0.56) 0%,
+      rgba(250, 247, 244, 0.64) 50%,
+      rgba(250, 247, 244, 0.72) 100%
+    ),
+    url('/marble/white.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--blog-text-primary);
   font-family: var(--font-body, 'Manrope', sans-serif);
   -webkit-font-smoothing: antialiased;
@@ -65,10 +77,16 @@
 
 .luxury-blogs-hero {
   position: relative;
-  padding: 140px 20px 70px 20px;
+  padding: clamp(122px, 13vw, 152px) 20px 76px 20px;
   text-align: center;
-  background: linear-gradient(180deg, rgba(15, 16, 19, 0.75) 0%, rgba(15, 16, 19, 0.85) 100%),
-              url('/indian_marble_images/Black Forest.jpg') center/cover no-repeat;
+  background-color: #f6f2ed;
+  background-image:
+    linear-gradient(180deg, rgba(255, 252, 249, 0.56) 0%, rgba(250, 247, 244, 0.72) 100%),
+    url('/indian_marble_images/Baltic%20Sea%20Wave.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   border-bottom: 1px solid var(--blog-border);
   z-index: 1;
 }
@@ -78,16 +96,16 @@
   align-items: center;
   gap: 8px;
   padding: 6px 18px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #ffffff;
+  border: 1px solid #e2d5c8;
   border-radius: 50px;
-  color: #f3d2a8;
+  color: #9e4736;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-bottom: 20px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(24, 18, 14, 0.06);
 }
 
 .editorial-pulse-dot {
@@ -107,22 +125,20 @@
 }
 
 .luxury-blogs-hero h1 {
-  font-family: var(--font-heading, 'Cormorant Garamond', serif);
-  letter-spacing: -0.025em;
-  font-size: clamp(38px, 6vw, 62px);
-  font-weight: 500;
-  color: #ffffff;
+  font-family: var(--font-heading, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(38px, 5.5vw, 58px);
+  font-weight: 600;
+  color: #1c1815;
   margin: 0 0 16px 0;
-  letter-spacing: -0.5px;
-  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  letter-spacing: -0.015em;
 }
 
 .luxury-blogs-hero p {
-  font-size: clamp(16px, 2vw, 19px);
-  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(15.5px, 1.5vw, 18px);
+  color: #4f463e;
   max-width: 680px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 /* ==========================================================================
@@ -277,6 +293,8 @@
    ========================================================================== */
 
 .featured-article-section {
+  position: relative;
+  z-index: 1;
   max-width: 1300px;
   margin: 0 auto 50px auto;
   padding: 0 20px;
@@ -424,6 +442,8 @@
    ========================================================================== */
 
 .luxury-blogs-grid-section {
+  position: relative;
+  z-index: 1;
   max-width: 1300px;
   margin: 0 auto;
   padding: 0 20px;
@@ -594,6 +614,8 @@
    ========================================================================== */
 
 .blogs-state-container {
+  position: relative;
+  z-index: 1;
   max-width: 600px;
   margin: 60px auto;
   text-align: center;
@@ -654,8 +676,13 @@
    RESPONSIVE OPTIMIZATIONS (TABLET & MOBILE)
    ========================================================================== */
 @media (max-width: 768px) {
+  .luxury-blogs-page {
+    background-attachment: scroll;
+  }
+
   .luxury-blogs-hero {
-    padding: 110px 16px 50px 16px;
+    padding: 110px 16px 64px 16px;
+    background-attachment: scroll;
   }
 
   .luxury-blogs-hero h1 {
@@ -677,7 +704,7 @@
 
 @media (max-width: 480px) {
   .luxury-blogs-hero {
-    padding: 95px 14px 40px 14px;
+    padding: 95px 14px 56px 14px;
   }
 
   .luxury-blogs-hero h1 {
@@ -689,9 +716,14 @@
     gap: 16px;
   }
 
+  .search-icon {
+    left: 14px;
+    font-size: 16px;
+  }
+
   .blog-search-input {
-    font-size: 15px;
-    padding: 12px 42px 12px 42px;
+    font-size: 13.5px;
+    padding: 12px 38px 12px 38px;
   }
 
   .blogs-tags-row {

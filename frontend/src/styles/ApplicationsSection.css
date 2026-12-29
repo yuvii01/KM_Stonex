@@ -1,0 +1,205 @@
+.km-applications-section {
+  position: relative;
+  background-color: #faf7f4;
+  color: #1c1815;
+  padding: clamp(64px, 7.5vw, 108px) clamp(16px, 4vw, 48px);
+  isolation: isolate;
+  -webkit-clip-path: inset(0);
+  clip-path: inset(0);
+}
+
+#featured-collections.km-applications-section::before,
+#application.km-applications-section::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+  transform: translateZ(0);
+}
+
+#featured-collections.km-applications-section {
+  padding-top: clamp(44px, 5vw, 72px);
+  background-color: #faf7f4;
+  border-top: 1px solid #ece4db;
+  border-bottom: 1px solid #ece4db;
+}
+
+#featured-collections.km-applications-section::before {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 252, 249, 0.56) 0%,
+      rgba(255, 252, 249, 0.44) 50%,
+      rgba(250, 247, 244, 0.6) 100%
+    ),
+    url('/granite_images/Alaska White Granite.webp');
+}
+
+#application.km-applications-section {
+  background-color: #faf7f4;
+  border-top: 1px solid #ece4db;
+  border-bottom: 1px solid #ece4db;
+}
+
+#application.km-applications-section::before {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 252, 249, 0.44) 0%,
+      rgba(255, 252, 249, 0.34) 50%,
+      rgba(250, 247, 244, 0.48) 100%
+    ),
+    url('/marble/beige.png');
+}
+
+.km-applications-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.km-applications-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(36px, 5vw, 54px);
+}
+
+.km-applications-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9e4736;
+  margin-bottom: 10px;
+}
+
+.km-applications-title {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #1c1815;
+  margin: 0 0 14px 0;
+}
+
+.km-applications-subtitle {
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: clamp(0.92rem, 1.3vw, 1.02rem);
+  line-height: 1.65;
+  color: #4a423b;
+  margin: 0;
+}
+
+.km-applications-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.km-application-card {
+  background-color: #ffffff;
+  border: 1px solid #e6ddd3;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(24, 18, 14, 0.06);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.km-application-card:hover,
+.km-application-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(158, 71, 54, 0.45);
+  box-shadow: 0 16px 36px rgba(24, 18, 14, 0.12);
+  outline: none;
+}
+
+.km-application-img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #f3efe9;
+}
+
+.km-application-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.km-application-card:hover .km-application-img {
+  transform: scale(1.04);
+}
+
+.km-application-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.km-application-card-title {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-weight: 600;
+  color: #1c1815;
+  margin: 0 0 8px 0;
+  line-height: 1.25;
+}
+
+.km-application-card-desc {
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #5b5249;
+  margin: 0 0 16px 0;
+  flex: 1;
+}
+
+.km-application-link {
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #9e4736;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.km-application-card:hover .km-application-link {
+  gap: 10px;
+  color: #7a3426;
+}
+
+@media (max-width: 1024px) {
+  .km-applications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .km-applications-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .km-application-body {
+    padding: 18px;
+  }
+}

@@ -6,16 +6,6 @@
   box-sizing: border-box;
 }
 
-.text-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin: 0;
-  padding: 0;
-  line-height: 1;
-}
-
 body {
   margin: 0;
   padding: 0;
@@ -87,15 +77,6 @@ p {
   font-weight: 400;
 }
 
-.body-large,
-.text-large {
-  font-family: 'Manrope', sans-serif;
-  font-size: 18px;
-  line-height: 1.8;
-  font-weight: 400;
-}
-
-.small-text,
 small {
   font-family: 'Manrope', sans-serif;
   font-size: 14px;
@@ -103,65 +84,13 @@ small {
   font-weight: 400;
 }
 
-code,
-.counter {
+code {
   font-family: 'Manrope', monospace;
   display: inline-flex;
   border-radius: 4px;
   color: var(--text-h);
-}
-
-code {
   font-size: 15px;
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
-}
-
-.blog-detail-article {
-  padding: 80px 20px;
-}
-
-@media (min-width: 1024px) {
-  .blog-detail-article {
-    padding: 140px 120px;
-  }
-}
-
-.blogs-page-container {
-  padding: 80px 20px;
-}
-
-@media (min-width: 1024px) {
-  .blogs-page-container {
-    padding: 120px 20px;
-  }
-}
-
-.house-tiles-grid {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 768px) {
-  .house-tiles-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .house-tiles-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.house-page-container {
-  padding-top: 100px;
-}
-
-@media (min-width: 1024px) {
-  .house-page-container {
-    padding-top: 120px;
-  }
 }

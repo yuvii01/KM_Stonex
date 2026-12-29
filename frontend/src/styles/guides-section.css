@@ -1,0 +1,260 @@
+/* ================= RECENT GUIDES SECTION (ABOVE FAQ) ================= */
+
+.km-guides-section {
+  background-color: #f4f1ec;
+  background-image: linear-gradient(rgba(255, 253, 250, 0.64), rgba(255, 253, 250, 0.68)), url('/gemstones/fossil/whitepetrifiedwood.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  padding: clamp(64px, 8vw, 96px) 24px;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  color: #1f1916;
+  border-top: 1px solid #ece4db;
+  border-bottom: 1px solid #ece4db;
+}
+
+.km-guides-container {
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.km-guides-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(36px, 5vw, 52px);
+}
+
+.km-guides-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9e4736;
+  margin-bottom: 10px;
+}
+
+.km-guides-heading {
+  font-family: var(--font-heading, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #1a1512;
+  margin: 0 0 16px;
+}
+
+.km-guides-subtitle {
+  font-size: 15px;
+  line-height: 1.72;
+  color: #2f2722;
+  margin: 0;
+}
+
+/* 4-Column Desktop Grid */
+.km-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.km-guide-card {
+  background: #ffffff;
+  border: 1px solid #e7dfd4;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 460px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(17, 13, 10, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.km-guide-card:hover,
+.km-guide-card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 38px rgba(17, 13, 10, 0.12);
+  border-color: rgba(158, 71, 54, 0.35);
+  outline: none;
+}
+
+.km-guide-media {
+  position: relative;
+  width: 100%;
+  height: 60%;
+  flex: 0 0 60%;
+  min-height: 0;
+  background: #eae3da;
+  overflow: visible;
+}
+
+.km-guide-img-clip {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.km-guide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.km-guide-card:hover .km-guide-img {
+  transform: scale(1.04);
+}
+
+.km-guide-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(158, 71, 54, 0.94);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.km-guide-seal {
+  position: absolute;
+  left: 16px;
+  bottom: -16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #e6e6e6;
+  border: 1px solid #dfd6ca;
+  box-shadow: 0 4px 12px rgba(17, 13, 10, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.km-guide-seal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.km-guide-body {
+  flex: 1;
+  min-height: 0;
+  padding: 24px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.km-guide-title {
+  font-family: var(--font-heading, 'Cormorant Garamond', Georgia, serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1c1714;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.km-guide-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9e4736;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.km-guide-card:hover .km-guide-read-more {
+  gap: 10px;
+  color: #7c3527;
+}
+
+.km-guide-footer {
+  padding: 10px 18px;
+  border-top: 1px solid #f1eae0;
+  background: #fdfcfb;
+  flex-shrink: 0;
+}
+
+.km-guide-date {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8c8277;
+}
+
+/* View All Guides CTA */
+.km-guides-cta-wrap {
+  margin-top: clamp(32px, 4vw, 44px);
+  display: flex;
+  justify-content: center;
+}
+
+.km-guides-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: 9999px;
+  background: #9e4736;
+  color: #ffffff;
+  font-family: var(--font-heading, 'Cormorant Garamond', Georgia, serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(158, 71, 54, 0.28);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.km-guides-all-btn:hover {
+  background: #84392a;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(158, 71, 54, 0.36);
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 1080px) {
+  .km-guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .km-guides-section {
+    padding: 52px 16px;
+  }
+
+  .km-guides-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .km-guide-card {
+    height: 440px;
+  }
+}

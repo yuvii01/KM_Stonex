@@ -3,14 +3,29 @@ import { useSearchParams, useNavigate } from 'react-router-dom'; // Required for
 
 import '../../styles/pages.css';
 import SEOHead from '../../components/SEOHead';
-import StonePriceSlider from '../../components/StonePriceSlider';
 import { getBreadcrumbSchema } from '../../utils/seo';
 import { useDemand } from '../../context/DemandContext';
 import ProductLoader from '../../components/ProductLoader';
 import NoProductsFound from '../../components/NoProductsFound';
 import { useDbProducts } from '../../utils/useDbProducts';
+import { useMobileFilterDrawer } from '../../utils/useMobileFilterDrawer';
+import CategorySEOBlock from '../../components/CategorySEOBlock';
 import FadeUp from '../../components/animations/FadeUp';
 import StaggerGroup from '../../components/animations/StaggerGroup';
+import ColorDot from '../../components/ColorDot';
+import { getAvailableColorOptions } from '../../utils/stoneColors';
+
+const SANDSTONE_COLORS = [
+  { name: 'Black', hex: '#000000' },
+  { name: 'Green', hex: '#2e8b57' },
+  { name: 'Brown', hex: '#8b4513' },
+  { name: 'Red', hex: '#b22222' },
+  { name: 'Yellow', hex: '#ffd700' },
+  { name: 'Multicolor', hex: 'linear-gradient(45deg, red, blue, green)' },
+  { name: 'Beige', hex: '#f5f5dc' },
+  { name: 'Grey', hex: '#808080' },
+  { name: 'Pink', hex: '#ffc0cb' }
+];
 
 // 1. Updated Data with Category Column
 const CSV_PRODUCTS = [
@@ -63,8 +78,6 @@ const ALL_PRODUCTS = CSV_PRODUCTS.map((csvItem, index) => {
   else if (csvItem.name.toLowerCase().includes('raj green')) type = 'Raj Green Sandstone';
   else if (csvItem.name.toLowerCase().includes('teak')) type = 'Teakwood Sandstone';
   else if (csvItem.name.toLowerCase().includes('dholpur')) type = 'Dholpur Sandstone';
-  // Pseudo-random price between 50 and 250 based on index
-  const price = 50 + ((index * 17) % 201);
 
   // Assign 2 to 4 touch options
   const numTouches = (index % 3) + 2;
@@ -81,27 +94,17 @@ const ALL_PRODUCTS = CSV_PRODUCTS.map((csvItem, index) => {
     description: existing ? existing.description : DEFAULT_DESCRIPTION,
     features: existing ? existing.features : DEFAULT_FEATURES,
     type,
-    price,
-    minPrice: Math.max(50, price - 40),
-    maxPrice: Math.min(300, price + 40),
     touch,
     thickness: THICKNESS_RANGE
   };
 });
 
-const MIN_PRICE = 50;
-const MAX_PRICE = 100;
-
 export default function Sandstone() {
   const productsList = useDbProducts('Sandstone', ALL_PRODUCTS);
-  const dynamicMaxPrice = useMemo(() => {
-    if (!productsList || productsList.length === 0) return 100;
-    const maxVal = Math.max(...productsList.map(p => Number(p.maxPrice || p.price || 100)));
-    return Math.max(100, Math.ceil(maxVal));
-  }, [productsList]);
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { addDemand, removeDemand, demands } = useDemand();
+  const { isOpen: mobileFiltersOpen, close: closeMobileFilters, toggle: toggleMobileFilters } = useMobileFilterDrawer();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(12);
@@ -121,9 +124,7 @@ export default function Sandstone() {
   const [filters, setFilters] = useState({
     type: [...TYPE_OPTIONS],
     color: [],
-    touch: [],
-    thickness: [],
-    maxPrice: undefined
+    thickness: []
   });
 
   useEffect(() => {
@@ -148,9 +149,6 @@ export default function Sandstone() {
 
   const handleFilterChange = (category, value) => {
     setFilters(prev => {
-      if (category === 'maxPrice') {
-        return { ...prev, maxPrice: value };
-      }
       const current = prev[category] || [];
       if (current.includes(value)) {
         return { ...prev, [category]: current.filter(item => item !== value) };
@@ -160,11 +158,10 @@ export default function Sandstone() {
     });
   };
 
-  // 3. Filtered List Logic
-  const filteredProducts = useMemo(() => {
+  // 3. Filtered List Logic (Type/URL first, then Color)
+  const baseProducts = useMemo(() => {
     return productsList.filter(p => {
       const matchesUrlCategory = categoryFilter === 'All' || (p.category && p.category.toLowerCase() === categoryFilter.toLowerCase());
-      const matchesColor = (filters.color || []).length === 0 || (filters.color || []).includes(p.category);
       const isAllType = (filters.type || []).length === TYPE_OPTIONS.length;
       const matchesType = isAllType
         ? true
@@ -180,14 +177,30 @@ export default function Sandstone() {
         if (t === 'Dholpur Sandstone') return pName.includes('dholpur') || p.type === 'Dholpur Sandstone';
         return p.type === t;
       });
-      const matchesTouch = (filters.touch || []).length === 0 || (filters.touch || []).some(t => p.touch && p.touch.includes(t));
-      const selectedPrice = filters.maxPrice !== undefined ? filters.maxPrice : (dynamicMaxPrice || 100);
-      const productStartingPrice = Number(p.startingPrice || p.minPrice || p.price || 100);
-      const matchesPrice = productStartingPrice <= selectedPrice;
-
-      return matchesUrlCategory && matchesColor && matchesType && matchesTouch && matchesPrice;
+      return matchesUrlCategory && matchesType;
     });
-  }, [categoryFilter, filters, productsList, dynamicMaxPrice]);
+  }, [categoryFilter, filters.type, productsList]);
+
+  const availableColors = useMemo(
+    () => getAvailableColorOptions(baseProducts, SANDSTONE_COLORS, p => p.category),
+    [baseProducts]
+  );
+
+  useEffect(() => {
+    if (productsList.loading) return;
+    setFilters(prev => {
+      if (!prev.color || prev.color.length === 0) return prev;
+      const validNames = new Set(availableColors.map(c => c.name.toLowerCase()));
+      const nextColors = prev.color.filter(c => validNames.has(c.toLowerCase()));
+      return nextColors.length === prev.color.length ? prev : { ...prev, color: nextColors };
+    });
+  }, [availableColors, productsList.loading]);
+
+  const filteredProducts = useMemo(() => {
+    if ((filters.color || []).length === 0) return baseProducts;
+    const selectedColors = filters.color.map(c => c.toLowerCase());
+    return baseProducts.filter(p => selectedColors.includes(String(p.category || '').toLowerCase()));
+  }, [baseProducts, filters.color]);
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -203,13 +216,24 @@ export default function Sandstone() {
 
   const [selectedProduct, setSelectedProduct] = useState(filteredProducts[0] || ALL_PRODUCTS[0]);
 
-  // Sync selected product when filter changes and reset page to 1
+  // Sync selected product when filtered list changes
   useEffect(() => {
     if (filteredProducts.length > 0) {
       setSelectedProduct(filteredProducts[0]);
-      setCurrentPage(1);
     }
   }, [filteredProducts]);
+
+  // Reset to page 1 only when active filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [categoryFilter, filters]);
+
+  // Clamp current page if totalPages shrinks
+  useEffect(() => {
+    if (totalPages > 0 && currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [totalPages, currentPage]);
 
   return (
     <>
@@ -227,7 +251,7 @@ export default function Sandstone() {
               <h1>Our {categoryFilter !== 'All' ? categoryFilter : ''} Sandstone Collection</h1>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <p>Browse our premium selection of {categoryFilter.toLowerCase()} sandstone varieties</p>
+              <p>Weather-resistant {categoryFilter !== 'All' ? `${categoryFilter.toLowerCase()} ` : ''}sandstones from Kishangarh for temple carvings, mandir courtyards, exterior elevation back panels, patios &amp; outdoor tabletops</p>
             </FadeUp>
           </div>
         </section>
@@ -236,11 +260,10 @@ export default function Sandstone() {
           <div className="container category-layout-container">
             {/* Mobile Filter Toggle */}
             <button
+              type="button"
               className="filter-mobile-toggle"
-              onClick={() => {
-                const sidebar = document.querySelector('.filter-sidebar');
-                if (sidebar) sidebar.classList.toggle('open');
-              }}
+              aria-expanded={mobileFiltersOpen}
+              onClick={toggleMobileFilters}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="4" y1="21" x2="4" y2="14"></line>
@@ -256,18 +279,25 @@ export default function Sandstone() {
               View Filters
             </button>
 
+            {mobileFiltersOpen && (
+              <div
+                className="km-filter-backdrop"
+                onClick={closeMobileFilters}
+                aria-hidden="true"
+              />
+            )}
+
             {/* Sidebar Filters */}
-            <aside className="filter-sidebar">
+            <aside className={`filter-sidebar ${mobileFiltersOpen ? 'open' : ''}`}>
               <div className="sidebar-mobile-header">
                 <h3>Filters</h3>
                 <button
+                  type="button"
                   className="close-sidebar-btn"
-                  onClick={() => {
-                    const sidebar = document.querySelector('.filter-sidebar');
-                    if (sidebar) sidebar.classList.remove('open');
-                  }}
+                  aria-label="Close filters"
+                  onClick={closeMobileFilters}
                 >
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
@@ -305,62 +335,37 @@ export default function Sandstone() {
                 </div>
               </div>
 
-              <div className="filter-section">
-                <StonePriceSlider
-                  minPrice={MIN_PRICE}
-                  maxPrice={dynamicMaxPrice}
-                  currentMaxPrice={filters.maxPrice}
-                  onChange={(val) => handleFilterChange('maxPrice', val)}
-                />
-              </div>
-
-              <div className="filter-section">
-                <h4>Color</h4>
-                <div className="color-swatches">
-                  {[
-                    { name: 'Black', hex: '#000000' },
-                    { name: 'Green', hex: '#2e8b57' },
-                    { name: 'Brown', hex: '#8b4513' },
-                    { name: 'Red', hex: '#b22222' },
-                    { name: 'Yellow', hex: '#ffd700' },
-                    { name: 'Multicolor', hex: 'linear-gradient(45deg, red, blue, green)' },
-                    { name: 'Beige', hex: '#f5f5dc' },
-                    { name: 'Grey', hex: '#808080' },
-                    { name: 'Pink', hex: '#ffc0cb' }
-                  ].map(c => (
-                    <div
-                      key={c.name}
-                      className={`color-swatch-wrapper ${filters.color.includes(c.name) ? 'active' : ''}`}
-                      onClick={() => handleFilterChange('color', c.name)}
-                    >
-                      <div className="color-swatch" style={{ background: c.hex }}></div>
-                      <span className="color-swatch-label">{c.name}</span>
-                    </div>
-                  ))}
+              {availableColors.length > 0 && (
+                <div className="filter-section">
+                  <h4>Color</h4>
+                  <div className="color-swatches">
+                    {availableColors.map(c => (
+                      <div
+                        key={c.name}
+                        className={`color-swatch-wrapper ${filters.color.includes(c.name) ? 'active' : ''}`}
+                        onClick={() => handleFilterChange('color', c.name)}
+                      >
+                        <div className="color-swatch" style={{ background: c.hex }}></div>
+                        <span className="color-swatch-label">{c.name}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="filter-section">
-                <h4>Touch</h4>
-                <div className="filter-checkbox-group">
-                  {["Polished", "Honed", "Leather", "Flamed", "Lapotra", "Bush Hammered", "Antique", "Sandblasted"].map(tch => (
-                    <label key={tch} className="filter-checkbox-label">
-                      <input
-                        type="checkbox"
-                        checked={filters.touch.includes(tch)}
-                        onChange={() => handleFilterChange('touch', tch)}
-                      />
-                      {tch}
-                    </label>
-                  ))}
-                </div>
-              </div>
+              <button
+                type="button"
+                className="km-mobile-apply-btn"
+                onClick={closeMobileFilters}
+              >
+                Apply &amp; View Stones ({filteredProducts.length})
+              </button>
             </aside>
 
             {/* Products Area */}
             <div style={{ flex: 1 }}>
               {/* Active Filters Display */}
-              {(filters.type.length !== TYPE_OPTIONS.length || filters.color.length > 0 || filters.touch.length > 0 || filters.maxPrice < dynamicMaxPrice || categoryFilter !== 'All') && (
+              {(filters.type.length !== TYPE_OPTIONS.length || filters.color.length > 0 || categoryFilter !== 'All') && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px', alignItems: 'center' }}>
                   <span style={{ fontSize: '14px', color: '#555', marginRight: '8px' }}>Active Filters:</span>
 
@@ -380,28 +385,14 @@ export default function Sandstone() {
 
                   {filters.color.map(c => (
                     <div key={c} style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      Color: {c}
+                      Color: <ColorDot color={c} size={11} /> {c}
                       <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('color', c)}>×</span>
                     </div>
                   ))}
 
-                  {filters.touch.map(tch => (
-                    <div key={tch} style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      {tch}
-                      <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('touch', tch)}>×</span>
-                    </div>
-                  ))}
-
-                  {(filters.maxPrice !== undefined && filters.maxPrice < dynamicMaxPrice) && (
-                    <div style={{ padding: '4px 12px', background: '#f0f0f0', borderRadius: '16px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      Up to ₹{filters.maxPrice}
-                      <span style={{ cursor: 'pointer', fontWeight: 'bold' }} onClick={() => handleFilterChange('maxPrice', dynamicMaxPrice)}>×</span>
-                    </div>
-                  )}
-
                   <button
                     onClick={() => {
-                      setFilters({ type: [...TYPE_OPTIONS], color: [], touch: [], maxPrice: dynamicMaxPrice });
+                      setFilters({ type: [...TYPE_OPTIONS], color: [] });
                       setSearchParams({});
                       navigate(window.location.pathname, { replace: true });
                     }}
@@ -420,7 +411,7 @@ export default function Sandstone() {
                     title="No Sandstone Varieties Found"
                     description="We couldn't find any sandstone varieties matching your selected filters. Try clearing a filter or resetting all selections."
                     onReset={() => {
-                      setFilters({ type: [...TYPE_OPTIONS], color: [], touch: [], maxPrice: dynamicMaxPrice });
+                      setFilters({ type: [...TYPE_OPTIONS], color: [] });
                       setSearchParams({});
                       navigate(window.location.pathname, { replace: true });
                     }}
@@ -445,18 +436,19 @@ export default function Sandstone() {
                           padding: '4px 10px',
                           fontSize: '10px',
                           borderRadius: '4px',
-                          textTransform: 'uppercase'
+                          textTransform: 'uppercase',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px'
                         }}>
-                          {product.category}
+                          <ColorDot color={product.category} size={9} />
+                          <span>{product.category}</span>
                         </div>
                       </div>
                       <div className="product-info">
                         <h3>{product.name}</h3>
-                        <div className="product-price" style={{ fontSize: '14px', fontWeight: '700', color: 'var(--color-primary, #b48e5d)', margin: '4px 0 8px 0' }}>
-                          Starts from ₹{product.startingPrice || product.minPrice || product.price || '100'} / sq. ft.
-                        </div>
                         <p style={{ fontSize: '12px', color: '#666', marginBottom: '8px' }}>
-                          Origin: {product.origin || 'India'} | Thickness: {Array.isArray(product.thickness) && product.thickness.length > 0 ? `${product.thickness[0]}-${product.thickness[product.thickness.length - 1]}` : '18-20'}mm
+                          Origin: {product.origin || 'India'} | Thickness: {Array.isArray(product.thickness) && product.thickness.length > 0 ? `16-${parseInt(product.thickness[product.thickness.length - 1], 10) || 20}` : '16-20'}mm
                         </p>
                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                           <button
@@ -622,7 +614,7 @@ export default function Sandstone() {
                     <div style={{ fontSize: '16px', color: '#555' }}>
                       {/* <p>📞 <strong>Call:</strong> +91-9256901351</p> */}
                       <p>📞 <strong>Call:</strong> +91-1234567890</p>
-                      {/* <p>✉️ <strong>Email:</strong> infostoneo@gmail.com</p> */}
+                      {/* <p>✉️ <strong>Email:</strong> infokmstonex@gmail.com</p> */}
                       <p>✉️ <strong>Email:</strong> demo@example.com</p>
                       {/* <p>💬 <strong>WhatsApp:</strong> +91-9256901351</p> */}
                       <p>💬 <strong>WhatsApp:</strong> +91-1234567890</p>
@@ -706,6 +698,32 @@ export default function Sandstone() {
             </div>
           </div>
         </section>
+
+        <CategorySEOBlock
+          tag="Rajasthan Quarry Direct • Sandstone Specialists"
+          title="Architectural Sandstone for Temples, Facades & Outdoor Living"
+          intro="Naturally anti-slip, cool underfoot in Indian summers, and timeless under monsoon weather — explore Teakwood, Rainbow, Dholpur, and Agra Red sandstones supplied directly from KM Stonex Kishangarh."
+          cards={[
+            {
+              heading: 'Mandir & Temple Architecture',
+              text: 'Fine-grained Dholpur Pink, Bansi Paharpur, and Red sandstone preferred for traditional temple shikhara carvings, mandir pillars, and serene parikrama walkways.',
+              link: '/application/exterior',
+              linkLabel: 'Explore Exterior Uses'
+            },
+            {
+              heading: 'Wall Cladding & Elevation Back Panels',
+              text: 'Honed, sandblasted, and shot-blasted sandstone planks create warm earthy feature back panels for villa facades, compound walls, and double-height foyers.',
+              link: '/category/paving-landscape',
+              linkLabel: 'View Paving & Landscape'
+            },
+            {
+              heading: 'Garden Paving & Outdoor Stone Tabletops',
+              text: 'Calibrated natural-cleft paving slabs and sealed outdoor garden tabletops engineered to stay cooler than concrete around pools and terraces.',
+              link: '/get-quote',
+              linkLabel: 'Get Sandstone Quote'
+            }
+          ]}
+        />
       </div>
     </>
   );

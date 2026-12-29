@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import axios from 'axios';
 import gsap from 'gsap';
@@ -19,7 +19,7 @@ import ScrollToTop from './pages/ScrollToTop';
 // Context
 import { DemandProvider } from './context/DemandContext';
 import BlogPopup from './components/BlogPopup';
-import ExpertAdviceButton from './components/ExpertAdviceButton';
+import FloatingContactDock from './components/FloatingContactDock';
 import ScrollToTopButton from './components/ScrollToTopButton';
 
 // Route-level code splitting (keeps initial homepage bundle lean & fast)
@@ -30,28 +30,36 @@ const Sandstone = lazy(() => import('./pages/categories/Sandstone'));
 const Granite = lazy(() => import('./pages/categories/Granite'));
 const Marble = lazy(() => import('./pages/categories/Marble'));
 const ExoticMarble = lazy(() => import('./pages/categories/ExoticMarble'));
-const Quartz = lazy(() => import('./pages/categories/Quartz'));
-const Onyx = lazy(() => import('./pages/categories/Onyx'));
 const PavingAndLandscape = lazy(() => import('./pages/categories/PavingAndLandscape'));
 const OtherNaturalStones = lazy(() => import('./pages/categories/OtherNaturalStones'));
-const Interior = lazy(() => import('./pages/applications/Interior'));
-const Exterior = lazy(() => import('./pages/applications/Exterior'));
-const TilePage = lazy(() => import('./pages/applications/TilePage'));
+const Applications = lazy(() => import('./pages/applications/Applications'));
+const FlooringPage = lazy(() => import('./pages/applications/FlooringPage'));
+const FeatureWallsPage = lazy(() => import('./pages/applications/FeatureWallsPage'));
+const StaircasesPage = lazy(() => import('./pages/applications/StaircasesPage'));
+const BathroomsVanityPage = lazy(() => import('./pages/applications/BathroomsVanityPage'));
+const KitchensCountertopsPage = lazy(() => import('./pages/applications/KitchensCountertopsPage'));
+const MandirLuxuryInteriorsPage = lazy(() => import('./pages/applications/MandirLuxuryInteriorsPage'));
 const Blogs = lazy(() => import('./pages/Blogs'));
 const BlogDetail = lazy(() => import('./pages/BlogDetail'));
 const ProductDetail = lazy(() => import('./pages/ProductDetail'));
+const Projects = lazy(() => import('./pages/Projects'));
 const RoyalGemStones = lazy(() => import('./pages/RoyalGemStones'));
 const RoyalCollection = lazy(() => import('./pages/RoyalCollection'));
-const HomeDecor = lazy(() => import('./pages/HomeDecor'));
+const Catalogs = lazy(() => import('./pages/Catalogs'));
 
-// Admin Routes (lazy loaded so regular visitors never download admin code)
+// Admin Imports (lazy loaded so regular visitors never download admin code)
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
 const AdminProtectedRoute = lazy(() => import('./components/AdminProtectedRoute'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const AdminBlogs = lazy(() => import('./pages/admin/AdminBlogs'));
 const AdminProducts = lazy(() => import('./pages/admin/AdminProducts'));
 const AdminRoyalGemStones = lazy(() => import('./pages/admin/AdminRoyalGemStones'));
-const AdminHomeDecor = lazy(() => import('./pages/admin/AdminHomeDecor'));
+const AdminEnquiries = lazy(() => import('./pages/admin/AdminEnquiries'));
+
+function LuxuryRedirect({ prefix }) {
+  const { collectionId } = useParams();
+  return <Navigate to={collectionId ? `${prefix}/${collectionId}` : prefix} replace />;
+}
 
 function AppContent() {
   const location = useLocation();
@@ -59,16 +67,21 @@ function AppContent() {
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
-      const headings = document.querySelectorAll('h1, h2, h3');
+      const headings = document.querySelectorAll('main h1, main h2, main h3');
       headings.forEach((heading) => {
-        // Skip headings that are already animated by other components (FadeUp, StaggerGroup, etc.)
+        // Skip headings that are already animated by other components (FadeUp, StaggerGroup, etc.) or inside modals
         if (
           !heading.classList.contains('gsap-heading-animated') &&
           !heading.closest('.fade-up-anim') &&
           !heading.closest('.stagger-group-anim') &&
           !heading.closest('.hero-text-animate') &&
           !heading.classList.contains('hero-text-animate') &&
-          !heading.closest('.product-card')
+          !heading.closest('.product-card') &&
+          !heading.closest('.km-application-card') &&
+          !heading.closest('.pg-card') &&
+          !heading.closest('.km-guide-card') &&
+          !heading.closest('[role="dialog"]') &&
+          !heading.closest('.pg-modal-backdrop')
         ) {
           heading.classList.add('gsap-heading-animated');
           gsap.fromTo(heading,
@@ -81,7 +94,7 @@ function AppContent() {
               scrollTrigger: {
                 trigger: heading,
                 start: 'top 90%',
-                toggleActions: 'play none none reverse'
+                toggleActions: 'play none none none'
               }
             }
           );
@@ -109,27 +122,40 @@ function AppContent() {
           <Route path="/category/exotic-marbles" element={<Navigate to="/category/exotic-marble" replace />} />
           <Route path="/category/sandstone" element={<Sandstone />} />
           <Route path="/category/other-natural-stones" element={<OtherNaturalStones />} />
-          <Route path="/category/quartz" element={<Quartz />} />
-          <Route path="/category/onyx" element={<Onyx />} />
+          <Route path="/category/quartz" element={<Navigate to="/explore-luxury/stone/quartz" replace />} />
+          <Route path="/category/onyx" element={<Navigate to="/explore-luxury/stone/onyx" replace />} />
           <Route path="/category/paving-landscape" element={<PavingAndLandscape />} />
 
-          <Route path="/application/interior" element={<Interior />} />
-          <Route path="/application/exterior" element={<Exterior />} />
-          <Route path="/application/interior/:tileName" element={<TilePage />} />
-          <Route path="/application/exterior/:tileName" element={<TilePage />} />
+          <Route path="/applications" element={<Applications />} />
+          <Route path="/applications/flooring" element={<FlooringPage />} />
+          <Route path="/applications/feature-walls-bookmatch" element={<FeatureWallsPage />} />
+          <Route path="/applications/staircases" element={<StaircasesPage />} />
+          <Route path="/applications/bathrooms-vanity" element={<BathroomsVanityPage />} />
+          <Route path="/applications/kitchens-countertops" element={<KitchensCountertopsPage />} />
+          <Route path="/applications/mandir-luxury-interiors" element={<MandirLuxuryInteriorsPage />} />
+          <Route path="/applications/:appSlug" element={<Applications />} />
+          <Route path="/application/interior" element={<Applications />} />
+          <Route path="/application/exterior" element={<Applications />} />
+          <Route path="/application/interior/:tileName" element={<Applications />} />
+          <Route path="/application/exterior/:tileName" element={<Applications />} />
+          <Route path="/application/:appSlug" element={<Applications />} />
 
           {/* Other Pages */}
           <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/blogs/:id" element={<BlogDetail />} />
           <Route path="/get-quote" element={<GetQuote />} />
           <Route path="/export-catalog" element={<ExportQuoteSheet defaultTab="catalog" />} />
           <Route path="/export-quote" element={<ExportQuoteSheet defaultTab="quote" />} />
-          <Route path="/royal-gem-stones" element={<RoyalGemStones />} />
-          <Route path="/royal-gem-stones/application/:collectionId" element={<RoyalCollection showFilters={true} />} />
-          <Route path="/royal-gem-stones/stone/:collectionId" element={<RoyalCollection showFilters={false} />} />
-          <Route path="/home-decor" element={<HomeDecor />} />
+          <Route path="/catalogs" element={<Catalogs />} />
+          <Route path="/explore-luxury" element={<RoyalGemStones />} />
+          <Route path="/explore-luxury/application/:collectionId" element={<RoyalCollection showFilters={true} />} />
+          <Route path="/explore-luxury/stone/:collectionId" element={<RoyalCollection showFilters={false} />} />
+          <Route path="/royal-gem-stones" element={<Navigate to="/explore-luxury" replace />} />
+          <Route path="/royal-gem-stones/application/:collectionId" element={<LuxuryRedirect prefix="/explore-luxury/application" />} />
+          <Route path="/royal-gem-stones/stone/:collectionId" element={<LuxuryRedirect prefix="/explore-luxury/stone" />} />
 
           {/* Admin Routes */}
           <Route path="/admin/login" element={<AdminLogin />} />
@@ -139,8 +165,8 @@ function AppContent() {
               <Route path="dashboard" element={<Navigate to="../blogs" replace />} />
               <Route path="blogs" element={<AdminBlogs />} />
               <Route path="products" element={<AdminProducts />} />
-              <Route path="home-decor" element={<AdminHomeDecor />} />
               <Route path="royal-gem-stones" element={<AdminRoyalGemStones />} />
+              <Route path="enquiries" element={<AdminEnquiries />} />
             </Route>
           </Route>
 
@@ -152,7 +178,7 @@ function AppContent() {
 
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <ScrollToTopButton />}
-      {!isAdminRoute && <ExpertAdviceButton />}
+      {!isAdminRoute && <FloatingContactDock />}
       {!isAdminRoute && <BlogPopup />}
     </div>
   );

@@ -1,0 +1,130 @@
+.km-seo-block {
+  background-color: #faf8f4;
+  color: #1c1d20;
+  padding: 64px 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.km-seo-block.km-seo-dark {
+  background-color: #0e0e10;
+  color: #f4f1ea;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.km-seo-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.km-seo-header {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 40px;
+}
+
+.km-seo-tag {
+  display: inline-block;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a45040;
+  margin-bottom: 10px;
+}
+
+.km-seo-dark .km-seo-tag {
+  color: #d4af37;
+}
+
+.km-seo-title {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 14px;
+  color: inherit;
+}
+
+.km-seo-intro {
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 16px;
+  line-height: 1.75;
+  color: #555a64;
+  margin: 0;
+}
+
+.km-seo-dark .km-seo-intro {
+  color: #c9c3b8;
+}
+
+.km-seo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.km-seo-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.km-seo-dark .km-seo-card {
+  background: #17171a;
+  border-color: rgba(212, 175, 55, 0.22);
+}
+
+.km-seo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+}
+
+.km-seo-card h3 {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: #141518;
+}
+
+.km-seo-dark .km-seo-card h3 {
+  color: #f7e6b7;
+}
+
+.km-seo-card p {
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #555a64;
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.km-seo-dark .km-seo-card p {
+  color: #c2bcb2;
+}
+
+.km-seo-link {
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #a45040;
+  text-decoration: none;
+  letter-spacing: 0.4px;
+}
+
+.km-seo-dark .km-seo-link {
+  color: #d4af37;
+}
+
+.km-seo-link:hover {
+  text-decoration: underline;
+}

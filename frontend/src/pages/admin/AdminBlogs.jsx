@@ -5,7 +5,7 @@ import { CSV_PRODUCTS } from '../../utils/constants';
 import './Admin.css';
 
 // Helper to resolve product name, image, and canonical URL from any link string
-export const resolveProductPreview = (url) => {
+const resolveProductPreview = (url) => {
     if (!url || !url.trim()) return null;
     const cleanStr = url.trim();
     let param = cleanStr;
@@ -44,7 +44,7 @@ export default function AdminBlogs() {
         category: 'Architectural Journal',
         readTime: '5 Min Read',
         date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-        author: 'Stoneo Editorial',
+        author: 'KM Stonex Editorial',
         excerpt: '',
         content: '',
         image: '',

@@ -9,7 +9,10 @@ export const useDemand = () => {
 export const DemandProvider = ({ children }) => {
   const [demands, setDemands] = useState(() => {
     try {
-      const stored = localStorage.getItem('stoneo_demands');
+      const stored = localStorage.getItem('kmstonex_demands') || localStorage.getItem('stoneo_demands');
+      if (localStorage.getItem('stoneo_demands')) {
+        localStorage.removeItem('stoneo_demands');
+      }
       return stored ? JSON.parse(stored) : [];
     } catch (error) {
       console.error("Failed to parse demands from local storage", error);
@@ -19,9 +22,9 @@ export const DemandProvider = ({ children }) => {
 
   useEffect(() => {
     if (demands.length === 0) {
-      localStorage.removeItem('stoneo_demands');
+      localStorage.removeItem('kmstonex_demands');
     } else {
-      localStorage.setItem('stoneo_demands', JSON.stringify(demands));
+      localStorage.setItem('kmstonex_demands', JSON.stringify(demands));
     }
   }, [demands]);
 
