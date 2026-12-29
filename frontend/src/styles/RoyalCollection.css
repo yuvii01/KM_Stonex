@@ -568,3 +568,253 @@
   bottom: auto;
   z-index: 6;
 }
+
+.royal-rank-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 6;
+  background: linear-gradient(135deg, #d4af37, #9a6d20);
+  color: #111;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* Dark-luxury Exotic Marble filter toolbar matching Explore Luxury theme */
+.royal-exotic-toolbar {
+  max-width: 1420px;
+  margin: 0 auto 30px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.royal-exotic-toolbar-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.royal-search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+}
+
+.royal-search-icon {
+  position: absolute;
+  left: 16px;
+  color: rgba(212, 175, 55, 0.78);
+  pointer-events: none;
+}
+
+.royal-exotic-search {
+  width: 100%;
+  padding: 11px 38px 11px 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: #111;
+  color: #fff;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.royal-exotic-search:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+}
+
+.royal-search-clear {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.royal-search-clear:hover {
+  color: #d4af37;
+}
+
+.royal-exotic-search::placeholder {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.royal-exotic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.royal-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6dfd5;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.royal-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+.royal-color-dot.is-dark {
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.45);
+}
+
+.royal-filter-chip.active .royal-color-dot {
+  border-color: rgba(0, 0, 0, 0.38);
+}
+
+.royal-filter-chip.active .royal-color-dot.is-dark {
+  border-color: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+}
+
+.royal-filter-chip:hover {
+  border-color: #d4af37;
+  color: #d4af37;
+}
+
+.royal-filter-chip.active {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #0b0b0b;
+  font-weight: 700;
+}
+
+.royal-filter-chip-gold {
+  border-color: #d4af37;
+  color: #f3dcc2;
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.royal-exotic-count {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Dynamic per-stone backlit bookmatched feature-wall preview (zero static yellow backdrop!) */
+.royal-dynamic-wall {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(circle at 50% 42%, #1d1d21 0%, #070709 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@media (hover: hover) {
+  .collection-item:hover .royal-dynamic-wall {
+    opacity: 1;
+  }
+}
+
+.collection-item.show-room .royal-dynamic-wall {
+  opacity: 1;
+}
+
+.royal-wall-glow {
+  position: absolute;
+  inset: 8%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px) saturate(1.5) brightness(0.9);
+  opacity: 0.6;
+  transform: scale(1.1);
+}
+
+.royal-wall-panel {
+  position: relative;
+  z-index: 2;
+  width: 74%;
+  height: 60%;
+  margin-bottom: 12%;
+  display: flex;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 28px rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.royal-wall-slab {
+  width: 50%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.06) brightness(1.06);
+}
+
+.royal-wall-slab-right {
+  transform: scaleX(-1);
+}
+
+.royal-wall-console {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 12%;
+  height: 11%;
+  z-index: 3;
+  background: linear-gradient(180deg, #27221d 0%, #100e0c 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 2px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.9);
+}
+
+.royal-wall-label {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 220, 194, 0.85);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .royal-exotic-toolbar {
+    padding: 0 20px;
+  }
+  .royal-exotic-count {
+    margin-left: 0;
+  }
+}

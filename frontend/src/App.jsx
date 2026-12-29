@@ -29,7 +29,6 @@ const ExportQuoteSheet = lazy(() => import('./pages/ExportQuoteSheet'));
 const Sandstone = lazy(() => import('./pages/categories/Sandstone'));
 const Granite = lazy(() => import('./pages/categories/Granite'));
 const Marble = lazy(() => import('./pages/categories/Marble'));
-const ExoticMarble = lazy(() => import('./pages/categories/ExoticMarble'));
 const PavingAndLandscape = lazy(() => import('./pages/categories/PavingAndLandscape'));
 const OtherNaturalStones = lazy(() => import('./pages/categories/OtherNaturalStones'));
 const Applications = lazy(() => import('./pages/applications/Applications'));
@@ -118,8 +117,8 @@ function AppContent() {
           {/* Categories */}
           <Route path="/category/granite" element={<Granite />} />
           <Route path="/category/marble" element={<Marble />} />
-          <Route path="/category/exotic-marble" element={<ExoticMarble />} />
-          <Route path="/category/exotic-marbles" element={<Navigate to="/category/exotic-marble" replace />} />
+          <Route path="/category/exotic-marble" element={<Navigate to="/explore-luxury/stone/exotic-marble" replace />} />
+          <Route path="/category/exotic-marbles" element={<Navigate to="/explore-luxury/stone/exotic-marble" replace />} />
           <Route path="/category/sandstone" element={<Sandstone />} />
           <Route path="/category/other-natural-stones" element={<OtherNaturalStones />} />
           <Route path="/category/quartz" element={<Navigate to="/explore-luxury/stone/quartz" replace />} />
@@ -151,7 +150,6 @@ function AppContent() {
           <Route path="/export-quote" element={<ExportQuoteSheet defaultTab="quote" />} />
           <Route path="/catalogs" element={<Catalogs />} />
           <Route path="/explore-luxury" element={<RoyalGemStones />} />
-          <Route path="/explore-luxury/stone/exotic-marble" element={<ExoticMarble />} />
           <Route path="/explore-luxury/application/:collectionId" element={<RoyalCollection showFilters={true} />} />
           <Route path="/explore-luxury/stone/:collectionId" element={<RoyalCollection showFilters={false} />} />
           <Route path="/royal-gem-stones" element={<Navigate to="/explore-luxury" replace />} />

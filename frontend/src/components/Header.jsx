@@ -573,7 +573,7 @@ export default function Header() {
               className={`nav-link ${isExoticMarbleActive ? 'is-active' : ''}`}
               onClick={closeMenus}
             >
-              Exotic Marbles
+              Exotic Stones
             </Link>
 
             <Link

@@ -64,7 +64,7 @@ const formatThicknessRange = (raw) => {
 const getCategoryRoute = (category) => {
     const key = String(category || '').toLowerCase();
     if (key.includes('granite')) return '/category/granite';
-    if (key.includes('exotic')) return '/category/exotic-marble';
+    if (key.includes('exotic')) return '/explore-luxury/stone/exotic-marble';
     if (key.includes('marble')) return '/category/marble';
     if (key.includes('sandstone')) return '/category/sandstone';
     if (key.includes('quartz')) return '/explore-luxury/stone/quartz';

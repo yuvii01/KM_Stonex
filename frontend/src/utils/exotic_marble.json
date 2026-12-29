@@ -11,11 +11,11 @@
     "category": "Exotic Marble",
     "stoneCategory": "Exotic Marble",
     "material": "Exotic Marble",
-    "color": "Pink",
-    "colorCategory": "Pink",
+    "color": "White",
+    "colorCategory": "White",
     "colorFamilies": [
       "White",
-      "Red & Pink"
+      "Pink"
     ],
     "rawFamilies": [
       "white",
@@ -271,7 +271,8 @@
     "color": "White",
     "colorCategory": "White",
     "colorFamilies": [
-      "White"
+      "White",
+      "Beige"
     ],
     "rawFamilies": [
       "white"
@@ -354,7 +355,8 @@
     "color": "White",
     "colorCategory": "White",
     "colorFamilies": [
-      "White"
+      "White",
+      "Gold"
     ],
     "rawFamilies": [
       "white"
@@ -437,7 +439,8 @@
     "color": "White",
     "colorCategory": "White",
     "colorFamilies": [
-      "White"
+      "White",
+      "Pink"
     ],
     "rawFamilies": [
       "white"
@@ -602,10 +605,11 @@
     "category": "Exotic Marble",
     "stoneCategory": "Exotic Marble",
     "material": "Exotic Marble",
-    "color": "Beige",
-    "colorCategory": "Beige",
+    "color": "Gold",
+    "colorCategory": "Gold",
     "colorFamilies": [
-      "Cream & Gold"
+      "Gold",
+      "Beige"
     ],
     "rawFamilies": [
       "cream"
@@ -685,11 +689,11 @@
     "category": "Exotic Marble",
     "stoneCategory": "Exotic Marble",
     "material": "Exotic Marble",
-    "color": "Red",
-    "colorCategory": "Red",
+    "color": "Pink",
+    "colorCategory": "Pink",
     "colorFamilies": [
-      "Cream & Gold",
-      "Red & Pink"
+      "Pink",
+      "Beige"
     ],
     "rawFamilies": [
       "cream",
@@ -770,11 +774,11 @@
     "category": "Exotic Marble",
     "stoneCategory": "Exotic Marble",
     "material": "Exotic Marble",
-    "color": "Brown",
-    "colorCategory": "Brown",
+    "color": "Beige",
+    "colorCategory": "Beige",
     "colorFamilies": [
-      "Cream & Gold",
-      "Dark"
+      "Beige",
+      "Brown"
     ],
     "rawFamilies": [
       "cream",
@@ -855,10 +859,11 @@
     "category": "Exotic Marble",
     "stoneCategory": "Exotic Marble",
     "material": "Exotic Marble",
-    "color": "Green",
-    "colorCategory": "Green",
+    "color": "Gold",
+    "colorCategory": "Gold",
     "colorFamilies": [
-      "Cream & Gold"
+      "Gold",
+      "Beige"
     ],
     "rawFamilies": [
       "cream"
@@ -938,10 +943,11 @@
     "category": "Exotic Marble",
     "stoneCategory": "Exotic Marble",
     "material": "Onyx",
-    "color": "Beige",
-    "colorCategory": "Beige",
+    "color": "Gold",
+    "colorCategory": "Gold",
     "colorFamilies": [
-      "Cream & Gold"
+      "Gold",
+      "Yellow"
     ],
     "rawFamilies": [
       "cream"
@@ -1021,11 +1027,12 @@
     "category": "Exotic Marble",
     "stoneCategory": "Exotic Marble",
     "material": "Onyx",
-    "color": "Green",
-    "colorCategory": "Green",
+    "color": "Beige",
+    "colorCategory": "Beige",
     "colorFamilies": [
-      "Cream & Gold",
-      "Green"
+      "Beige",
+      "White",
+      "Gold"
     ],
     "rawFamilies": [
       "cream",
@@ -1106,11 +1113,11 @@
     "category": "Exotic Marble",
     "stoneCategory": "Exotic Marble",
     "material": "Quartzite / Exotic",
-    "color": "Beige",
-    "colorCategory": "Beige",
+    "color": "Gold",
+    "colorCategory": "Gold",
     "colorFamilies": [
-      "Cream & Gold",
-      "Dark"
+      "Gold",
+      "Beige"
     ],
     "rawFamilies": [
       "cream",
@@ -1191,10 +1198,11 @@
     "category": "Exotic Marble",
     "stoneCategory": "Exotic Marble",
     "material": "Exotic Marble",
-    "color": "Beige",
-    "colorCategory": "Beige",
+    "color": "Yellow",
+    "colorCategory": "Yellow",
     "colorFamilies": [
-      "Cream & Gold"
+      "Yellow",
+      "Gold"
     ],
     "rawFamilies": [
       "cream"
@@ -1277,8 +1285,9 @@
     "color": "Blue",
     "colorCategory": "Blue",
     "colorFamilies": [
-      "Cream & Gold",
-      "Blue"
+      "Blue",
+      "Beige",
+      "White"
     ],
     "rawFamilies": [
       "cream",
@@ -1362,8 +1371,8 @@
     "color": "Red",
     "colorCategory": "Red",
     "colorFamilies": [
-      "Red & Pink",
-      "Cream & Gold"
+      "Red",
+      "Beige"
     ],
     "rawFamilies": [
       "red",
@@ -1447,7 +1456,8 @@
     "color": "Red",
     "colorCategory": "Red",
     "colorFamilies": [
-      "Red & Pink"
+      "Red",
+      "Pink"
     ],
     "rawFamilies": [
       "red"
@@ -1530,7 +1540,8 @@
     "color": "Red",
     "colorCategory": "Red",
     "colorFamilies": [
-      "Red & Pink"
+      "Red",
+      "White"
     ],
     "rawFamilies": [
       "red"
@@ -1613,8 +1624,9 @@
     "color": "Red",
     "colorCategory": "Red",
     "colorFamilies": [
-      "Red & Pink",
-      "White"
+      "Red",
+      "White",
+      "Beige"
     ],
     "rawFamilies": [
       "red",
@@ -1698,7 +1710,7 @@
     "color": "Red",
     "colorCategory": "Red",
     "colorFamilies": [
-      "Red & Pink",
+      "Red",
       "White"
     ],
     "rawFamilies": [
@@ -1783,8 +1795,8 @@
     "color": "Blue",
     "colorCategory": "Blue",
     "colorFamilies": [
-      "Red & Pink",
-      "Blue"
+      "Blue",
+      "Pink"
     ],
     "rawFamilies": [
       "red",
@@ -1869,7 +1881,8 @@
     "colorCategory": "White",
     "colorFamilies": [
       "White",
-      "Grey"
+      "Grey",
+      "Gold"
     ],
     "rawFamilies": [
       "white",
@@ -2042,7 +2055,8 @@
     "color": "Green",
     "colorCategory": "Green",
     "colorFamilies": [
-      "Green"
+      "Green",
+      "White"
     ],
     "rawFamilies": [
       "green"
@@ -2125,7 +2139,8 @@
     "color": "Green",
     "colorCategory": "Green",
     "colorFamilies": [
-      "Green"
+      "Green",
+      "White"
     ],
     "rawFamilies": [
       "green"
@@ -2297,6 +2312,7 @@
     "colorCategory": "Blue",
     "colorFamilies": [
       "Blue",
+      "Beige",
       "White"
     ],
     "rawFamilies": [
@@ -2381,7 +2397,8 @@
     "color": "Blue",
     "colorCategory": "Blue",
     "colorFamilies": [
-      "Blue"
+      "Blue",
+      "White"
     ],
     "rawFamilies": [
       "blue"
@@ -2465,7 +2482,8 @@
     "colorCategory": "Blue",
     "colorFamilies": [
       "Blue",
-      "Grey"
+      "Grey",
+      "Gold"
     ],
     "rawFamilies": [
       "blue",
@@ -2550,7 +2568,7 @@
     "colorCategory": "Blue",
     "colorFamilies": [
       "Blue",
-      "White"
+      "Grey"
     ],
     "rawFamilies": [
       "blue",
@@ -2634,8 +2652,8 @@
     "color": "Pink",
     "colorCategory": "Pink",
     "colorFamilies": [
-      "Grey",
-      "Red & Pink"
+      "Pink",
+      "Grey"
     ],
     "rawFamilies": [
       "grey",
@@ -2719,7 +2737,8 @@
     "color": "Grey",
     "colorCategory": "Grey",
     "colorFamilies": [
-      "Grey"
+      "Grey",
+      "Gold"
     ],
     "rawFamilies": [
       "grey"
@@ -2802,7 +2821,8 @@
     "color": "Grey",
     "colorCategory": "Grey",
     "colorFamilies": [
-      "Grey"
+      "Grey",
+      "Black"
     ],
     "rawFamilies": [
       "grey"
@@ -2885,9 +2905,9 @@
     "color": "White",
     "colorCategory": "White",
     "colorFamilies": [
-      "Grey",
       "White",
-      "Dark"
+      "Black",
+      "Grey"
     ],
     "rawFamilies": [
       "grey",
@@ -2972,7 +2992,8 @@
     "color": "Grey",
     "colorCategory": "Grey",
     "colorFamilies": [
-      "Grey"
+      "Grey",
+      "Gold"
     ],
     "rawFamilies": [
       "grey"
@@ -3055,7 +3076,8 @@
     "color": "Grey",
     "colorCategory": "Grey",
     "colorFamilies": [
-      "Grey"
+      "Grey",
+      "Gold"
     ],
     "rawFamilies": [
       "grey"
@@ -3138,9 +3160,9 @@
     "color": "Blue",
     "colorCategory": "Blue",
     "colorFamilies": [
-      "Grey",
       "Blue",
-      "Dark"
+      "Grey",
+      "Gold"
     ],
     "rawFamilies": [
       "grey",
@@ -3225,8 +3247,9 @@
     "color": "Red",
     "colorCategory": "Red",
     "colorFamilies": [
-      "Dark",
-      "Red & Pink"
+      "Red",
+      "Grey",
+      "Blue"
     ],
     "rawFamilies": [
       "dark",
@@ -3310,7 +3333,8 @@
     "color": "Brown",
     "colorCategory": "Brown",
     "colorFamilies": [
-      "Dark"
+      "Brown",
+      "Grey"
     ],
     "rawFamilies": [
       "dark"
@@ -3393,8 +3417,8 @@
     "color": "Brown",
     "colorCategory": "Brown",
     "colorFamilies": [
-      "Dark",
-      "Cream & Gold"
+      "Brown",
+      "Beige"
     ],
     "rawFamilies": [
       "dark",
@@ -3478,7 +3502,8 @@
     "color": "Brown",
     "colorCategory": "Brown",
     "colorFamilies": [
-      "Dark"
+      "Brown",
+      "White"
     ],
     "rawFamilies": [
       "dark"
@@ -3558,11 +3583,11 @@
     "category": "Exotic Marble",
     "stoneCategory": "Exotic Marble",
     "material": "Exotic Marble",
-    "color": "Black",
-    "colorCategory": "Black",
+    "color": "Gold",
+    "colorCategory": "Gold",
     "colorFamilies": [
-      "Dark",
-      "Cream & Gold"
+      "Gold",
+      "Brown"
     ],
     "rawFamilies": [
       "dark",
@@ -3646,7 +3671,8 @@
     "color": "Black",
     "colorCategory": "Black",
     "colorFamilies": [
-      "Dark"
+      "Black",
+      "Grey"
     ],
     "rawFamilies": [
       "dark"
@@ -3729,8 +3755,9 @@
     "color": "Blue",
     "colorCategory": "Blue",
     "colorFamilies": [
-      "Dark",
-      "Blue"
+      "Blue",
+      "Black",
+      "Gold"
     ],
     "rawFamilies": [
       "dark",
@@ -3814,8 +3841,8 @@
     "color": "Green",
     "colorCategory": "Green",
     "colorFamilies": [
-      "Dark",
-      "Green"
+      "Green",
+      "Black"
     ],
     "rawFamilies": [
       "dark",
@@ -3899,7 +3926,7 @@
     "color": "Black",
     "colorCategory": "Black",
     "colorFamilies": [
-      "Dark"
+      "Black"
     ],
     "rawFamilies": [
       "dark"
