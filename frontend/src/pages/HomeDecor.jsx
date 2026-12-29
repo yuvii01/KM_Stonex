@@ -94,7 +94,7 @@ export default function HomeDecor() {
     <>
       <SEOHead
         pageKey="home-decor"
-        title="Premium Home Decor | Stoneo India"
+        title="Premium Home Decor | KM Stonex"
         description="Discover the best natural stone home decor. Transform your space with warmth, elegance, and friendly aesthetics using our premium marble, granite, and sandstone."
       />
 
@@ -135,7 +135,7 @@ export default function HomeDecor() {
               {decorIdeas.map((idea, index) => (
                 <div key={index} className="gallery-item">
                   <div className="gallery-img-wrapper">
-                    <img src={idea.img} alt={idea.title} loading="lazy" />
+                    <img src={idea.img} alt={idea.title} loading="lazy" decoding="async" />
                   </div>
                   <div className="gallery-item-content">
                     <h4>{idea.title}</h4>
@@ -196,7 +196,7 @@ export default function HomeDecor() {
                         style={{ cursor: 'pointer' }}
                       >
                         <div className="product-image">
-                          <img src={product.image} alt={product.name} />
+                          <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
                         </div>
                         <div className="product-info">
                           <h3>{product.name}</h3>

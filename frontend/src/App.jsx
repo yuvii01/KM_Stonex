@@ -1,3 +1,4 @@
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import axios from 'axios';
@@ -11,44 +12,46 @@ axios.defaults.headers.common['ngrok-skip-browser-warning'] = 'true';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import About from './pages/About';
-
-import GetQuote from './pages/GetQuote';
 import './styles/globals.css';
 import './App.css';
 import ScrollToTop from './pages/ScrollToTop';
-
-import Sandstone from './pages/categories/Sandstone';
-import Granite from './pages/categories/Granite';
-import Marble from './pages/categories/Marble';
-import Quartz from './pages/categories/Quartz';
-import Onyx from './pages/categories/Onyx';
-import PavingAndLandscape from './pages/categories/PavingAndLandscape';
-import OtherNaturalStones from './pages/categories/OtherNaturalStones';
-import Interior from './pages/applications/Interior';
-import Exterior from './pages/applications/Exterior';
-import TilePage from './pages/applications/TilePage';
-import Blogs from './pages/Blogs';
-import BlogDetail from './pages/BlogDetail';
-import ProductDetail from './pages/ProductDetail';
-import RoyalGemStones from './pages/RoyalGemStones';
-import RoyalCollection from './pages/RoyalCollection';
-import HomeDecor from './pages/HomeDecor';
 
 // Context
 import { DemandProvider } from './context/DemandContext';
 import BlogPopup from './components/BlogPopup';
 import ExpertAdviceButton from './components/ExpertAdviceButton';
+import ScrollToTopButton from './components/ScrollToTopButton';
 
-// Admin Imports
-import AdminLogin from './pages/admin/AdminLogin';
-import AdminProtectedRoute from './components/AdminProtectedRoute';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import AdminBlogs from './pages/admin/AdminBlogs';
-import AdminProducts from './pages/admin/AdminProducts';
-import AdminRoyalGemStones from './pages/admin/AdminRoyalGemStones';
-import AdminHomeDecor from './pages/admin/AdminHomeDecor';
-import { useEffect } from 'react';
+// Route-level code splitting (keeps initial homepage bundle lean & fast)
+const About = lazy(() => import('./pages/About'));
+const GetQuote = lazy(() => import('./pages/GetQuote'));
+const ExportQuoteSheet = lazy(() => import('./pages/ExportQuoteSheet'));
+const Sandstone = lazy(() => import('./pages/categories/Sandstone'));
+const Granite = lazy(() => import('./pages/categories/Granite'));
+const Marble = lazy(() => import('./pages/categories/Marble'));
+const ExoticMarble = lazy(() => import('./pages/categories/ExoticMarble'));
+const Quartz = lazy(() => import('./pages/categories/Quartz'));
+const Onyx = lazy(() => import('./pages/categories/Onyx'));
+const PavingAndLandscape = lazy(() => import('./pages/categories/PavingAndLandscape'));
+const OtherNaturalStones = lazy(() => import('./pages/categories/OtherNaturalStones'));
+const Interior = lazy(() => import('./pages/applications/Interior'));
+const Exterior = lazy(() => import('./pages/applications/Exterior'));
+const TilePage = lazy(() => import('./pages/applications/TilePage'));
+const Blogs = lazy(() => import('./pages/Blogs'));
+const BlogDetail = lazy(() => import('./pages/BlogDetail'));
+const ProductDetail = lazy(() => import('./pages/ProductDetail'));
+const RoyalGemStones = lazy(() => import('./pages/RoyalGemStones'));
+const RoyalCollection = lazy(() => import('./pages/RoyalCollection'));
+const HomeDecor = lazy(() => import('./pages/HomeDecor'));
+
+// Admin Routes (lazy loaded so regular visitors never download admin code)
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
+const AdminProtectedRoute = lazy(() => import('./components/AdminProtectedRoute'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const AdminBlogs = lazy(() => import('./pages/admin/AdminBlogs'));
+const AdminProducts = lazy(() => import('./pages/admin/AdminProducts'));
+const AdminRoyalGemStones = lazy(() => import('./pages/admin/AdminRoyalGemStones'));
+const AdminHomeDecor = lazy(() => import('./pages/admin/AdminHomeDecor'));
 
 function AppContent() {
   const location = useLocation();
@@ -95,12 +98,15 @@ function AppContent() {
       {!isAdminRoute && <Header />}
 
       <main className={!isAdminRoute ? "main-content" : ""}>
+        <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
         <Routes>
           <Route path="/" element={<Home />} />
 
           {/* Categories */}
           <Route path="/category/granite" element={<Granite />} />
           <Route path="/category/marble" element={<Marble />} />
+          <Route path="/category/exotic-marble" element={<ExoticMarble />} />
+          <Route path="/category/exotic-marbles" element={<Navigate to="/category/exotic-marble" replace />} />
           <Route path="/category/sandstone" element={<Sandstone />} />
           <Route path="/category/other-natural-stones" element={<OtherNaturalStones />} />
           <Route path="/category/quartz" element={<Quartz />} />
@@ -118,6 +124,8 @@ function AppContent() {
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/blogs/:id" element={<BlogDetail />} />
           <Route path="/get-quote" element={<GetQuote />} />
+          <Route path="/export-catalog" element={<ExportQuoteSheet defaultTab="catalog" />} />
+          <Route path="/export-quote" element={<ExportQuoteSheet defaultTab="quote" />} />
           <Route path="/royal-gem-stones" element={<RoyalGemStones />} />
           <Route path="/royal-gem-stones/application/:collectionId" element={<RoyalCollection showFilters={true} />} />
           <Route path="/royal-gem-stones/stone/:collectionId" element={<RoyalCollection showFilters={false} />} />
@@ -139,9 +147,11 @@ function AppContent() {
           {/* Catch-all route (must be LAST) */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </main>
 
       {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <ScrollToTopButton />}
       {!isAdminRoute && <ExpertAdviceButton />}
       {!isAdminRoute && <BlogPopup />}
     </div>

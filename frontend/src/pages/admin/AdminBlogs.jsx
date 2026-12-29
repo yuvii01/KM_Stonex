@@ -363,7 +363,7 @@ export default function AdminBlogs() {
                                             />
                                             {preview && (
                                                 <div style={{ display: "flex", alignItems: "center", gap: "10px", background: "#fff", padding: "6px 14px", borderRadius: "50px", border: "1px solid #d4af37", boxShadow: "0 2px 8px rgba(0,0,0,0.06)" }}>
-                                                    <img src={preview.image} alt={preview.name} style={{ width: "30px", height: "30px", borderRadius: "50%", objectFit: "cover" }} />
+                                                    <img src={preview.image} alt={preview.name} style={{ width: "30px", height: "30px", borderRadius: "50%", objectFit: "cover" }} loading="lazy" decoding="async" />
                                                     <span style={{ fontSize: "13px", fontWeight: "600", color: "#111" }}>{preview.name}</span>
                                                     <a
                                                         href={preview.url}
@@ -404,7 +404,7 @@ export default function AdminBlogs() {
                             >
                                 {formData.image && formData.image.startsWith('data:image') ? (
                                     <div style={{ position: "relative", display: "inline-block" }}>
-                                        <img src={formData.image} alt="Preview" style={{ maxHeight: "150px", objectFit: "contain", borderRadius: "4px" }} />
+                                        <img src={formData.image} alt="Preview" style={{ maxHeight: "150px", objectFit: "contain", borderRadius: "4px" }} loading="lazy" decoding="async" />
                                         <button
                                             type="button"
                                             onClick={(e) => { e.preventDefault(); setFormData(prev => ({ ...prev, image: '' })); }}
@@ -477,7 +477,7 @@ export default function AdminBlogs() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                     {filteredBlogs.map(blog => (
                         <div key={blog.id} className="admin-blog-card">
-                            <img src={blog.image} alt={blog.title} className="admin-blog-image" />
+                            <img src={blog.image} alt={blog.title} className="admin-blog-image" loading="lazy" decoding="async" />
                             <div className="admin-blog-content">
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
                                     <span style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.05em', textTransform: 'uppercase', background: '#111', color: '#d4af37', padding: '3px 8px', borderRadius: '4px' }}>

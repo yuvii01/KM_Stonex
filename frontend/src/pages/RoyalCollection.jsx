@@ -262,7 +262,7 @@ const RoyalCollection = ({ showFilters = false }) => {
                 ref={el => gridItemsRef.current[index] = el}
               >
                 <div className="item-image-container">
-                  <img src={product.image} alt={product.name} />
+                  <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
                   <div className="item-overlay">
                     <div className="item-details">
                       <h3>{product.name}</h3>
@@ -295,7 +295,7 @@ const RoyalCollection = ({ showFilters = false }) => {
                   { src: knowledgeImages[0] || 'https://placehold.co/600x400/1a1a1a/d4af37?text=Origins', label: 'Imported Slab Specimen' }
                 ]).map((raw, idx) => (
                   <div key={idx} className="raw-material-card">
-                    <img src={raw.src} alt={raw.label || `${categoryName} Raw Material`} />
+                    <img src={raw.src} alt={raw.label || `${categoryName} Raw Material`} loading="lazy" decoding="async" />
                     <div className="raw-material-badge">{raw.label}</div>
                   </div>
                 ))}
@@ -309,7 +309,7 @@ const RoyalCollection = ({ showFilters = false }) => {
               <p>{knowledge.whyUsed}</p>
             </div>
             <div className="knowledge-image">
-              <img src={knowledgeImages[1] || knowledgeImages[0] || 'https://placehold.co/600x400/1a1a1a/d4af37?text=Why+Used'} alt="Architectural Benefits" />
+              <img src={knowledgeImages[1] || knowledgeImages[0] || 'https://placehold.co/600x400/1a1a1a/d4af37?text=Why+Used'} alt="Architectural Benefits" loading="lazy" decoding="async" />
             </div>
           </div>
 
@@ -319,7 +319,7 @@ const RoyalCollection = ({ showFilters = false }) => {
               <p>{knowledge.whereUsed}</p>
             </div>
             <div className="knowledge-image">
-              <img src={knowledgeImages[2] || knowledgeImages[0] || 'https://placehold.co/600x400/1a1a1a/d4af37?text=Where+Used'} alt="Interior Design Applications" />
+              <img src={knowledgeImages[2] || knowledgeImages[0] || 'https://placehold.co/600x400/1a1a1a/d4af37?text=Where+Used'} alt="Interior Design Applications" loading="lazy" decoding="async" />
             </div>
           </div>
         </section>

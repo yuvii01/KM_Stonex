@@ -270,7 +270,7 @@ function GraniteImage({ url, name, color }) {
       </div>
     );
   }
-  return <img src={url} alt={name} onError={() => setErrored(true)} draggable={false} />;
+  return <img src={url} alt={name} onError={() = loading="lazy" decoding="async" > setErrored(true)} draggable={false} />;
 }
 
 

@@ -11,7 +11,7 @@ const TIMELINE_DATA = [
     year: '2008',
     title: 'Quarry Foundations in Kishangarh',
     subtitle: 'Where Our Legacy Began',
-    desc: 'Founded in Kishangarh, Rajasthan—the heart of India’s natural stone industry—Stoneo India started with a singular mission: to source the most enduring and visually striking granite and marble directly from the finest Indian quarries without compromise.',
+    desc: 'Founded in Kishangarh, Rajasthan—the heart of India’s natural stone industry—KM Stonex started with a singular mission: to source the most enduring and visually striking granite and marble directly from the finest Indian quarries without compromise.',
     milestones: [
       'Established direct quarry access in North & South India',
       'Installed first high-precision slab cutting unit',
@@ -35,7 +35,7 @@ const TIMELINE_DATA = [
     year: '2018',
     title: 'Global Export Expansion',
     subtitle: 'Indian Excellence on the World Stage',
-    desc: 'Stoneo India expanded its international footprint, exporting premium Indian granite, marble, and quartz to architects, developers, and luxury distributors across more than 40 countries in Europe, North America, the Middle East, and Oceania.',
+    desc: 'KM Stonex expanded its international footprint, exporting premium Indian granite, marble, and quartz to architects, developers, and luxury distributors across more than 40 countries in Europe, North America, the Middle East, and Oceania.',
     milestones: [
       'ISPM-15 certified fumigated wooden crate packaging',
       'Zero-breakage international maritime transit record',
@@ -59,7 +59,7 @@ const TIMELINE_DATA = [
     year: '2026',
     title: 'The Future of Sustainable Luxury',
     subtitle: 'Crafting the Next Century of Stone',
-    desc: 'Today, Stoneo India leads the industry with eco-conscious processing, 100% water recycling, and a living catalog of over 150 varieties of natural stone. We continue to bridge 4 billion years of geological history with modern architectural perfection.',
+    desc: 'Today, KM Stonex leads the industry with eco-conscious processing, 100% water recycling, and a living catalog of over 150 varieties of natural stone. We continue to bridge 4 billion years of geological history with modern architectural perfection.',
     milestones: [
       '100% closed-loop water recycling across all facilities',
       'Over 60+ export destinations worldwide',
@@ -74,7 +74,7 @@ const PROCESS_STEPS = [
     step: '01',
     title: 'Quarry Extraction & Block Grading',
     subtitle: 'Direct from India’s Prime Quarries',
-    desc: 'Every Stoneo slab begins with meticulous block selection at the quarry face. Our master geologists evaluate raw blocks for structural soundness, mineral density, chromatic consistency, and vein harmony before extraction.',
+    desc: 'Every KM Stonex slab begins with meticulous block selection at the quarry face. Our master geologists evaluate raw blocks for structural soundness, mineral density, chromatic consistency, and vein harmony before extraction.',
     specs: [
       { label: 'Sourcing Method', value: '100% Direct Quarry Selection' },
       { label: 'Block Grading', value: 'Grade-A Prime Monolithic Blocks' },
@@ -156,7 +156,7 @@ export default function About() {
             <FadeUp delay={0.2}>
               <p className="about-hero-subtitle">
                 From the deep quarries of Kishangarh to architectural landmarks in over 60 countries,
-                Stoneo India transforms 4 billion years of geological heritage into surfaces of unrivaled strength and opulence.
+                KM Stonex transforms 4 billion years of geological heritage into surfaces of unrivaled strength and opulence.
               </p>
             </FadeUp>
 
@@ -193,7 +193,7 @@ export default function About() {
               </FadeUp>
               <FadeUp delay={0.2}>
                 <p>
-                Founded in 2008 in Kishangarh, Rajasthan—globally renowned as Asia's largest marble and granite hub—Stoneo India was born out of a passion for authentic natural stone. We recognized early that while India possessed some of the planet's richest stone reserves, architects and developers demanded a supplier who could combine this natural wealth with uncompromising engineering precision.
+                Founded in 2008 in Kishangarh, Rajasthan—globally renowned as Asia's largest marble and granite hub—KM Stonex was born out of a passion for authentic natural stone. We recognized early that while India possessed some of the planet's richest stone reserves, architects and developers demanded a supplier who could combine this natural wealth with uncompromising engineering precision.
               </p>
               <p>
                 By building direct relationships with quarry owners across South and North India, we eliminated middlemen to ensure our clients receive Grade-A prime blocks with transparent provenance, consistent coloration, and unmatched structural density.
@@ -210,10 +210,8 @@ export default function About() {
             <FadeUp delay={0.3}>
               <div className="origin-visual-block">
               <div className="origin-image-container">
-                <img
-                  src="https://alliancegranimarmo.com/wp-content/uploads/2022/06/Infra-Page_Image-2-1-scaled.jpg"
-                  alt="Stoneo India Quarry Heritage & Processing Facility"
-                />
+                <img src="https://alliancegranimarmo.com/wp-content/uploads/2022/06/Infra-Page_Image-2-1-scaled.jpg"
+                  alt="KM Stonex Quarry Heritage & Processing Facility" loading="lazy" decoding="async" />
               </div>
               <div className="origin-badge-float">
                 <div className="badge-year">2008</div>
@@ -229,7 +227,7 @@ export default function About() {
           <div className="timeline-container">
             <div className="about-section-header">
               <span className="about-section-tag">Our Chronology</span>
-              <h2 className="about-section-title light">The Evolution of Stoneo India</h2>
+              <h2 className="about-section-title light">The Evolution of KM Stonex</h2>
               <p className="about-section-desc light">
                 Explore our milestone journey from a regional granite processor in Rajasthan to a premier international exporter of luxury stone surfaces.
               </p>
@@ -259,7 +257,7 @@ export default function About() {
                 </ul>
               </div>
               <div className="timeline-card-img">
-                <img src={currentTimeline.image} alt={`${currentTimeline.year} Stoneo Milestone`} />
+                <img src={currentTimeline.image} alt={`${currentTimeline.year} KM Stonex Milestone`} loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -269,7 +267,7 @@ export default function About() {
         {/* --- THE 4 PILLARS OF LUXURY --- */}
         {/* <section className="about-pillars-section">
           <div className="about-section-header">
-            <span className="about-section-tag">Why Stoneo India</span>
+            <span className="about-section-tag">Why KM Stonex</span>
             <h2 className="about-section-title">The Four Pillars of Stone Distinction</h2>
             <p className="about-section-desc">
               We operate on four foundational commitments that differentiate our stone slabs in the global architectural market.
@@ -365,7 +363,7 @@ export default function About() {
               </div>
 
               <div className="process-display-img">
-                <img src={currentProcess.image} alt={currentProcess.title} />
+                <img src={currentProcess.image} alt={currentProcess.title} loading="lazy" decoding="async" />
               </div>
             </div>
           </div>

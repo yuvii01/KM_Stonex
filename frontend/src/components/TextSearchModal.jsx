@@ -32,22 +32,23 @@ export default function TextSearchModal({ isOpen, onClose, initialQuery, onQuery
   };
 
   // Fuzzy matching logic: simple text match score
-  // We match against product name and category
+  // We match against product name, aliases, and category
   const getMatchScore = (product, searchQuery) => {
     if (!searchQuery) return 0;
     const lowerQuery = searchQuery.toLowerCase();
     const lowerName = product.name.toLowerCase();
+    const aliases = Array.isArray(product.aliases) ? product.aliases.map(a => a.toLowerCase()) : [];
     const lowerCategory = product.category ? product.category.toLowerCase() : (product.material ? product.material.toLowerCase() : '');
     
-    if (lowerName === lowerQuery) return 100;
-    if (lowerName.startsWith(lowerQuery)) return 90;
-    if (lowerName.includes(lowerQuery)) return 75;
+    if (lowerName === lowerQuery || aliases.includes(lowerQuery)) return 100;
+    if (lowerName.startsWith(lowerQuery) || aliases.some(a => a.startsWith(lowerQuery))) return 90;
+    if (lowerName.includes(lowerQuery) || aliases.some(a => a.includes(lowerQuery))) return 75;
     
     // Check if any word in query matches words in name
     const queryWords = lowerQuery.split(' ').filter(w => w.trim().length > 0);
     let matchedWords = 0;
     for (const word of queryWords) {
-      if (lowerName.includes(word) || lowerCategory.includes(word)) {
+      if (lowerName.includes(word) || lowerCategory.includes(word) || aliases.some(a => a.includes(word))) {
         matchedWords++;
       }
     }
@@ -194,7 +195,7 @@ export default function TextSearchModal({ isOpen, onClose, initialQuery, onQuery
                     }}
                   >
                     <div style={{ position: 'relative' }}>
-                      <img src={product.image} alt={product.name} style={{ width: '100%', height: '140px', objectFit: 'cover' }} />
+                      <img src={product.image} alt={product.name} style={{ width: '100%', height: '140px', objectFit: 'cover' }} loading="lazy" decoding="async" />
                       <div style={{
                         position: 'absolute',
                         top: '8px',
@@ -275,7 +276,7 @@ export default function TextSearchModal({ isOpen, onClose, initialQuery, onQuery
                       }}
                     >
                       <div style={{ position: 'relative' }}>
-                        <img src={product.image} alt={product.name} />
+                        <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
                         {isRoyalGem(product) && (
                           <div style={{
                             position: 'absolute',

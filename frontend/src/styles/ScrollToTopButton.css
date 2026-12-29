@@ -1,0 +1,78 @@
+.scroll-top-progress-btn {
+  position: fixed;
+  bottom: 92px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(20, 21, 24, 0.92);
+  color: #f3dcc2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2147483645;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+}
+
+.scroll-top-progress-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.scroll-top-progress-btn:hover {
+  background: #141518;
+  transform: translateY(-2px) scale(1.04);
+  color: #ffffff;
+}
+
+.scroll-top-progress-btn:active {
+  transform: scale(0.96);
+}
+
+.scroll-top-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.scroll-top-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+}
+
+.scroll-top-ring-indicator {
+  fill: none;
+  stroke: #d4af37;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.08s linear;
+}
+
+.scroll-top-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .scroll-top-progress-btn {
+    bottom: 74px;
+    right: 15px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .scroll-top-ring {
+    width: 44px;
+    height: 44px;
+  }
+}

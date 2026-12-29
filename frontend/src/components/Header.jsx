@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import TextSearchModal from './TextSearchModal';
 import VisualSearchModal from './VisualSearchModal';
 import { useDemand } from '../context/DemandContext';
@@ -8,6 +8,7 @@ import '../styles/header.css';
 export default function Header() {
   const { demands } = useDemand();
   const location = useLocation();
+  const navigate = useNavigate();
   const isRoyalPage = location.pathname.includes('/royal-gem-stones');
   const isBlogDetailPage = (location.pathname.startsWith('/blogs/') || location.pathname.startsWith('/blog/')) && location.pathname !== '/blogs';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -156,6 +157,23 @@ export default function Header() {
     });
   };
 
+  const handleProjectsClick = (e) => {
+    e.preventDefault();
+    closeMenus();
+    const scrollToProjects = () => {
+      const el = document.getElementById('project-gallery');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+    if (location.pathname === '/') {
+      scrollToProjects();
+    } else {
+      navigate('/');
+      setTimeout(scrollToProjects, 350);
+    }
+  };
+
   const effectiveScrolled = (isRoyalPage || isBlogDetailPage) ? false : isScrolled;
 
   return (
@@ -181,7 +199,7 @@ export default function Header() {
             <Link to="/" className="logo" onClick={closeMenus}>
               {/* <img
               src={isScrolled ? '/logo2.png' : '/logo_white.png'}
-              alt="STONEO INDIA Logo"
+              alt="KM STONEX Logo"
               className="logo-img"
             /> */}
               {/* <img
@@ -189,62 +207,15 @@ export default function Header() {
               alt="Demo Logo"
               className="logo-img"
             /> */}
-              <span className="text-logo" style={{ color: effectiveScrolled ? '#000' : '#fff' }}>
-                {effectiveScrolled ? (
-                  <>
-                    <img src="/logos/logo_dark_transparent.png" alt="Logo Dark" className="logo-main-img" />
-                    <img src="/logos/detail_dark_transparent.png" alt="Details Dark" className="logo-detail-img" />
-                  </>
-                ) : (
-                  <>
-                    <img src="/logos/logo_light_transparent.png" alt="Logo Light" className="logo-main-img" />
-                    <img src="/logos/detail_light_transparent.png" alt="Details Light" className="logo-detail-img" />
-                  </>
-                )}
+              <span className="text-logo" style={{ color: effectiveScrolled ? '#141518' : '#fff', display: 'flex', flexDirection: 'column', lineHeight: 1.05, textDecoration: 'none' }}>
+                <span style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: '24px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                  KM STONEX
+                </span>
+                <span style={{ fontSize: '9px', letterSpacing: '0.24em', textTransform: 'uppercase', opacity: 0.78, whiteSpace: 'nowrap', marginTop: '2px' }}>
+                  Kishangarh • India
+                </span>
               </span>
             </Link>
-          </div>
-
-          <div className="search-bar-container">
-            <input
-              type="text"
-              className="search-bar-input"
-              placeholder={isListening ? "Listening..." : "Search items"}
-              style={{ outline: 'none', border: 'none', boxShadow: 'none' }}
-              value={searchQuery}
-              onChange={(e) => {
-                const val = e.target.value;
-                setSearchQuery(val);
-                if (val.trim().length > 0) {
-                  setIsTextSearchOpen(true);
-                } else {
-                  setIsTextSearchOpen(false);
-                }
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && searchQuery.trim().length > 0) {
-                  setIsTextSearchOpen(true);
-                }
-              }}
-            />
-            <div
-              className={`mic-icon-container ${isListening ? 'listening' : ''}`}
-              onClick={(e) => { e.stopPropagation(); startVoiceSearch(); }}
-              title="Voice Search"
-              aria-label="Voice Search"
-            >
-              <svg className="mic-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                <line x1="12" y1="19" x2="12" y2="22"></line>
-              </svg>
-            </div>
-            <div className="camera-icon-container" onClick={() => setIsVisualSearchOpen(true)} title="Visual Search" aria-label="Visual Search">
-              <svg className="camera-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                <circle cx="12" cy="13" r="4"></circle>
-              </svg>
-            </div>
           </div>
 
           <button
@@ -262,12 +233,12 @@ export default function Header() {
             />
           </button>
 
-          <nav ref={navRef} className={`nav ${isMenuOpen ? 'active' : ''}`}>
+          <nav ref={navRef} className={`nav ${isMenuOpen ? 'active' : ''}`} aria-label="Main Navigation">
             <div className="search-bar-container mobile-search-bar">
               <input
                 type="text"
                 className="search-bar-input"
-                placeholder={isListening ? "Listening..." : "Search items"}
+                placeholder={isListening ? "Listening..." : "Search stones..."}
                 style={{ outline: 'none', border: 'none', boxShadow: 'none' }}
                 value={searchQuery}
                 onChange={(e) => {
@@ -298,7 +269,7 @@ export default function Header() {
                   <line x1="12" y1="19" x2="12" y2="22"></line>
                 </svg>
               </div>
-              <div className="camera-icon-container" onClick={(e) => { e.preventDefault(); setIsVisualSearchOpen(true); closeMenus(); }}>
+              <div className="camera-icon-container" onClick={(e) => { e.preventDefault(); setIsVisualSearchOpen(true); closeMenus(); }} title="Visual Search" aria-label="Visual Search">
                 <svg className="camera-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
                   <circle cx="12" cy="13" r="4"></circle>
@@ -306,22 +277,98 @@ export default function Header() {
               </div>
             </div>
 
-            <Link
-              to="/"
-              className="nav-link"
-              onClick={() => {
-                closeMenus();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+            {/* 1. Collections */}
+            <div
+              className="nav-item dropdown"
+              onMouseEnter={() => window.innerWidth > 768 && setIsProductsOpen(true)}
+              onMouseLeave={() => window.innerWidth > 768 && setIsProductsOpen(false)}
             >
-              Home
-            </Link>
+              <span
+                className={`nav-link dropdown-toggle ${isProductsOpen ? 'active' : ''}`}
+                onClick={toggleProducts}
+                role="button"
+                aria-expanded={isProductsOpen}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleProducts();
+                  }
+                }}
+              >
+                <span>Collections</span>
+                <svg
+                  className={`dropdown-chevron ${isProductsOpen ? 'open' : ''}`}
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
 
-            <Link to="/about" className="nav-link" onClick={closeMenus}>
-              About Us
-            </Link>
+              <div className={`dropdown-menu mega-menu products-mega-menu ${isProductsOpen ? 'show' : ''}`}>
+                {/* Column 1: Natural Surfaces */}
+                <div className="mega-menu-column">
+                  <h3 className="mega-menu-heading" style={{ display: 'block' }}>Natural Surfaces</h3>
 
+                  <Link to="/category/granite" onClick={closeMenus} className="mega-menu-subheading-link">Granite &rsaquo;</Link>
+                  <Link to="/category/granite?type=south" onClick={closeMenus}>South India Granites</Link>
+                  <Link to="/category/granite?type=alaska" onClick={closeMenus}>Alaska Granite</Link>
 
+                  <Link to="/category/marble" onClick={closeMenus} className="mega-menu-subheading-link">Marble &rsaquo;</Link>
+                  <Link to="/category/exotic-marble" onClick={closeMenus}>Exotic Marble Collection</Link>
+                  <Link to="/category/marble?type=imported" onClick={closeMenus}>Imported Marble</Link>
+                  <Link to="/category/marble?type=indian" onClick={closeMenus}>Indian Marble</Link>
+                  <Link to="/category/marble?type=statuario" onClick={closeMenus}>Statuario</Link>
+
+                  <Link to="/category/onyx" onClick={closeMenus} className="mega-menu-subheading-link">Onyx &rsaquo;</Link>
+                  <Link to="/category/onyx?type=white" onClick={closeMenus}>White Onyx</Link>
+                </div>
+
+                {/* Column 2: Natural (Cont.) & Engineered Surfaces */}
+                <div className="mega-menu-column">
+                  <Link to="/category/sandstone" onClick={closeMenus} className="mega-menu-subheading-link">Sandstone &rsaquo;</Link>
+                  <Link to="/category/sandstone?type=kandla_grey" onClick={closeMenus}>Kandla Grey</Link>
+
+                  <Link to="/category/other-natural-stones" onClick={closeMenus} className="mega-menu-subheading-link">Other Natural Stones &rsaquo;</Link>
+                  <Link to="/category/other-natural-stones?type=quartzite" onClick={closeMenus}>Quartzite</Link>
+                  <Link to="/category/other-natural-stones?type=limestone" onClick={closeMenus}>Limestone</Link>
+                  <Link to="/category/other-natural-stones?type=slate_stone" onClick={closeMenus}>Slate Stone</Link>
+                  <Link to="/category/other-natural-stones?type=basalt" onClick={closeMenus}>Basalt</Link>
+
+                  <h3 className="mega-menu-heading" style={{ display: 'block', marginTop: '16px' }}>Engineered Surfaces</h3>
+
+                  <Link to="/category/quartz" onClick={closeMenus} className="mega-menu-subheading-link">Quartz &rsaquo;</Link>
+                  <Link to="/category/quartz?type=calacatta" onClick={closeMenus}>Calacatta Quartz</Link>
+                </div>
+
+                {/* Column 3: Paving & Landscape */}
+                <div className="mega-menu-column">
+                  <h3 className="mega-menu-heading" style={{ display: 'block' }}>Paving & Landscape</h3>
+
+                  <Link to="/category/paving-landscape?type=cobbles" onClick={closeMenus} className="mega-menu-subheading-link">Cobbles &rsaquo;</Link>
+                  <Link to="/category/paving-landscape?type=cobbles-granite" onClick={closeMenus}>Granite Cobbles</Link>
+                  <Link to="/category/paving-landscape?type=cobbles-sandstone" onClick={closeMenus}>Sandstone Cobbles</Link>
+
+                  <Link to="/category/paving-landscape?type=pavers" onClick={closeMenus} className="mega-menu-subheading-link">Bricks and Pavers &rsaquo;</Link>
+                  <Link to="/category/paving-landscape?type=pavers-sandstone" onClick={closeMenus}>Sandstone</Link>
+                  <Link to="/category/paving-landscape?type=pavers-granite" onClick={closeMenus}>Granite</Link>
+                  <Link to="/category/paving-landscape?type=pavers-marble" onClick={closeMenus}>Marble</Link>
+
+                  <Link to="/category/paving-landscape?type=stones" onClick={closeMenus} className="mega-menu-subheading-link">Stones & Others &rsaquo;</Link>
+                  <Link to="/category/paving-landscape?type=stones-pebbles" onClick={closeMenus}>Landscaping Pebbles</Link>
+                </div>
+              </div>
+            </div>
+
+            {/* 2. Applications */}
             <div
               className="nav-item dropdown"
               onMouseEnter={() => window.innerWidth > 768 && setIsApplicationsOpen(true)}
@@ -362,13 +409,11 @@ export default function Header() {
                   <h3 className="mega-menu-heading">
                     <Link to="/application/interior" onClick={closeMenus} style={{ textDecoration: 'none', color: 'inherit' }}>Interior &rsaquo;</Link>
                   </h3>
-
                   <Link to="/application/interior?type=interior-flooring" onClick={closeMenus}>Interior Flooring</Link>
                   <Link to="/application/interior?type=wall-cladding" onClick={closeMenus}>Wall Cladding</Link>
                   <Link to="/application/interior?type=kitchen-countertops" onClick={closeMenus}>Kitchen Countertops</Link>
                   <Link to="/application/interior?type=bathroom-vanity" onClick={closeMenus}>Bathroom & Vanity</Link>
                   <Link to="/application/interior?type=staircase" onClick={closeMenus}>Staircase</Link>
-                  {/* <Link to="/application/interior?type=pooja-room-temples" onClick={closeMenus}>Pooja Room & Temples</Link> */}
                   <Link to="/application/interior?type=table-tops-furniture" onClick={closeMenus}>Tabletops & Furniture</Link>
                   <Link to="/home-decor" onClick={closeMenus}>Home Decor</Link>
                 </div>
@@ -379,7 +424,6 @@ export default function Header() {
                   </h3>
                   <Link to="/application/exterior?type=outdoor-flooring" onClick={closeMenus}>Outdoor Flooring & Paving</Link>
                   <Link to="/application/exterior?type=elevation-cladding" onClick={closeMenus}>Elevation Cladding</Link>
-
                   <Link to="/application/exterior?type=garden-landscaping" onClick={closeMenus}>Garden & Landscaping</Link>
                   <Link to="/application/exterior?type=driveways-pathways" onClick={closeMenus}>Driveways & Pathways</Link>
                   <Link to="/application/exterior?type=swimming-pool" onClick={closeMenus}>Swimming Pool Areas</Link>
@@ -387,125 +431,56 @@ export default function Header() {
               </div>
             </div>
 
-            <div
-              className="nav-item dropdown"
-              onMouseEnter={() => window.innerWidth > 768 && setIsProductsOpen(true)}
-              onMouseLeave={() => window.innerWidth > 768 && setIsProductsOpen(false)}
-            >
-              <span
-                className={`nav-link dropdown-toggle ${isProductsOpen ? 'active' : ''}`}
-                onClick={toggleProducts}
-                role="button"
-                aria-expanded={isProductsOpen}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    toggleProducts();
-                  }
-                }}
-              >
-                <span>Products</span>
-                <svg
-                  className={`dropdown-chevron ${isProductsOpen ? 'open' : ''}`}
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </span>
+            {/* 3. Exotic Marbles */}
+            <Link to="/category/exotic-marble" className="nav-link" onClick={closeMenus}>
+              Exotic Marbles
+            </Link>
 
-              <div className={`dropdown-menu mega-menu products-mega-menu ${isProductsOpen ? 'show' : ''}`}>
+            {/* 4. Projects */}
+            <Link to="/#project-gallery" className="nav-link" onClick={handleProjectsClick}>
+              Projects
+            </Link>
 
-                {/* Column 1: Natural Surfaces */}
-                <div className="mega-menu-column">
-                  <h3 className="mega-menu-heading" style={{ display: 'block' }}>Natural Surfaces</h3>
-
-                  <Link to="/category/granite" onClick={closeMenus} className="mega-menu-subheading-link">Granite &rsaquo;</Link>
-                  <Link to="/category/granite?type=south" onClick={closeMenus}>South India Granites</Link>
-                  <Link to="/category/granite?type=alaska" onClick={closeMenus}>Alaska Granite</Link>
-
-                  <Link to="/category/marble" onClick={closeMenus} className="mega-menu-subheading-link">Marble &rsaquo;</Link>
-                  <Link to="/category/marble?type=imported" onClick={closeMenus}>Imported Marble</Link>
-                  <Link to="/category/marble?type=indian" onClick={closeMenus}>Indian Marble</Link>
-                  <Link to="/category/marble?type=statuario" onClick={closeMenus}>Statuario</Link>
-
-                  <Link to="/category/onyx" onClick={closeMenus} className="mega-menu-subheading-link">Onyx &rsaquo;</Link>
-                  <Link to="/category/onyx?type=white" onClick={closeMenus}>White Onyx</Link>
-                </div>
-
-                {/* Column 2: Natural (Cont.) & Engineered Surfaces */}
-                <div className="mega-menu-column">
-                  {/* <h3 className="mega-menu-heading" style={{ display: 'block' }}>Natural Surfaces (Cont.)</h3> */}
-
-                  <Link to="/category/sandstone" onClick={closeMenus} className="mega-menu-subheading-link">Sandstone &rsaquo;</Link>
-                  <Link to="/category/sandstone?type=kandla_grey" onClick={closeMenus}>Kandla Grey</Link>
-
-                  <Link to="/category/other-natural-stones" onClick={closeMenus} className="mega-menu-subheading-link">Other Natural Stones &rsaquo;</Link>
-                  <Link to="/category/other-natural-stones?type=quartzite" onClick={closeMenus}>Quarzite</Link>
-                  <Link to="/category/other-natural-stones?type=limestone" onClick={closeMenus}>Limestone</Link>
-                  <Link to="/category/other-natural-stones?type=slate_stone" onClick={closeMenus}>Slate Stone</Link>
-                  <Link to="/category/other-natural-stones?type=basalt" onClick={closeMenus}>Basalt</Link>
-
-                  <h3 className="mega-menu-heading" style={{ display: 'block', marginTop: '16px' }}>Engineered Surfaces</h3>
-
-                  <Link to="/category/quartz" onClick={closeMenus} className="mega-menu-subheading-link">Quartz &rsaquo;</Link>
-                  <Link to="/category/quartz?type=calacatta" onClick={closeMenus}>Calacatta Quartz</Link>
-                  {/* <Link to="/category/quartz?type=sparkling" onClick={closeMenus}>Sparkling Quartz</Link> */}
-                </div>
-
-                {/* Column 3: Paving & Landscape */}
-                <div className="mega-menu-column">
-                  <h3 className="mega-menu-heading" style={{ display: 'block' }}>Paving & Landscape</h3>
-
-                  <Link to="/category/paving-landscape?type=cobbles" onClick={closeMenus} className="mega-menu-subheading-link">Cobbles &rsaquo;</Link>
-                  <Link to="/category/paving-landscape?type=cobbles-granite" onClick={closeMenus}>Granite Cobbles</Link>
-                  <Link to="/category/paving-landscape?type=cobbles-sandstone" onClick={closeMenus}>Sandstone Cobbles</Link>
-
-                  <Link to="/category/paving-landscape?type=pavers" onClick={closeMenus} className="mega-menu-subheading-link">Bricks and Pavers &rsaquo;</Link>
-                  <Link to="/category/paving-landscape?type=pavers-sandstone" onClick={closeMenus}>Sandstone </Link>
-                  <Link to="/category/paving-landscape?type=pavers-granite" onClick={closeMenus}>Granite </Link>
-                  <Link to="/category/paving-landscape?type=pavers-marble" onClick={closeMenus}>Marble </Link>
-                  {/* <Link to="/category/paving-landscape?type=pavers-travertine" onClick={closeMenus}>Other Natural Stones </Link> */}
-
-                  <Link to="/category/paving-landscape?type=stones" onClick={closeMenus} className="mega-menu-subheading-link">Stones & Others &rsaquo;</Link>
-                  <Link to="/category/paving-landscape?type=stones-pebbles" onClick={closeMenus}>Landscaping Pebbles</Link>
-                </div>
-              </div>
-            </div>
-
-            {/* <Link
-              to="/#project-gallery"
-              className="nav-link"
-              onClick={() => {
-                closeMenus();
-                const el = document.getElementById('project-gallery');
-                if (el) {
-                  el.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-            >
-              Project Gallery
-            </Link> */}
-
+            {/* 5. Blogs */}
             <Link to="/blogs" className="nav-link" onClick={closeMenus}>
               Blogs
             </Link>
 
-            {/* <Link to="/about" className="nav-link" onClick={closeMenus}>
-            Company
-          </Link> */}
+            {/* 6. About */}
+            <Link to="/about" className="nav-link" onClick={closeMenus}>
+              About
+            </Link>
 
+            {/* 7. Search Icon */}
+            <button
+              type="button"
+              className="nav-search-icon-btn"
+              onClick={() => {
+                closeMenus();
+                setIsTextSearchOpen(true);
+              }}
+              aria-label="Search stones"
+              title="Search stones"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
 
+            {/* 8. Enquire Now */}
             <Link to="/get-quote" className="nav-link cta-button" onClick={closeMenus}>
-              {demands.length > 0 ? `Get Quote (${demands.length})` : 'Get Quote'}
+              {demands.length > 0 ? `Enquire Now (${demands.length})` : 'Enquire Now'}
             </Link>
           </nav>
         </div>

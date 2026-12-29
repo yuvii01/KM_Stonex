@@ -140,7 +140,7 @@ const StoneCarousel = () => {
                 style={styles.item(isActive)} 
                 onClick={() => isTransitioning && setCurrentIndex(index)}
               >
-                <img src={item.url} alt={item.name} style={styles.image} draggable="false" />
+                <img src={item.url} alt={item.name} style={styles.image} draggable="false" loading="lazy" decoding="async" />
                 <div style={{ 
                     marginTop: '20px', 
                     fontWeight: '600', 

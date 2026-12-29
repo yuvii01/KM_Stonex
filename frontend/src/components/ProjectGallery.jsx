@@ -156,6 +156,7 @@ export default function ProjectGallery() {
                     e.target.src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
                   }}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -200,6 +201,8 @@ export default function ProjectGallery() {
               <img
                 src={selectedProject.image}
                 alt={selectedProject.title}
+                loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   e.target.src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
                 }}

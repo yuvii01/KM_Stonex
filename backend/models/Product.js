@@ -5,7 +5,7 @@ const FINISH_ENUM = [
   'Lapotra', 'Bush Hammered', 'Antique', 'Sandblasted'
 ];
 
-const CATEGORY_ENUM = ['Granite', 'Marble', 'Imported Marble', 'Indian Marble', 'Sandstone', 'Quartz', 'Onyx', 'Paving and Landscape', 'Other Natural Stones', 'Royal Gemstone', 'Tiles', 'Home Decor'];
+const CATEGORY_ENUM = ['Granite', 'Marble', 'Exotic Marble', 'Imported Marble', 'Indian Marble', 'Sandstone', 'Quartz', 'Onyx', 'Paving and Landscape', 'Other Natural Stones', 'Royal Gemstone', 'Tiles', 'Home Decor'];
 
 const productSchema = new mongoose.Schema({
   name: {
@@ -98,6 +98,43 @@ const productSchema = new mongoose.Schema({
   isBacklit: {
     type: Boolean,
     default: false
+  },
+  // Export & International Buyer fields (optional, non-breaking)
+  videoUrl: {
+    type: String,
+    default: ''
+  },
+  lotNumber: {
+    type: String,
+    default: ''
+  },
+  slabDimensions: {
+    type: String,
+    default: ''
+  },
+  hsCode: {
+    type: String,
+    default: '6802.93'
+  },
+  fobUsdSqm: {
+    type: String,
+    default: ''
+  },
+  fobUsdSqft: {
+    type: String,
+    default: ''
+  },
+  moq: {
+    type: String,
+    default: ''
+  },
+  leadTime: {
+    type: String,
+    default: ''
+  },
+  packingType: {
+    type: String,
+    default: 'ISPM-15 Fumigated Wooden A-Frame / Bundles'
   },
   sortOrder: {
     type: Number,

@@ -17,6 +17,7 @@ export default function Footer() {
             <h3 className="footer-v2-heading">NATURAL STONES</h3>
             <ul className="footer-v2-list">
               <li><Link to="/category/granite" onClick={scrollToTop}>Granite Collection</Link></li>
+              <li><Link to="/category/exotic-marble" onClick={scrollToTop}>Exotic Marble Collection</Link></li>
               <li><Link to="/category/marble?type=imported" onClick={scrollToTop}>Imported & Italian Marble</Link></li>
               <li><Link to="/category/marble?type=indian" onClick={scrollToTop}>Indian White Marble</Link></li>
               <li><Link to="/category/sandstone" onClick={scrollToTop}>Sandstone & Cobbles</Link></li>
@@ -44,9 +45,11 @@ export default function Footer() {
           <div className="footer-v2-col">
             <h3 className="footer-v2-heading">COMPANY</h3>
             <ul className="footer-v2-list">
-              <li><Link to="/about" onClick={scrollToTop}>About Stoneo India</Link></li>
-              <li><Link to="/blogs" onClick={scrollToTop}>The Stoneo Journal</Link></li>
+              <li><Link to="/about" onClick={scrollToTop}>About KM Stonex</Link></li>
+              <li><Link to="/blogs" onClick={scrollToTop}>The KM Stonex Journal</Link></li>
               <li><Link to="/get-quote" onClick={scrollToTop}>Experience Centre Tour</Link></li>
+              <li><Link to="/export-catalog" onClick={scrollToTop}>Export Digital Catalog</Link></li>
+              <li><Link to="/export-quote" onClick={scrollToTop}>FOB Mundra Quote Sheet</Link></li>
               <li><Link to="/get-quote" onClick={scrollToTop}>Request a Quote</Link></li>
               <li><Link to="/category/paving-landscape" onClick={scrollToTop}>Paving & Landscape</Link></li>
               <li><Link to="/get-quote" onClick={scrollToTop}>Contact Specialist</Link></li>
@@ -138,7 +141,7 @@ export default function Footer() {
       <div className="footer-v2-bottom">
         <div className="footer-v2-bottom-container">
           <p>
-            &copy; Copyright {new Date().getFullYear()} Stoneo India. All rights reserved. | <Link to="/about" onClick={scrollToTop}>Privacy Policy</Link> | <Link to="/about" onClick={scrollToTop}>Terms & Conditions</Link> | <Link to="/" onClick={scrollToTop}>Sitemap</Link> | Powered by Stoneo
+            &copy; Copyright {new Date().getFullYear()} KM Stonex. All rights reserved. | <Link to="/about" onClick={scrollToTop}>Privacy Policy</Link> | <Link to="/about" onClick={scrollToTop}>Terms & Conditions</Link> | <Link to="/" onClick={scrollToTop}>Sitemap</Link> | Powered by KM Stonex
           </p>
         </div>
       </div>

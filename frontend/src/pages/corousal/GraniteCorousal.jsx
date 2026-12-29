@@ -3,17 +3,17 @@ import { useNavigate } from "react-router-dom";
 
 
 const originalItems = [
-  { id: "s1", name: "Black", color: "#1a1a1a", url: "/home_prod/black.png" },
-  { id: "s2", name: "White", color: "#d6d6d6", url: "/home_prod/white.png" },
-  { id: "s3", name: "Gold", color: "#c9a84c", url: "/home_prod/gold.png" },
-  { id: "s4", name: "Blue", color: "#2a5fa5", url: "/home_prod/blue.png" },
-  { id: "s5", name: "Brown", color: "#7b4f2e", url: "/home_prod/brown.png" },
-  { id: "s6", name: "Red", color: "#b52a2a", url: "/home_prod/red.png" },
+  { id: "s1", name: "Black", color: "#1a1a1a", url: "/home_prod/black.webp" },
+  { id: "s2", name: "White", color: "#d6d6d6", url: "/home_prod/white.webp" },
+  { id: "s3", name: "Gold", color: "#c9a84c", url: "/home_prod/gold.webp" },
+  { id: "s4", name: "Blue", color: "#2a5fa5", url: "/home_prod/blue.webp" },
+  { id: "s5", name: "Brown", color: "#7b4f2e", url: "/home_prod/brown.webp" },
+  { id: "s6", name: "Red", color: "#b52a2a", url: "/home_prod/red.webp" },
   { id: "s7", name: "Multicolor", color: "#9b59b6", url: "/granite_images/Ruby Red Granite.jpg" },
   { id: "s8", name: "Yellow", color: "#d4b400", url: "https://www.regattagranitesindia.com/wp-content/uploads/2026/02/Malwada-yellow-granite.webp" },
   { id: "s9", name: "Pink", color: "#d4607a", url: "https://www.regattagranitesindia.com/wp-content/uploads/2026/02/Strawberry-pink-granite.webp" },
   { id: "s10", name: "Grey", color: "#7a7a7a", url: "/granite_images/Donna Grey Granite.webp" },
-  { id: "s11", name: "Green", color: "#2e7d32", url: "/home_prod/green.png" },
+  { id: "s11", name: "Green", color: "#2e7d32", url: "/home_prod/green.webp" },
   { id: "s12", name: "Orange", color: "#e07b2a", url: "https://www.regattagranitesindia.com/wp-content/uploads/2026/02/Onida-orange-granite.webp" },
   { id: "s13", name: "Cream", color: "#c8a97e", url: "https://www.regattagranitesindia.com/wp-content/uploads/2026/02/Bahama-ivory-granite.webp" },
 ];
@@ -278,7 +278,7 @@ function GraniteImage({ url, name, color }) {
       </div>
     );
   }
-  return <img src={url} alt={name} onError={() => setErrored(true)} draggable={false} />;
+  return <img src={url} alt={name} loading="lazy" decoding="async" onError={() => setErrored(true)} draggable={false} />;
 }
 
 

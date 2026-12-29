@@ -143,7 +143,7 @@ export default function MarbleIndian() {
                 onClick={() => setSelectedProduct(product) }
               >
                 <div className="product-image">
-                  <img style={{transform : 'scale(1)'}} src={product.image} alt={product.name} />
+                  <img style={{transform : 'scale(1)'}} src={product.image} alt={product.name} loading="lazy" decoding="async" />
 
                   <div className="category-tag" style={{
                     position: 'absolute',

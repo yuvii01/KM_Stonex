@@ -217,10 +217,8 @@ export default function Blogs() {
                                 >
                                 <div className="featured-img-wrapper">
                                     <span className="lead-badge">✦ LEAD STORY</span>
-                                    <img
-                                        src={leadArticle.image || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'}
-                                        alt={leadArticle.title}
-                                    />
+                                    <img src={leadArticle.image || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'}
+                                        alt={leadArticle.title} loading="lazy" decoding="async" />
                                 </div>
                                 <div className="featured-content-col">
                                     <div className="article-meta-row">
@@ -258,10 +256,8 @@ export default function Blogs() {
                                         onClick={() => navigate(`/blogs/${post.id || post._id}`)}
                                     >
                                         <div className="card-img-wrapper">
-                                            <img
-                                                src={post.image || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80'}
-                                                alt={post.title}
-                                            />
+                                            <img src={post.image || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80'}
+                                                alt={post.title} loading="lazy" decoding="async" />
                                             {post.tags && post.tags.length > 0 && (
                                                 <div className="card-img-overlay">
                                                     {post.tags.slice(0, 2).map(t => (

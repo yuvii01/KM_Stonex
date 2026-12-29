@@ -530,7 +530,7 @@ export default function Granite() {
                       onClick={() => navigate(`/products/${encodeURIComponent(product.name || product.id || product._id)}`, { state: { product } })}
                     >
                       <div className="product-image">
-                        <img src={product.image} alt={product.name} />
+                        <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
 
                         <div className="category-tag" style={{
                           position: 'absolute',

@@ -3,15 +3,15 @@ import { useNavigate } from "react-router-dom";
 
 
 const originalItems = [
-  { id: "s1", name: "Black", color: "#1a1a1a", url: "/marble/black.png" },
-  { id: "s2", name: "White", color: "#d6d6d6", url: "/marble/white.png" },
-  { id: "s4", name: "Beige", color: "#c8a97e", url: "/marble/beige.png" },
-  { id: "s5", name: "Brown", color: "#7b4f2e", url: "/marble/brown.png" },
+  { id: "s1", name: "Black", color: "#1a1a1a", url: "/marble/black.webp" },
+  { id: "s2", name: "White", color: "#d6d6d6", url: "/marble/white.webp" },
+  { id: "s4", name: "Beige", color: "#c8a97e", url: "/marble/beige.webp" },
+  { id: "s5", name: "Brown", color: "#7b4f2e", url: "/marble/brown.webp" },
   { id: "s6", name: "Red", color: "#b52a2a", url: "https://www.bhandarimarblecompany.com/wp-content/uploads/2024/05/Cheery-red-marble-300x297.png" },
-  { id: "s8", name: "Yellow", color: "#d4b400", url: "/marble/yellow.png" },
-  { id: "s9", name: "Pink", color: "#d4607a", url: "/marble/pink.png" },
-  { id: "s10", name: "Grey", color: "#7a7a7a", url: "/marble/grey.png" },
-  { id: "s11", name: "Green", color: "#2e7d32", url: "/marble/green.png" },
+  { id: "s8", name: "Yellow", color: "#d4b400", url: "/marble/yellow.webp" },
+  { id: "s9", name: "Pink", color: "#d4607a", url: "/marble/pink.webp" },
+  { id: "s10", name: "Grey", color: "#7a7a7a", url: "/marble/grey.webp" },
+  { id: "s11", name: "Green", color: "#2e7d32", url: "/marble/green.webp" },
 ];
 
 
@@ -276,7 +276,7 @@ function GraniteImage({ url, name, color }) {
       </div>
     );
   }
-  return <img src={url} alt={name} onError={() => setErrored(true)} draggable={false} />;
+  return <img src={url} alt={name} loading="lazy" decoding="async" onError={() => setErrored(true)} draggable={false} />;
 }
 
 

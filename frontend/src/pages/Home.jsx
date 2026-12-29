@@ -7,29 +7,19 @@ gsap.registerPlugin(ScrollTrigger);
 import { Link, useNavigate } from 'react-router-dom';
 import CountUpPkg from 'react-countup';
 const CountUp = CountUpPkg.default || CountUpPkg;
-import { COMPANY_INFO, GRANITE_TYPES, PROJECTS } from '../utils/constants';
-import { useDemand } from '../context/DemandContext';
-import { useDbProducts } from '../utils/useDbProducts';
 import '../styles/pages.css';
 import SEOHead from '../components/SEOHead';
 import { getOrganizationSchema, getLocalBusinessSchema } from '../utils/seo';
 
 import GraniteCarousel from './corousal/GraniteCorousal';
 import MarbleCarousel from './corousal/MarbleCorousal';
-import IndianMarbleCarousel from './corousal/IndianMarbleCorousal';
-import SandStoneCarousel from './corousal/SandStoneCorousal';
 import ReviewsCarousel from './corousal/ReviewsCorousal';
 import ProjectGallery from '../components/ProjectGallery';
 import FAQ from '../components/FAQ';
 
 export default function Home() {
-  const graniteProducts = useDbProducts('Granite', GRANITE_TYPES);
   const [typingStep, setTypingStep] = useState(0);
-  const styles = {
-    section: { backgroundColor: '#fdfbf8', padding: '50px 0', textAlign: 'center', overflow: 'hidden' },
-  };
   const navigate = useNavigate();
-  const { addDemand, demands, removeDemand } = useDemand();
 
   const intExtContainerRef = useRef(null);
   const interiorRef = useRef(null);
@@ -96,11 +86,12 @@ export default function Home() {
           <div className="hero-background">
             <video
               src="/hero.mp4"
+              poster="/hero-poster.webp"
               autoPlay
               loop
               muted
               playsInline
-              preload="none"
+              preload="metadata"
               className="hero-video"
             ></video>
             <div className="hero-overlay" style={{
@@ -118,7 +109,7 @@ export default function Home() {
               <div style={{ minHeight: 'clamp(40px, 6vw, 80px)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 {typingStep === 0 && (
                   <TypeAnimation
-                    sequence={['STONEO INDIA', () => setTypingStep(2)]}
+                    sequence={['KM STONEX', () => setTypingStep(2)]}
                     wrapper="h1"
                     cursor={true}
                     speed={200}
@@ -127,7 +118,7 @@ export default function Home() {
                 )}
                 {typingStep >= 1 && (
                   <h1 style={{ fontFamily: "var(--font-heading, 'Cormorant Garamond', serif)", fontSize: 'clamp(32px, 5vw, 64px)', fontWeight: '500', margin: 0, lineHeight: '1', textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
-                    STONEO INDIA
+                    KM STONEX
                   </h1>
                 )}
               </div>
@@ -181,6 +172,7 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Explore Luxury Section (commented out for now)
         <section className="containerr" style={{ marginBottom: "clamp(16px, 2.5vw, 28px)" }}>
           <div
             onClick={() => navigate('/royal-gem-stones')}
@@ -188,6 +180,7 @@ export default function Home() {
           >
             <video
               src="/royal_gem_stones.mp4"
+              poster="/royal-poster.webp"
               autoPlay
               loop
               muted
@@ -217,6 +210,7 @@ export default function Home() {
             <h1 style={{ position: "relative", zIndex: 3, color: "white", margin: 0, textTransform: "uppercase", letterSpacing: "3px" }}>EXPLORE LUXURY</h1>
           </div>
         </section>
+        */}
 
         <section className="containerr" id="application">
           {/* <h1>Applications</h1> */}
@@ -238,7 +232,7 @@ export default function Home() {
               cursor: "pointer",
               transformOrigin: "center center"
             }}>
-              <img src="https://thethekedaar.in/assets/images/moreInfo/5.webp" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <img src="https://thethekedaar.in/assets/images/moreInfo/5.webp" loading="lazy" decoding="async" alt="Interior stone applications" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               <div style={{ position: "absolute", inset: 0, backgroundColor: "rgba(0,0,0,0.45)" }}></div>
               <div style={{
                 position: "absolute",
@@ -261,7 +255,7 @@ export default function Home() {
               cursor: "pointer",
               transformOrigin: "center center"
             }}>
-              <img src="https://www.maramani.com/cdn/shop/articles/house-2252301_640_4a79bfef-9331-4a70-a3ff-34fc1d2dd9ff.jpg" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <img src="https://www.maramani.com/cdn/shop/articles/house-2252301_640_4a79bfef-9331-4a70-a3ff-34fc1d2dd9ff.jpg" loading="lazy" decoding="async" alt="Exterior stone applications" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               <div style={{ position: "absolute", inset: 0, backgroundColor: "rgba(0,0,0,0.45)" }}></div>
               <div style={{
                 position: "absolute",
@@ -372,11 +366,11 @@ export default function Home() {
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Stoneo India Showroom Location"
+                title="KM Stonex Showroom Location"
               />
               <div className="map-hover-banner">
                 <div className="map-banner-text">
-                  <span className="map-banner-title">Stoneo India</span>
+                  <span className="map-banner-title">KM Stonex</span>
                   <span className="map-banner-address">Makrana Rd, Kali Dungri, Kishangarh, Rajasthan 305801</span>
                 </div>
                 <a

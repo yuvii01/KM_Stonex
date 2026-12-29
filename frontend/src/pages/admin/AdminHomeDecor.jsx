@@ -728,7 +728,7 @@ export default function AdminHomeDecor() {
                             <div style={{ display: 'flex', gap: '15px', marginBottom: '15px', flexWrap: 'wrap' }}>
                                 {formData.images.map((img, idx) => (
                                     <div key={idx} style={{ position: 'relative', width: '130px', height: '130px', borderRadius: '8px', overflow: 'hidden', border: '2px solid #ddd' }}>
-                                        <img src={img} alt={`Product ${idx}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                        <img src={img} alt={`Product ${idx}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" decoding="async" />
                                         <button
                                             type="button"
                                             onClick={() => removeImage(idx)}
@@ -898,7 +898,7 @@ export default function AdminHomeDecor() {
                                 >
                                     <div style={{ height: '210px', backgroundColor: '#f5f5f5', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative' }}>
                                         {product.thumbnail ? (
-                                            <img src={getThumbnailSrc(product.thumbnail)} alt={product.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                            <img src={getThumbnailSrc(product.thumbnail)} alt={product.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} decoding="async" />
                                         ) : (
                                             <span style={{ color: '#aaa', fontSize: '13px' }}>No Image</span>
                                         )}

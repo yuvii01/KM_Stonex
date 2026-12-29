@@ -49,6 +49,16 @@
   background-size: cover;
 }
 
+.exotic-marble-header {
+  background-image: linear-gradient(rgba(15, 16, 19, 0.58), rgba(15, 16, 19, 0.72)), url('/exotic_marble_images/picasso-room.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.exotic-card:hover .product-image img {
+  transform: scale(1.04);
+}
+
 .granite-header {
   background-image: linear-gradient(rgba(15, 16, 19, 0.6), rgba(15, 16, 19, 0.7)), url('/granite_images/Classic%20Paradiso%20Granite.webp');
   background-size: cover;

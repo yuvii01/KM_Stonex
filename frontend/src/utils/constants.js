@@ -1,6 +1,8 @@
+import EXOTIC_MARBLE_JSON from './exotic_marble.json';
+
 // Company Information
 export const COMPANY_INFO = {
-  name: 'Stoneo India', // 'Stoneo India',
+  name: 'KM Stonex', // 'Stoneo India',
   description: 'Premium Stone Supplier in Kishangarh, Rajasthan', // 'Premium Granite Supplier in Kishangarh, Rajasthan',
   // tagline: 'Quality Granite for Every Project', // 'Quality Granite for Every Project',
   address: 'Makrana Rd, Kali Dungri, Kishangarh, Rajasthan 305801', // 'Kali Dungri, Khatoli, Kishangarh, Rajasthan 305801',
@@ -157,8 +159,8 @@ export const FAQS = [
   },
   {
     id: 3,
-    question: 'Where is Stoneo India located?',
-    answer: 'Stoneo India is located in Kali Dungri, Khatoli, Kishangarh, Rajasthan. We have direct access to premium granite quarries and offer competitive pricing due to our location in the heart of India\'s stone industry.',
+    question: 'Where is KM Stonex located?',
+    answer: 'KM Stonex is located in Kali Dungri, Khatoli, Kishangarh, Rajasthan. We have direct access to premium granite quarries and offer competitive pricing due to our location in the heart of India\'s stone industry.',
   },
   {
     id: 4,
@@ -347,7 +349,10 @@ export const CSV_PRODUCTS = [
   { name: 'Manchester Brown', image: '/quartz_images/Manchester_Brown.jpg', price: 60, category: 'Quartz', material: 'Quartz', rgb: [230, 230, 230], texture: 15 },
   { name: 'Brentwood Grey', image: '/quartz_images/Brentwood_Grey.jpg', price: 60, category: 'Quartz', material: 'Quartz', rgb: [230, 230, 230], texture: 15 },
   { name: 'Durham Grey', image: '/quartz_images/Durham_Grey.jpg', price: 60, category: 'Quartz', material: 'Quartz', rgb: [230, 230, 230], texture: 15 },
+  ...EXOTIC_MARBLE_JSON,
 ];
+
+export const EXOTIC_MARBLE_PRODUCTS = EXOTIC_MARBLE_JSON;
 
 export const Quartz_products = [
   { name: 'Iced White', image: '/quartz_images/Iced_White.jpg', price: 60, category: 'Quartz', material: 'Quartz', rgb: [230, 230, 230], texture: 15 },

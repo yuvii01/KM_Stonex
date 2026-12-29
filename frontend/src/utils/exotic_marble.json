@@ -1,0 +1,3970 @@
+[
+  {
+    "id": "exotic-michelangelo",
+    "slug": "michelangelo",
+    "name": "Michelangelo",
+    "tagline": "Painted by nobody.",
+    "look": "White with soft pink, grey and gold. Type: marble. 18 or 20 mm.",
+    "description": "The stone we keep the most lots of. A white ground with pink, grey and honey gold running through it like watercolour, never like lines. Every lot has its own mood, from almost white to openly pink. White with soft pink, grey and gold. Type: marble. 18 or 20 mm.",
+    "whatYouSee": "The stone we keep the most lots of. A white ground with pink, grey and honey gold running through it like watercolour, never like lines. Every lot has its own mood, from almost white to openly pink.",
+    "whereItSuits": "Calm enough for a whole floor, alive enough for a staircase or a bathroom.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Pink",
+    "colorCategory": "Pink",
+    "colorFamilies": [
+      "White",
+      "Red & Pink"
+    ],
+    "rawFamilies": [
+      "white",
+      "red"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 250,
+    "startingPrice": 250,
+    "minPrice": 250,
+    "maxPrice": 600,
+    "image": "/exotic_marble_images/michelangelo-slab.webp",
+    "slabImage": "/exotic_marble_images/michelangelo-slab.webp",
+    "roomImage": "/exotic_marble_images/michelangelo-room.webp",
+    "kitchenImage": "/exotic_marble_images/michelangelo-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/michelangelo-slab.webp",
+      "/exotic_marble_images/michelangelo-room.webp",
+      "/exotic_marble_images/michelangelo-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Michelangelo. White with soft pink, grey and gold.",
+    "roomAlt": "Visualisation of a living hall with a wall of Michelangelo",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Michelangelo",
+    "pairsWellWith": [
+      "Belgium Black",
+      "Thale Aquarella",
+      "Honey Onyx"
+    ],
+    "lighterShade": "A shade darker White Cloud",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": false,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      205,
+      160,
+      168
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-white-cloud",
+    "slug": "white-cloud",
+    "name": "White Cloud",
+    "tagline": "The sky, an hour before rain.",
+    "look": "Soft grey white, like a sky before rain. 18 or 20 mm.",
+    "description": "A quiet, even stone in pale grey and white, with clouds rather than veins. From across a room it reads as one surface. Up close you see how much is moving in it. Soft grey white, like a sky before rain. 18 or 20 mm.",
+    "whatYouSee": "A quiet, even stone in pale grey and white, with clouds rather than veins. From across a room it reads as one surface. Up close you see how much is moving in it.",
+    "whereItSuits": "Made for large, open floors where the furniture should do the talking.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "White",
+    "colorCategory": "White",
+    "colorFamilies": [
+      "White",
+      "Grey"
+    ],
+    "rawFamilies": [
+      "white",
+      "grey"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 285,
+    "startingPrice": 285,
+    "minPrice": 285,
+    "maxPrice": 640,
+    "image": "/exotic_marble_images/white-cloud-slab.webp",
+    "slabImage": "/exotic_marble_images/white-cloud-slab.webp",
+    "roomImage": "/exotic_marble_images/white-cloud-room.webp",
+    "kitchenImage": "/exotic_marble_images/white-cloud-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/white-cloud-slab.webp",
+      "/exotic_marble_images/white-cloud-room.webp",
+      "/exotic_marble_images/white-cloud-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of White Cloud. Soft grey white, like a sky before rain.",
+    "roomAlt": "Visualisation of a living hall with a wall of White Cloud",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of White Cloud",
+    "pairsWellWith": [
+      "Paonazzo",
+      "Orobico",
+      "Amazon Green"
+    ],
+    "lighterShade": "A shade darker Picasso",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": false,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      232,
+      230,
+      226
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-picasso",
+    "slug": "picasso",
+    "name": "Picasso",
+    "tagline": "Old porcelain, the size of a wall.",
+    "look": "White, crossed by a fine grey net. 18 or 20 mm.",
+    "description": "Hundreds of thin grey lines cross a white ground, like the crackle on old porcelain. No single vein takes over, so the pattern stays even over a large area. White, crossed by a fine grey net. 18 or 20 mm.",
+    "whatYouSee": "Hundreds of thin grey lines cross a white ground, like the crackle on old porcelain. No single vein takes over, so the pattern stays even over a large area.",
+    "whereItSuits": "Floors and full walls that need texture without colour.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "White",
+    "colorCategory": "White",
+    "colorFamilies": [
+      "White",
+      "Grey"
+    ],
+    "rawFamilies": [
+      "white",
+      "grey"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 320,
+    "startingPrice": 320,
+    "minPrice": 320,
+    "maxPrice": 680,
+    "image": "/exotic_marble_images/picasso-slab.webp",
+    "slabImage": "/exotic_marble_images/picasso-slab.webp",
+    "roomImage": "/exotic_marble_images/picasso-room.webp",
+    "kitchenImage": "/exotic_marble_images/picasso-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/picasso-slab.webp",
+      "/exotic_marble_images/picasso-room.webp",
+      "/exotic_marble_images/picasso-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Picasso. White, crossed by a fine grey net.",
+    "roomAlt": "Visualisation of a living hall with a wall of Picasso",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Picasso",
+    "pairsWellWith": [
+      "Amron",
+      "Belgium Black",
+      "Emerald Quartz"
+    ],
+    "lighterShade": "A shade darker Bianco Oro",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [
+      "Picasso Marble"
+    ],
+    "topBackPanelRank": 1,
+    "isBacklit": false,
+    "rgb": [
+      232,
+      230,
+      226
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-bianco-oro",
+    "slug": "bianco-oro",
+    "name": "Bianco Oro",
+    "tagline": "Drawn in one breath.",
+    "look": "Cream white with long rust-red strokes. 18 or 20 mm.",
+    "description": "Long, thin lines in rust and brown sweep across a pale ground, close together in one place and far apart in another. It looks drawn by hand, in one go. Cream white with long rust-red strokes. 18 or 20 mm.",
+    "whatYouSee": "Long, thin lines in rust and brown sweep across a pale ground, close together in one place and far apart in another. It looks drawn by hand, in one go.",
+    "whereItSuits": "Open two slabs like a book and the lines meet in the middle like branches. Strong behind a bed or a dining table.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "White",
+    "colorCategory": "White",
+    "colorFamilies": [
+      "White"
+    ],
+    "rawFamilies": [
+      "white"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 355,
+    "startingPrice": 355,
+    "minPrice": 355,
+    "maxPrice": 720,
+    "image": "/exotic_marble_images/bianco-oro-slab.webp",
+    "slabImage": "/exotic_marble_images/bianco-oro-slab.webp",
+    "roomImage": "/exotic_marble_images/bianco-oro-room.webp",
+    "kitchenImage": "/exotic_marble_images/bianco-oro-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/bianco-oro-slab.webp",
+      "/exotic_marble_images/bianco-oro-room.webp",
+      "/exotic_marble_images/bianco-oro-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Bianco Oro. Cream white with long rust-red strokes.",
+    "roomAlt": "Visualisation of a living hall with a wall of Bianco Oro",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Bianco Oro",
+    "pairsWellWith": [
+      "Verona Red",
+      "Bronze Macabus",
+      "Giallo Siena"
+    ],
+    "lighterShade": "A shade darker Calacatta Viola",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 6,
+    "isBacklit": false,
+    "rgb": [
+      232,
+      230,
+      226
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-calacatta-viola",
+    "slug": "calacatta-viola",
+    "name": "Calacatta Viola",
+    "tagline": "Broken by the earth, mended with violet.",
+    "look": "White pieces set in gold and dark violet. 18 or 20 mm.",
+    "description": "Pieces of white stone, some small and some large, held together by gold and deep violet. The violet is what people remember. White pieces set in gold and dark violet. 18 or 20 mm.",
+    "whatYouSee": "Pieces of white stone, some small and some large, held together by gold and deep violet. The violet is what people remember.",
+    "whereItSuits": "One vanity, one fireplace or one bar front is enough. Let everything around it stay plain.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "White",
+    "colorCategory": "White",
+    "colorFamilies": [
+      "White"
+    ],
+    "rawFamilies": [
+      "white"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 390,
+    "startingPrice": 390,
+    "minPrice": 390,
+    "maxPrice": 760,
+    "image": "/exotic_marble_images/calacatta-viola-slab.webp",
+    "slabImage": "/exotic_marble_images/calacatta-viola-slab.webp",
+    "roomImage": "/exotic_marble_images/calacatta-viola-room.webp",
+    "kitchenImage": "/exotic_marble_images/calacatta-viola-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/calacatta-viola-slab.webp",
+      "/exotic_marble_images/calacatta-viola-room.webp",
+      "/exotic_marble_images/calacatta-viola-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Calacatta Viola. White pieces set in gold and dark violet.",
+    "roomAlt": "Visualisation of a living hall with a wall of Calacatta Viola",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Calacatta Viola",
+    "pairsWellWith": [
+      "Lilac",
+      "Belgium Black",
+      "Picasso"
+    ],
+    "lighterShade": "A shade darker Lilac",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 5,
+    "isBacklit": false,
+    "rgb": [
+      232,
+      230,
+      226
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-lilac",
+    "slug": "lilac",
+    "name": "Lilac",
+    "tagline": "Lightning, held still.",
+    "look": "White with violet-black branches and a touch of gold. 18 or 20 mm.",
+    "description": "Dark violet branches run across white like a tree in winter, with flashes of yellow where they meet. It never sits still. Our catalogue also shows a second, calmer slab in grey violet, so ask for both. White with violet-black branches and a touch of gold. 18 or 20 mm.",
+    "whatYouSee": "Dark violet branches run across white like a tree in winter, with flashes of yellow where they meet. It never sits still. Our catalogue also shows a second, calmer slab in grey violet, so ask for both.",
+    "whereItSuits": "A wall you want your guests to walk up to.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "White",
+    "colorCategory": "White",
+    "colorFamilies": [
+      "White"
+    ],
+    "rawFamilies": [
+      "white"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 425,
+    "startingPrice": 425,
+    "minPrice": 425,
+    "maxPrice": 800,
+    "image": "/exotic_marble_images/lilac-slab.webp",
+    "slabImage": "/exotic_marble_images/lilac-slab.webp",
+    "roomImage": "/exotic_marble_images/lilac-room.webp",
+    "kitchenImage": "/exotic_marble_images/lilac-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/lilac-slab.webp",
+      "/exotic_marble_images/lilac-room.webp",
+      "/exotic_marble_images/lilac-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Lilac. White with violet-black branches and a touch of gold.",
+    "roomAlt": "Visualisation of a living hall with a wall of Lilac",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Lilac",
+    "pairsWellWith": [
+      "Calacatta Viola",
+      "Belgium Black",
+      "Daffodil Marbello"
+    ],
+    "lighterShade": "A shade darker Tiffany Green",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 7,
+    "isBacklit": false,
+    "rgb": [
+      232,
+      230,
+      226
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-tiffany-green",
+    "slug": "tiffany-green",
+    "name": "Tiffany Green",
+    "tagline": "Ink that never dried.",
+    "look": "Pale grey-green with black ink strokes. 18 or 20 mm.",
+    "description": "A cool, nearly empty ground, then a few black marks that look like ink dropped on wet paper, and one flare of rust. It is closer to a painting than to a pattern. Pale grey-green with black ink strokes. 18 or 20 mm.",
+    "whatYouSee": "A cool, nearly empty ground, then a few black marks that look like ink dropped on wet paper, and one flare of rust. It is closer to a painting than to a pattern.",
+    "whereItSuits": "Give it one uninterrupted wall. Cutting it into small tiles would waste it.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Green",
+    "colorCategory": "Green",
+    "colorFamilies": [
+      "Green",
+      "White"
+    ],
+    "rawFamilies": [
+      "green",
+      "white"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 460,
+    "startingPrice": 460,
+    "minPrice": 460,
+    "maxPrice": 840,
+    "image": "/exotic_marble_images/tiffany-green-slab.webp",
+    "slabImage": "/exotic_marble_images/tiffany-green-slab.webp",
+    "roomImage": "/exotic_marble_images/tiffany-green-room.webp",
+    "kitchenImage": "/exotic_marble_images/tiffany-green-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/tiffany-green-slab.webp",
+      "/exotic_marble_images/tiffany-green-room.webp",
+      "/exotic_marble_images/tiffany-green-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Tiffany Green. Pale grey-green with black ink strokes.",
+    "roomAlt": "Visualisation of a living hall with a wall of Tiffany Green",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Tiffany Green",
+    "pairsWellWith": [
+      "Tiffany Crystallo",
+      "Esprada",
+      "Belgium Black"
+    ],
+    "lighterShade": "A shade darker Giallo Siena",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 15,
+    "isBacklit": false,
+    "rgb": [
+      68,
+      118,
+      86
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-giallo-siena",
+    "slug": "giallo-siena",
+    "name": "Giallo Siena",
+    "tagline": "Wind in tall grass.",
+    "look": "Ivory with golden-brown strokes. 18 or 20 mm.",
+    "description": "Warm ivory with groups of golden-brown strokes, all leaning the same way, like wind in tall grass. Between them the stone is almost empty, and that keeps it elegant. Ivory with golden-brown strokes. 18 or 20 mm.",
+    "whatYouSee": "Warm ivory with groups of golden-brown strokes, all leaning the same way, like wind in tall grass. Between them the stone is almost empty, and that keeps it elegant.",
+    "whereItSuits": "Entrance halls and stairs, where the lines can lead you in.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Beige",
+    "colorCategory": "Beige",
+    "colorFamilies": [
+      "Cream & Gold"
+    ],
+    "rawFamilies": [
+      "cream"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 495,
+    "startingPrice": 495,
+    "minPrice": 495,
+    "maxPrice": 880,
+    "image": "/exotic_marble_images/giallo-siena-slab.webp",
+    "slabImage": "/exotic_marble_images/giallo-siena-slab.webp",
+    "roomImage": "/exotic_marble_images/giallo-siena-room.webp",
+    "kitchenImage": "/exotic_marble_images/giallo-siena-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/giallo-siena-slab.webp",
+      "/exotic_marble_images/giallo-siena-room.webp",
+      "/exotic_marble_images/giallo-siena-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Giallo Siena. Ivory with golden-brown strokes.",
+    "roomAlt": "Visualisation of a living hall with a wall of Giallo Siena",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Giallo Siena",
+    "pairsWellWith": [
+      "Bronze Macabus",
+      "Midnight Avocado",
+      "Bianco Oro"
+    ],
+    "lighterShade": "A shade darker Thale Aquarella",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      210,
+      195,
+      165
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-thale-aquarella",
+    "slug": "thale-aquarella",
+    "name": "Thale Aquarella",
+    "tagline": "Watercolour that will not wash off.",
+    "look": "Cream and peach, painted in watercolour. 18 or 20 mm.",
+    "description": "Peach, cream and a breath of blue-grey run into each other with no hard edge anywhere. The name points to watercolour, and it is a fair name. Cream and peach, painted in watercolour. 18 or 20 mm.",
+    "whatYouSee": "Peach, cream and a breath of blue-grey run into each other with no hard edge anywhere. The name points to watercolour, and it is a fair name.",
+    "whereItSuits": "Bedrooms and bathrooms, where soft light is kind to it.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Red",
+    "colorCategory": "Red",
+    "colorFamilies": [
+      "Cream & Gold",
+      "Red & Pink"
+    ],
+    "rawFamilies": [
+      "cream",
+      "red"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 530,
+    "startingPrice": 530,
+    "minPrice": 530,
+    "maxPrice": 920,
+    "image": "/exotic_marble_images/thale-aquarella-slab.webp",
+    "slabImage": "/exotic_marble_images/thale-aquarella-slab.webp",
+    "roomImage": "/exotic_marble_images/thale-aquarella-room.webp",
+    "kitchenImage": "/exotic_marble_images/thale-aquarella-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/thale-aquarella-slab.webp",
+      "/exotic_marble_images/thale-aquarella-room.webp",
+      "/exotic_marble_images/thale-aquarella-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Thale Aquarella. Cream and peach, painted in watercolour.",
+    "roomAlt": "Visualisation of a living hall with a wall of Thale Aquarella",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Thale Aquarella",
+    "pairsWellWith": [
+      "Michelangelo",
+      "Verona Red",
+      "Aqua Lapis"
+    ],
+    "lighterShade": "A shade darker Brazilian Bellisino",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": false,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      155,
+      58,
+      52
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-brazilian-bellisino",
+    "slug": "brazilian-bellisino",
+    "name": "Brazilian Bellisino",
+    "tagline": "A leopard, lying very still.",
+    "look": "Cream with floating brown islands. 18 or 20 mm.",
+    "description": "Rounded brown shapes float on a cream ground, spread evenly from edge to edge. It has the warmth of a hide and the order of a print. Cream with floating brown islands. 18 or 20 mm.",
+    "whatYouSee": "Rounded brown shapes float on a cream ground, spread evenly from edge to edge. It has the warmth of a hide and the order of a print.",
+    "whereItSuits": "A study, a bar, or the front of a kitchen island.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Brown",
+    "colorCategory": "Brown",
+    "colorFamilies": [
+      "Cream & Gold",
+      "Dark"
+    ],
+    "rawFamilies": [
+      "cream",
+      "dark"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 565,
+    "startingPrice": 565,
+    "minPrice": 565,
+    "maxPrice": 960,
+    "image": "/exotic_marble_images/brazilian-bellisino-slab.webp",
+    "slabImage": "/exotic_marble_images/brazilian-bellisino-slab.webp",
+    "roomImage": "/exotic_marble_images/brazilian-bellisino-room.webp",
+    "kitchenImage": "/exotic_marble_images/brazilian-bellisino-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/brazilian-bellisino-slab.webp",
+      "/exotic_marble_images/brazilian-bellisino-room.webp",
+      "/exotic_marble_images/brazilian-bellisino-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Brazilian Bellisino. Cream with floating brown islands.",
+    "roomAlt": "Visualisation of a living hall with a wall of Brazilian Bellisino",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Brazilian Bellisino",
+    "pairsWellWith": [
+      "Bronze Marquino",
+      "Esprada",
+      "Midnight Avocado"
+    ],
+    "lighterShade": "A shade darker Midnight Avocado",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      118,
+      84,
+      60
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-midnight-avocado",
+    "slug": "midnight-avocado",
+    "name": "Midnight Avocado",
+    "tagline": "Sand on the move.",
+    "look": "Gold and beige, flowing on the diagonal. 18 or 20 mm.",
+    "description": "In spite of its dark name this is a light stone. Gold, beige and a little rust move across the slab in one diagonal current. Gold and beige, flowing on the diagonal. 18 or 20 mm.",
+    "whatYouSee": "In spite of its dark name this is a light stone. Gold, beige and a little rust move across the slab in one diagonal current.",
+    "whereItSuits": "Warm floors and lift lobbies. It is more forgiving of daily dust than a plain white.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Green",
+    "colorCategory": "Green",
+    "colorFamilies": [
+      "Cream & Gold"
+    ],
+    "rawFamilies": [
+      "cream"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 600,
+    "startingPrice": 600,
+    "minPrice": 600,
+    "maxPrice": 1000,
+    "image": "/exotic_marble_images/midnight-avocado-slab.webp",
+    "slabImage": "/exotic_marble_images/midnight-avocado-slab.webp",
+    "roomImage": "/exotic_marble_images/midnight-avocado-room.webp",
+    "kitchenImage": "/exotic_marble_images/midnight-avocado-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/midnight-avocado-slab.webp",
+      "/exotic_marble_images/midnight-avocado-room.webp",
+      "/exotic_marble_images/midnight-avocado-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Midnight Avocado. Gold and beige, flowing on the diagonal.",
+    "roomAlt": "Visualisation of a living hall with a wall of Midnight Avocado",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Midnight Avocado",
+    "pairsWellWith": [
+      "Giallo Siena",
+      "Bronze Macabus",
+      "Brescia da Palermo"
+    ],
+    "lighterShade": "A shade darker Honey Onyx",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": false,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      68,
+      118,
+      86
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-honey-onyx",
+    "slug": "honey-onyx",
+    "name": "Honey Onyx",
+    "tagline": "Honey, with a light inside.",
+    "look": "Honey bands that glow when lit from behind. Type: onyx. 18 or 20 mm.",
+    "description": "Fine bands of honey, cream and brown, cut across by one blue-grey ribbon and a web of white. It is an onyx, so light passes through it. Honey bands that glow when lit from behind. Type: onyx. 18 or 20 mm.",
+    "whatYouSee": "Fine bands of honey, cream and brown, cut across by one blue-grey ribbon and a web of white. It is an onyx, so light passes through it.",
+    "whereItSuits": "Put a light behind it: a bar, a mandir, a headboard, a reception desk.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Onyx",
+    "color": "Beige",
+    "colorCategory": "Beige",
+    "colorFamilies": [
+      "Cream & Gold"
+    ],
+    "rawFamilies": [
+      "cream"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 635,
+    "startingPrice": 635,
+    "minPrice": 635,
+    "maxPrice": 1040,
+    "image": "/exotic_marble_images/honey-onyx-slab.webp",
+    "slabImage": "/exotic_marble_images/honey-onyx-slab.webp",
+    "roomImage": "/exotic_marble_images/honey-onyx-room.webp",
+    "kitchenImage": "/exotic_marble_images/honey-onyx-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/honey-onyx-slab.webp",
+      "/exotic_marble_images/honey-onyx-room.webp",
+      "/exotic_marble_images/honey-onyx-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Honey Onyx. Honey bands that glow when lit from behind.",
+    "roomAlt": "Visualisation of a living hall with a wall of Honey Onyx",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Honey Onyx",
+    "pairsWellWith": [
+      "Glacier Onyx",
+      "Bronze Marquino",
+      "Panama Gold"
+    ],
+    "lighterShade": "A shade darker Glacier Onyx",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 8,
+    "isBacklit": true,
+    "rgb": [
+      210,
+      195,
+      165
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-glacier-onyx",
+    "slug": "glacier-onyx",
+    "name": "Glacier Onyx",
+    "tagline": "A thousand winters, stacked.",
+    "look": "Layer on layer of honey, white and wine. Type: onyx. 18 or 20 mm.",
+    "description": "Thin layers of honey, white, brown and a little wine red lie one above the other like pages. It is an onyx, so light passes through it. Layer on layer of honey, white and wine. Type: onyx. 18 or 20 mm.",
+    "whatYouSee": "Thin layers of honey, white, brown and a little wine red lie one above the other like pages. It is an onyx, so light passes through it.",
+    "whereItSuits": "A backlit panel, kept level like a landscape or turned upright like a curtain.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Onyx",
+    "color": "Green",
+    "colorCategory": "Green",
+    "colorFamilies": [
+      "Cream & Gold",
+      "Green"
+    ],
+    "rawFamilies": [
+      "cream",
+      "green"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 670,
+    "startingPrice": 670,
+    "minPrice": 670,
+    "maxPrice": 1080,
+    "image": "/exotic_marble_images/glacier-onyx-slab.webp",
+    "slabImage": "/exotic_marble_images/glacier-onyx-slab.webp",
+    "roomImage": "/exotic_marble_images/glacier-onyx-room.webp",
+    "kitchenImage": "/exotic_marble_images/glacier-onyx-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/glacier-onyx-slab.webp",
+      "/exotic_marble_images/glacier-onyx-room.webp",
+      "/exotic_marble_images/glacier-onyx-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Glacier Onyx. Layer on layer of honey, white and wine.",
+    "roomAlt": "Visualisation of a living hall with a wall of Glacier Onyx",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Glacier Onyx",
+    "pairsWellWith": [
+      "Honey Onyx",
+      "Mexican Wave",
+      "Belgium Black"
+    ],
+    "lighterShade": "A shade darker Gold Patagonia",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 9,
+    "isBacklit": true,
+    "rgb": [
+      68,
+      118,
+      86
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-gold-patagonia",
+    "slug": "gold-patagonia",
+    "name": "Gold Patagonia",
+    "tagline": "Where gold met smoke.",
+    "look": "Golden cream with black and smoky crystals. 18 or 20 mm.",
+    "description": "Large pale crystals broken up by black, smoke and gold. It is less a veined stone than a whole mineral collection in one piece. Golden cream with black and smoky crystals. 18 or 20 mm.",
+    "whatYouSee": "Large pale crystals broken up by black, smoke and gold. It is less a veined stone than a whole mineral collection in one piece.",
+    "whereItSuits": "One large piece, left whole: a dining table, an island, the wall behind a sofa.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Quartzite / Exotic",
+    "color": "Beige",
+    "colorCategory": "Beige",
+    "colorFamilies": [
+      "Cream & Gold",
+      "Dark"
+    ],
+    "rawFamilies": [
+      "cream",
+      "dark"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 255,
+    "startingPrice": 255,
+    "minPrice": 255,
+    "maxPrice": 620,
+    "image": "/exotic_marble_images/gold-patagonia-slab.webp",
+    "slabImage": "/exotic_marble_images/gold-patagonia-slab.webp",
+    "roomImage": "/exotic_marble_images/gold-patagonia-room.webp",
+    "kitchenImage": "/exotic_marble_images/gold-patagonia-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/gold-patagonia-slab.webp",
+      "/exotic_marble_images/gold-patagonia-room.webp",
+      "/exotic_marble_images/gold-patagonia-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Gold Patagonia. Golden cream with black and smoky crystals.",
+    "roomAlt": "Visualisation of a living hall with a wall of Gold Patagonia",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Gold Patagonia",
+    "pairsWellWith": [
+      "Panama Gold",
+      "Cosmopolitan",
+      "Bronze Marquino"
+    ],
+    "lighterShade": "A shade darker Daffodil Marbello",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 4,
+    "isBacklit": false,
+    "rgb": [
+      210,
+      195,
+      165
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-daffodil-marbello",
+    "slug": "daffodil-marbello",
+    "name": "Daffodil Marbello",
+    "tagline": "Yellow. No apologies.",
+    "look": "Deep yellow with one pale vein. 18 or 20 mm.",
+    "description": "A full saffron yellow, split by a single pale vein. It is a colour first and a pattern second. Deep yellow with one pale vein. 18 or 20 mm.",
+    "whatYouSee": "A full saffron yellow, split by a single pale vein. It is a colour first and a pattern second.",
+    "whereItSuits": "A powder room, a temple wall, a small space that deserves a big moment.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Beige",
+    "colorCategory": "Beige",
+    "colorFamilies": [
+      "Cream & Gold"
+    ],
+    "rawFamilies": [
+      "cream"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 290,
+    "startingPrice": 290,
+    "minPrice": 290,
+    "maxPrice": 660,
+    "image": "/exotic_marble_images/daffodil-marbello-slab.webp",
+    "slabImage": "/exotic_marble_images/daffodil-marbello-slab.webp",
+    "roomImage": "/exotic_marble_images/daffodil-marbello-room.webp",
+    "kitchenImage": "/exotic_marble_images/daffodil-marbello-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/daffodil-marbello-slab.webp",
+      "/exotic_marble_images/daffodil-marbello-room.webp",
+      "/exotic_marble_images/daffodil-marbello-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Daffodil Marbello. Deep yellow with one pale vein.",
+    "roomAlt": "Visualisation of a living hall with a wall of Daffodil Marbello",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Daffodil Marbello",
+    "pairsWellWith": [
+      "Belgium Black",
+      "Lilac",
+      "Verde Green"
+    ],
+    "lighterShade": "A shade darker Mexican Wave",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      210,
+      195,
+      165
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-mexican-wave",
+    "slug": "mexican-wave",
+    "name": "Mexican Wave",
+    "tagline": "The beach, folded.",
+    "look": "Caramel, white and sea blue in folds. 18 or 20 mm.",
+    "description": "Bands of caramel and white bend, fold back and run on above a stretch of sea blue. It looks like a coast seen from a plane. Caramel, white and sea blue in folds. 18 or 20 mm.",
+    "whatYouSee": "Bands of caramel and white bend, fold back and run on above a stretch of sea blue. It looks like a coast seen from a plane.",
+    "whereItSuits": "A long wall or a headboard, where the bands can run the full width.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Blue",
+    "colorCategory": "Blue",
+    "colorFamilies": [
+      "Cream & Gold",
+      "Blue"
+    ],
+    "rawFamilies": [
+      "cream",
+      "blue"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 325,
+    "startingPrice": 325,
+    "minPrice": 325,
+    "maxPrice": 700,
+    "image": "/exotic_marble_images/mexican-wave-slab.webp",
+    "slabImage": "/exotic_marble_images/mexican-wave-slab.webp",
+    "roomImage": "/exotic_marble_images/mexican-wave-room.webp",
+    "kitchenImage": "/exotic_marble_images/mexican-wave-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/mexican-wave-slab.webp",
+      "/exotic_marble_images/mexican-wave-room.webp",
+      "/exotic_marble_images/mexican-wave-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Mexican Wave. Caramel, white and sea blue in folds.",
+    "roomAlt": "Visualisation of a living hall with a wall of Mexican Wave",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Mexican Wave",
+    "pairsWellWith": [
+      "Aqua Lapis",
+      "Glacier Onyx",
+      "Blue Roma"
+    ],
+    "lighterShade": "A shade darker Brescia da Palermo",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      65,
+      102,
+      148
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-brescia-da-palermo",
+    "slug": "brescia-da-palermo",
+    "name": "Brescia da Palermo",
+    "tagline": "Sunlight on an old palace wall.",
+    "look": "Cream and terracotta, like old plaster. 18 or 20 mm.",
+    "description": "Cream and terracotta drift into each other, with small broken pieces in between. It feels like the wall of an old house that has seen a lot of sun. Cream and terracotta, like old plaster. 18 or 20 mm.",
+    "whatYouSee": "Cream and terracotta drift into each other, with small broken pieces in between. It feels like the wall of an old house that has seen a lot of sun.",
+    "whereItSuits": "Dining rooms and halls with wood and brass.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Red",
+    "colorCategory": "Red",
+    "colorFamilies": [
+      "Red & Pink",
+      "Cream & Gold"
+    ],
+    "rawFamilies": [
+      "red",
+      "cream"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 360,
+    "startingPrice": 360,
+    "minPrice": 360,
+    "maxPrice": 740,
+    "image": "/exotic_marble_images/brescia-da-palermo-slab.webp",
+    "slabImage": "/exotic_marble_images/brescia-da-palermo-slab.webp",
+    "roomImage": "/exotic_marble_images/brescia-da-palermo-room.webp",
+    "kitchenImage": "/exotic_marble_images/brescia-da-palermo-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/brescia-da-palermo-slab.webp",
+      "/exotic_marble_images/brescia-da-palermo-room.webp",
+      "/exotic_marble_images/brescia-da-palermo-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Brescia da Palermo. Cream and terracotta, like old plaster.",
+    "roomAlt": "Visualisation of a living hall with a wall of Brescia da Palermo",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Brescia da Palermo",
+    "pairsWellWith": [
+      "Verona Red",
+      "Giallo Siena",
+      "Bronze Macabus"
+    ],
+    "lighterShade": "A shade darker Verona Red",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      155,
+      58,
+      52
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-verona-red",
+    "slug": "verona-red",
+    "name": "Verona Red",
+    "tagline": "Evening sun, spread evenly.",
+    "look": "Soft peach red, even all over. 18 or 20 mm.",
+    "description": "A warm peach red with a fine, broken grain and no big veins at all. It is a red you can live with across a whole floor. Soft peach red, even all over. 18 or 20 mm.",
+    "whatYouSee": "A warm peach red with a fine, broken grain and no big veins at all. It is a red you can live with across a whole floor.",
+    "whereItSuits": "Floors, stairs and skirtings that should feel warm.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Red",
+    "colorCategory": "Red",
+    "colorFamilies": [
+      "Red & Pink"
+    ],
+    "rawFamilies": [
+      "red"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 395,
+    "startingPrice": 395,
+    "minPrice": 395,
+    "maxPrice": 780,
+    "image": "/exotic_marble_images/verona-red-slab.webp",
+    "slabImage": "/exotic_marble_images/verona-red-slab.webp",
+    "roomImage": "/exotic_marble_images/verona-red-room.webp",
+    "kitchenImage": "/exotic_marble_images/verona-red-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/verona-red-slab.webp",
+      "/exotic_marble_images/verona-red-room.webp",
+      "/exotic_marble_images/verona-red-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Verona Red. Soft peach red, even all over.",
+    "roomAlt": "Visualisation of a living hall with a wall of Verona Red",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Verona Red",
+    "pairsWellWith": [
+      "Brescia da Palermo",
+      "Bianco Oro",
+      "Michelangelo"
+    ],
+    "lighterShade": "A shade darker Rosso Damascus",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": false,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      155,
+      58,
+      52
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-rosso-damascus",
+    "slug": "rosso-damascus",
+    "name": "Rosso Damascus",
+    "tagline": "Red silk, torn open.",
+    "look": "Rust red, torn open by white. 18 or 20 mm.",
+    "description": "Deep rust and plum, with white and orange breaking through like light behind clouds. No part of the slab repeats another. Rust red, torn open by white. 18 or 20 mm.",
+    "whatYouSee": "Deep rust and plum, with white and orange breaking through like light behind clouds. No part of the slab repeats another.",
+    "whereItSuits": "The wall you see first when the door opens.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Red",
+    "colorCategory": "Red",
+    "colorFamilies": [
+      "Red & Pink"
+    ],
+    "rawFamilies": [
+      "red"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 430,
+    "startingPrice": 430,
+    "minPrice": 430,
+    "maxPrice": 820,
+    "image": "/exotic_marble_images/rosso-damascus-slab.webp",
+    "slabImage": "/exotic_marble_images/rosso-damascus-slab.webp",
+    "roomImage": "/exotic_marble_images/rosso-damascus-room.webp",
+    "kitchenImage": "/exotic_marble_images/rosso-damascus-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/rosso-damascus-slab.webp",
+      "/exotic_marble_images/rosso-damascus-room.webp",
+      "/exotic_marble_images/rosso-damascus-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Rosso Damascus. Rust red, torn open by white.",
+    "roomAlt": "Visualisation of a living hall with a wall of Rosso Damascus",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Rosso Damascus",
+    "pairsWellWith": [
+      "Opera Fantastico",
+      "Belgium Black",
+      "Brescia da Palermo"
+    ],
+    "lighterShade": "A shade darker Opera",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      155,
+      58,
+      52
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-opera",
+    "slug": "opera",
+    "name": "Opera",
+    "tagline": "Curtain up.",
+    "look": "Red and cream ribbons, standing upright. 18 or 20 mm.",
+    "description": "Ribbons of dark red, cream and white stand side by side like curtains on a stage. Our catalogue shows three slabs under this name, and no two look related, so choose this one by the slab. Red and cream ribbons, standing upright. 18 or 20 mm.",
+    "whatYouSee": "Ribbons of dark red, cream and white stand side by side like curtains on a stage. Our catalogue shows three slabs under this name, and no two look related, so choose this one by the slab.",
+    "whereItSuits": "Turn it upright and a low room feels taller.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Red",
+    "colorCategory": "Red",
+    "colorFamilies": [
+      "Red & Pink",
+      "White"
+    ],
+    "rawFamilies": [
+      "red",
+      "white"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 465,
+    "startingPrice": 465,
+    "minPrice": 465,
+    "maxPrice": 860,
+    "image": "/exotic_marble_images/opera-slab.webp",
+    "slabImage": "/exotic_marble_images/opera-slab.webp",
+    "roomImage": "/exotic_marble_images/opera-room.webp",
+    "kitchenImage": "/exotic_marble_images/opera-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/opera-slab.webp",
+      "/exotic_marble_images/opera-room.webp",
+      "/exotic_marble_images/opera-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Opera. Red and cream ribbons, standing upright.",
+    "roomAlt": "Visualisation of a living hall with a wall of Opera",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Opera",
+    "pairsWellWith": [
+      "Opera Fantastico",
+      "Rosso Damascus",
+      "Belgium Black"
+    ],
+    "lighterShade": "A shade darker Opera Fantastico",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      155,
+      58,
+      52
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-opera-fantastico",
+    "slug": "opera-fantastico",
+    "name": "Opera Fantastico",
+    "tagline": "One red river. Everything else steps back.",
+    "look": "Blush white, split by a deep red band. 18 or 20 mm.",
+    "description": "A pale, blushing ground with one deep red seam running through it, edged in gold. The calm parts make the red look richer. Blush white, split by a deep red band. 18 or 20 mm.",
+    "whatYouSee": "A pale, blushing ground with one deep red seam running through it, edged in gold. The calm parts make the red look richer.",
+    "whereItSuits": "Open two slabs like a book and the red spreads like wings.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Red",
+    "colorCategory": "Red",
+    "colorFamilies": [
+      "Red & Pink",
+      "White"
+    ],
+    "rawFamilies": [
+      "red",
+      "white"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 500,
+    "startingPrice": 500,
+    "minPrice": 500,
+    "maxPrice": 900,
+    "image": "/exotic_marble_images/opera-fantastico-slab.webp",
+    "slabImage": "/exotic_marble_images/opera-fantastico-slab.webp",
+    "roomImage": "/exotic_marble_images/opera-fantastico-room.webp",
+    "kitchenImage": "/exotic_marble_images/opera-fantastico-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/opera-fantastico-slab.webp",
+      "/exotic_marble_images/opera-fantastico-room.webp",
+      "/exotic_marble_images/opera-fantastico-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Opera Fantastico. Blush white, split by a deep red band.",
+    "roomAlt": "Visualisation of a living hall with a wall of Opera Fantastico",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Opera Fantastico",
+    "pairsWellWith": [
+      "Opera",
+      "Rosso Damascus",
+      "Amalfi Crystallo"
+    ],
+    "lighterShade": "A shade darker Botanic Velvet",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 11,
+    "isBacklit": false,
+    "rgb": [
+      155,
+      58,
+      52
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-botanic-velvet",
+    "slug": "botanic-velvet",
+    "name": "Botanic Velvet",
+    "tagline": "The horizon, seen from a train.",
+    "look": "Slate blue and peach in long layers. 18 or 20 mm.",
+    "description": "Long layers of slate blue, cream and peach slide past each other, broken once by a white splash. It is soft to look at and never still. Slate blue and peach in long layers. 18 or 20 mm.",
+    "whatYouSee": "Long layers of slate blue, cream and peach slide past each other, broken once by a white splash. It is soft to look at and never still.",
+    "whereItSuits": "Bathrooms and bedrooms, or the length of a corridor.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Blue",
+    "colorCategory": "Blue",
+    "colorFamilies": [
+      "Red & Pink",
+      "Blue"
+    ],
+    "rawFamilies": [
+      "red",
+      "blue"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 535,
+    "startingPrice": 535,
+    "minPrice": 535,
+    "maxPrice": 940,
+    "image": "/exotic_marble_images/botanic-velvet-slab.webp",
+    "slabImage": "/exotic_marble_images/botanic-velvet-slab.webp",
+    "roomImage": "/exotic_marble_images/botanic-velvet-room.webp",
+    "kitchenImage": "/exotic_marble_images/botanic-velvet-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/botanic-velvet-slab.webp",
+      "/exotic_marble_images/botanic-velvet-room.webp",
+      "/exotic_marble_images/botanic-velvet-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Botanic Velvet. Slate blue and peach in long layers.",
+    "roomAlt": "Visualisation of a living hall with a wall of Botanic Velvet",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Botanic Velvet",
+    "pairsWellWith": [
+      "Amalfi Crystallo",
+      "Orobico",
+      "Thale Aquarella"
+    ],
+    "lighterShade": "A shade darker Paonazzo",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": false,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      65,
+      102,
+      148
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-paonazzo",
+    "slug": "paonazzo",
+    "name": "Paonazzo",
+    "tagline": "Rust and amber, cracking through ice.",
+    "look": "Cool grey white with rust and amber veins. 18 or 20 mm.",
+    "description": "A cool ground in grey and white, with veins that go from amber to rust and then to black. Warm and cold in the same slab. Cool grey white with rust and amber veins. 18 or 20 mm.",
+    "whatYouSee": "A cool ground in grey and white, with veins that go from amber to rust and then to black. Warm and cold in the same slab.",
+    "whereItSuits": "It ties wood and steel together, so it sits well in open kitchens and living rooms.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "White",
+    "colorCategory": "White",
+    "colorFamilies": [
+      "White",
+      "Grey"
+    ],
+    "rawFamilies": [
+      "white",
+      "grey"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 570,
+    "startingPrice": 570,
+    "minPrice": 570,
+    "maxPrice": 980,
+    "image": "/exotic_marble_images/paonazzo-slab.webp",
+    "slabImage": "/exotic_marble_images/paonazzo-slab.webp",
+    "roomImage": "/exotic_marble_images/paonazzo-room.webp",
+    "kitchenImage": "/exotic_marble_images/paonazzo-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/paonazzo-slab.webp",
+      "/exotic_marble_images/paonazzo-room.webp",
+      "/exotic_marble_images/paonazzo-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Paonazzo. Cool grey white with rust and amber veins.",
+    "roomAlt": "Visualisation of a living hall with a wall of Paonazzo",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Paonazzo",
+    "pairsWellWith": [
+      "White Cloud",
+      "Sarren Collin",
+      "Bronze Marquino"
+    ],
+    "lighterShade": "A shade darker Tiffany Crystallo",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [
+      "Pavonazzo",
+      "Pavonazzo Marble",
+      "Paonazzo Marble"
+    ],
+    "topBackPanelRank": 2,
+    "isBacklit": false,
+    "rgb": [
+      232,
+      230,
+      226
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-tiffany-crystallo",
+    "slug": "tiffany-crystallo",
+    "name": "Tiffany Crystallo",
+    "tagline": "The shore of a green lake.",
+    "look": "Pale green meets white crystal. 18 or 20 mm.",
+    "description": "One side is smooth, pale green with thin white lines. The other is white crystal. A gold edge marks where the two met. Pale green meets white crystal. 18 or 20 mm.",
+    "whatYouSee": "One side is smooth, pale green with thin white lines. The other is white crystal. A gold edge marks where the two met.",
+    "whereItSuits": "Keep the slab whole, so that the border stays in the picture.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Quartzite / Exotic",
+    "color": "Green",
+    "colorCategory": "Green",
+    "colorFamilies": [
+      "Green",
+      "White"
+    ],
+    "rawFamilies": [
+      "green",
+      "white"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 605,
+    "startingPrice": 605,
+    "minPrice": 605,
+    "maxPrice": 1020,
+    "image": "/exotic_marble_images/tiffany-crystallo-slab.webp",
+    "slabImage": "/exotic_marble_images/tiffany-crystallo-slab.webp",
+    "roomImage": "/exotic_marble_images/tiffany-crystallo-room.webp",
+    "kitchenImage": "/exotic_marble_images/tiffany-crystallo-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/tiffany-crystallo-slab.webp",
+      "/exotic_marble_images/tiffany-crystallo-room.webp",
+      "/exotic_marble_images/tiffany-crystallo-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Tiffany Crystallo. Pale green meets white crystal.",
+    "roomAlt": "Visualisation of a living hall with a wall of Tiffany Crystallo",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Tiffany Crystallo",
+    "pairsWellWith": [
+      "Tiffany Green",
+      "Emerald Quartz",
+      "White Cloud"
+    ],
+    "lighterShade": "A shade darker Emerald Quartz",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      68,
+      118,
+      86
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-emerald-quartz",
+    "slug": "emerald-quartz",
+    "name": "Emerald Quartz",
+    "tagline": "Jade, stirred once.",
+    "look": "Pale jade with white swirls. 18 or 20 mm.",
+    "description": "A soft jade green, with white lines that curl through it like smoke in still air. The trade name says quartz, so ask us for its papers before you plan a counter with it. Pale jade with white swirls. 18 or 20 mm.",
+    "whatYouSee": "A soft jade green, with white lines that curl through it like smoke in still air. The trade name says quartz, so ask us for its papers before you plan a counter with it.",
+    "whereItSuits": "Bathrooms and dressing rooms, with pale wood and white plaster.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Quartzite / Exotic",
+    "color": "Green",
+    "colorCategory": "Green",
+    "colorFamilies": [
+      "Green"
+    ],
+    "rawFamilies": [
+      "green"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 640,
+    "startingPrice": 640,
+    "minPrice": 640,
+    "maxPrice": 1060,
+    "image": "/exotic_marble_images/emerald-quartz-slab.webp",
+    "slabImage": "/exotic_marble_images/emerald-quartz-slab.webp",
+    "roomImage": "/exotic_marble_images/emerald-quartz-room.webp",
+    "kitchenImage": "/exotic_marble_images/emerald-quartz-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/emerald-quartz-slab.webp",
+      "/exotic_marble_images/emerald-quartz-room.webp",
+      "/exotic_marble_images/emerald-quartz-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Emerald Quartz. Pale jade with white swirls.",
+    "roomAlt": "Visualisation of a living hall with a wall of Emerald Quartz",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Emerald Quartz",
+    "pairsWellWith": [
+      "Tiffany Crystallo",
+      "Amazon Green",
+      "Picasso"
+    ],
+    "lighterShade": "A shade darker Amazon Green",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      68,
+      118,
+      86
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-amazon-green",
+    "slug": "amazon-green",
+    "name": "Amazon Green",
+    "tagline": "A white river through a green country.",
+    "look": "Sage green with a white river through it. Type: quartzite. 18 or 20 mm.",
+    "description": "A quartzite in deep sage green. A river of white crystal crosses the slab, and rings of fine lines follow it on both sides. Sage green with a white river through it. Type: quartzite. 18 or 20 mm.",
+    "whatYouSee": "A quartzite in deep sage green. A river of white crystal crosses the slab, and rings of fine lines follow it on both sides.",
+    "whereItSuits": "Quartzite is harder than marble, so this one can work on a counter as well as on a wall.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Quartzite",
+    "color": "Green",
+    "colorCategory": "Green",
+    "colorFamilies": [
+      "Green"
+    ],
+    "rawFamilies": [
+      "green"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 675,
+    "startingPrice": 675,
+    "minPrice": 675,
+    "maxPrice": 600,
+    "image": "/exotic_marble_images/amazon-green-slab.webp",
+    "slabImage": "/exotic_marble_images/amazon-green-slab.webp",
+    "roomImage": "/exotic_marble_images/amazon-green-room.webp",
+    "kitchenImage": "/exotic_marble_images/amazon-green-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/amazon-green-slab.webp",
+      "/exotic_marble_images/amazon-green-room.webp",
+      "/exotic_marble_images/amazon-green-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Amazon Green. Sage green with a white river through it.",
+    "roomAlt": "Visualisation of a living hall with a wall of Amazon Green",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Amazon Green",
+    "pairsWellWith": [
+      "Emerald Quartz",
+      "Da Vinci Green",
+      "White Cloud"
+    ],
+    "lighterShade": "A shade darker Da Vinci Green",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [
+      "Amazon Green Quartzite",
+      "Amazon Green Marble"
+    ],
+    "topBackPanelRank": 3,
+    "isBacklit": false,
+    "rgb": [
+      68,
+      118,
+      86
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-da-vinci-green",
+    "slug": "da-vinci-green",
+    "name": "Da Vinci Green",
+    "tagline": "The sea, ten metres down.",
+    "look": "Sea green, layer under layer. 18 or 20 mm.",
+    "description": "Green that shifts to blue and back, in clear layers crossed by thin dark lines. It has depth, like water over rock. Sea green, layer under layer. 18 or 20 mm.",
+    "whatYouSee": "Green that shifts to blue and back, in clear layers crossed by thin dark lines. It has depth, like water over rock.",
+    "whereItSuits": "A shower wall, a bar, or a room with a view of trees.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Green",
+    "colorCategory": "Green",
+    "colorFamilies": [
+      "Green",
+      "Blue"
+    ],
+    "rawFamilies": [
+      "green",
+      "blue"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 260,
+    "startingPrice": 260,
+    "minPrice": 260,
+    "maxPrice": 640,
+    "image": "/exotic_marble_images/da-vinci-green-slab.webp",
+    "slabImage": "/exotic_marble_images/da-vinci-green-slab.webp",
+    "roomImage": "/exotic_marble_images/da-vinci-green-room.webp",
+    "kitchenImage": "/exotic_marble_images/da-vinci-green-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/da-vinci-green-slab.webp",
+      "/exotic_marble_images/da-vinci-green-room.webp",
+      "/exotic_marble_images/da-vinci-green-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Da Vinci Green. Sea green, layer under layer.",
+    "roomAlt": "Visualisation of a living hall with a wall of Da Vinci Green",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Da Vinci Green",
+    "pairsWellWith": [
+      "Amazon Green",
+      "Aqua Lapis",
+      "Gold Patagonia"
+    ],
+    "lighterShade": "A shade darker Aqua Lapis",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      68,
+      118,
+      86
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-aqua-lapis",
+    "slug": "aqua-lapis",
+    "name": "Aqua Lapis",
+    "tagline": "A map of a country nobody has found.",
+    "look": "Sky blue and cream, like a map. 18 or 20 mm.",
+    "description": "Soft blue and cream meet in shapes like coastlines. There is almost no line work in it, only two colours deciding where to stop. Sky blue and cream, like a map. 18 or 20 mm.",
+    "whatYouSee": "Soft blue and cream meet in shapes like coastlines. There is almost no line work in it, only two colours deciding where to stop.",
+    "whereItSuits": "Bathrooms, pool houses, and any wall that should make people smile.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Blue",
+    "colorCategory": "Blue",
+    "colorFamilies": [
+      "Blue",
+      "White"
+    ],
+    "rawFamilies": [
+      "blue",
+      "white"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 295,
+    "startingPrice": 295,
+    "minPrice": 295,
+    "maxPrice": 680,
+    "image": "/exotic_marble_images/aqua-lapis-slab.webp",
+    "slabImage": "/exotic_marble_images/aqua-lapis-slab.webp",
+    "roomImage": "/exotic_marble_images/aqua-lapis-room.webp",
+    "kitchenImage": "/exotic_marble_images/aqua-lapis-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/aqua-lapis-slab.webp",
+      "/exotic_marble_images/aqua-lapis-room.webp",
+      "/exotic_marble_images/aqua-lapis-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Aqua Lapis. Sky blue and cream, like a map.",
+    "roomAlt": "Visualisation of a living hall with a wall of Aqua Lapis",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Aqua Lapis",
+    "pairsWellWith": [
+      "Azul Bahia",
+      "Mexican Wave",
+      "Thale Aquarella"
+    ],
+    "lighterShade": "A shade darker Azul Bahia",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      65,
+      102,
+      148
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-azul-bahia",
+    "slug": "azul-bahia",
+    "name": "Azul Bahia",
+    "tagline": "Storm water, breaking on rock.",
+    "look": "Deep blue, broken by cream and black. 18 or 20 mm.",
+    "description": "Patches of strong, inky blue sit in cream and grey, with black along the edges. The blue changes as you walk past it. Deep blue, broken by cream and black. 18 or 20 mm.",
+    "whatYouSee": "Patches of strong, inky blue sit in cream and grey, with black along the edges. The blue changes as you walk past it.",
+    "whereItSuits": "One island or one wall. It will be what people talk about.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Blue",
+    "colorCategory": "Blue",
+    "colorFamilies": [
+      "Blue"
+    ],
+    "rawFamilies": [
+      "blue"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 330,
+    "startingPrice": 330,
+    "minPrice": 330,
+    "maxPrice": 720,
+    "image": "/exotic_marble_images/azul-bahia-slab.webp",
+    "slabImage": "/exotic_marble_images/azul-bahia-slab.webp",
+    "roomImage": "/exotic_marble_images/azul-bahia-room.webp",
+    "kitchenImage": "/exotic_marble_images/azul-bahia-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/azul-bahia-slab.webp",
+      "/exotic_marble_images/azul-bahia-room.webp",
+      "/exotic_marble_images/azul-bahia-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Azul Bahia. Deep blue, broken by cream and black.",
+    "roomAlt": "Visualisation of a living hall with a wall of Azul Bahia",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Azul Bahia",
+    "pairsWellWith": [
+      "Aqua Lapis",
+      "Cosmopolitan",
+      "White Cloud"
+    ],
+    "lighterShade": "A shade darker Blue Roma",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 10,
+    "isBacklit": false,
+    "rgb": [
+      65,
+      102,
+      148
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-blue-roma",
+    "slug": "blue-roma",
+    "name": "Blue Roma",
+    "tagline": "Rain on a window, lit by gold.",
+    "look": "Smoky blue with a net of gold. 18 or 20 mm.",
+    "description": "A smoky blue-grey ground, as if seen through rain, with gold and cream cracks running over it. Quiet in the evening, warm in the sun. Smoky blue with a net of gold. 18 or 20 mm.",
+    "whatYouSee": "A smoky blue-grey ground, as if seen through rain, with gold and cream cracks running over it. Quiet in the evening, warm in the sun.",
+    "whereItSuits": "Living room walls and fireplaces, with brass and walnut.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Blue",
+    "colorCategory": "Blue",
+    "colorFamilies": [
+      "Blue",
+      "Grey"
+    ],
+    "rawFamilies": [
+      "blue",
+      "grey"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 365,
+    "startingPrice": 365,
+    "minPrice": 365,
+    "maxPrice": 760,
+    "image": "/exotic_marble_images/blue-roma-slab.webp",
+    "slabImage": "/exotic_marble_images/blue-roma-slab.webp",
+    "roomImage": "/exotic_marble_images/blue-roma-room.webp",
+    "kitchenImage": "/exotic_marble_images/blue-roma-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/blue-roma-slab.webp",
+      "/exotic_marble_images/blue-roma-room.webp",
+      "/exotic_marble_images/blue-roma-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Blue Roma. Smoky blue with a net of gold.",
+    "roomAlt": "Visualisation of a living hall with a wall of Blue Roma",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Blue Roma",
+    "pairsWellWith": [
+      "Sarren Collin",
+      "Four Season",
+      "Mexican Wave"
+    ],
+    "lighterShade": "A shade darker Tiffany Quartz",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 12,
+    "isBacklit": false,
+    "rgb": [
+      65,
+      102,
+      148
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-tiffany-quartz",
+    "slug": "tiffany-quartz",
+    "name": "Tiffany Quartz",
+    "tagline": "Ice blue, melting at the edge.",
+    "look": "Ice blue fading to grey, with a black fringe. 18 or 20 mm.",
+    "description": "Large, clear fields of ice blue and warm grey, with a torn edge of black and white in one corner. The trade name says quartz, so ask us for its papers before you plan a counter with it. Ice blue fading to grey, with a black fringe. 18 or 20 mm.",
+    "whatYouSee": "Large, clear fields of ice blue and warm grey, with a torn edge of black and white in one corner. The trade name says quartz, so ask us for its papers before you plan a counter with it.",
+    "whereItSuits": "A long dining wall, where the empty part can breathe.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Quartzite / Exotic",
+    "color": "Blue",
+    "colorCategory": "Blue",
+    "colorFamilies": [
+      "Blue",
+      "White"
+    ],
+    "rawFamilies": [
+      "blue",
+      "white"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 400,
+    "startingPrice": 400,
+    "minPrice": 400,
+    "maxPrice": 800,
+    "image": "/exotic_marble_images/tiffany-quartz-slab.webp",
+    "slabImage": "/exotic_marble_images/tiffany-quartz-slab.webp",
+    "roomImage": "/exotic_marble_images/tiffany-quartz-room.webp",
+    "kitchenImage": "/exotic_marble_images/tiffany-quartz-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/tiffany-quartz-slab.webp",
+      "/exotic_marble_images/tiffany-quartz-room.webp",
+      "/exotic_marble_images/tiffany-quartz-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Tiffany Quartz. Ice blue fading to grey, with a black fringe.",
+    "roomAlt": "Visualisation of a living hall with a wall of Tiffany Quartz",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Tiffany Quartz",
+    "pairsWellWith": [
+      "Aqua Lapis",
+      "Amalfi Crystallo",
+      "Belgium Black"
+    ],
+    "lighterShade": "A shade darker Amalfi Crystallo",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      65,
+      102,
+      148
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-amalfi-crystallo",
+    "slug": "amalfi-crystallo",
+    "name": "Amalfi Crystallo",
+    "tagline": "One long brush stroke, grey to pink.",
+    "look": "Grey and mauve with pink brush strokes. 18 or 20 mm.",
+    "description": "Grey, mauve and white in wide diagonal strokes, with pink and pale blue underneath. It looks as if the painter changed brushes halfway. Grey and mauve with pink brush strokes. 18 or 20 mm.",
+    "whatYouSee": "Grey, mauve and white in wide diagonal strokes, with pink and pale blue underneath. It looks as if the painter changed brushes halfway.",
+    "whereItSuits": "A headboard wall, a salon, a restaurant booth.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Quartzite / Exotic",
+    "color": "Pink",
+    "colorCategory": "Pink",
+    "colorFamilies": [
+      "Grey",
+      "Red & Pink"
+    ],
+    "rawFamilies": [
+      "grey",
+      "red"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 435,
+    "startingPrice": 435,
+    "minPrice": 435,
+    "maxPrice": 840,
+    "image": "/exotic_marble_images/amalfi-crystallo-slab.webp",
+    "slabImage": "/exotic_marble_images/amalfi-crystallo-slab.webp",
+    "roomImage": "/exotic_marble_images/amalfi-crystallo-room.webp",
+    "kitchenImage": "/exotic_marble_images/amalfi-crystallo-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/amalfi-crystallo-slab.webp",
+      "/exotic_marble_images/amalfi-crystallo-room.webp",
+      "/exotic_marble_images/amalfi-crystallo-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Amalfi Crystallo. Grey and mauve with pink brush strokes.",
+    "roomAlt": "Visualisation of a living hall with a wall of Amalfi Crystallo",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Amalfi Crystallo",
+    "pairsWellWith": [
+      "Botanic Velvet",
+      "Opera Fantastico",
+      "Tiffany Quartz"
+    ],
+    "lighterShade": "A shade darker Four Season",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      205,
+      160,
+      168
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-four-season",
+    "slug": "four-season",
+    "name": "Four Season",
+    "tagline": "Fog above. Gold below.",
+    "look": "Grey above, gold below. 18 or 20 mm.",
+    "description": "Blue-grey at the top of the slab, darker in the middle, and bright gold lines gathered at the bottom. One slab, several seasons. Grey above, gold below. 18 or 20 mm.",
+    "whatYouSee": "Blue-grey at the top of the slab, darker in the middle, and bright gold lines gathered at the bottom. One slab, several seasons.",
+    "whereItSuits": "Keep it whole and level, behind a console or a television.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Grey",
+    "colorCategory": "Grey",
+    "colorFamilies": [
+      "Grey"
+    ],
+    "rawFamilies": [
+      "grey"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 470,
+    "startingPrice": 470,
+    "minPrice": 470,
+    "maxPrice": 880,
+    "image": "/exotic_marble_images/four-season-slab.webp",
+    "slabImage": "/exotic_marble_images/four-season-slab.webp",
+    "roomImage": "/exotic_marble_images/four-season-room.webp",
+    "kitchenImage": "/exotic_marble_images/four-season-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/four-season-slab.webp",
+      "/exotic_marble_images/four-season-room.webp",
+      "/exotic_marble_images/four-season-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Four Season. Grey above, gold below.",
+    "roomAlt": "Visualisation of a living hall with a wall of Four Season",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Four Season",
+    "pairsWellWith": [
+      "Blue Roma",
+      "Sarren Collin",
+      "Panama Gold"
+    ],
+    "lighterShade": "A shade darker Orobico",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 13,
+    "isBacklit": false,
+    "rgb": [
+      135,
+      138,
+      140
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-orobico",
+    "slug": "orobico",
+    "name": "Orobico",
+    "tagline": "The tide, stopped halfway.",
+    "look": "Grey and black waves with rust lines. 18 or 20 mm.",
+    "description": "Waves of pale grey, silver and near black roll across the slab, outlined here and there in rust. Full of movement but short on colour, so it is easy to live with. Grey and black waves with rust lines. 18 or 20 mm.",
+    "whatYouSee": "Waves of pale grey, silver and near black roll across the slab, outlined here and there in rust. Full of movement but short on colour, so it is easy to live with.",
+    "whereItSuits": "Fireplaces, bathrooms, and floors for people who are not shy.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Grey",
+    "colorCategory": "Grey",
+    "colorFamilies": [
+      "Grey"
+    ],
+    "rawFamilies": [
+      "grey"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 505,
+    "startingPrice": 505,
+    "minPrice": 505,
+    "maxPrice": 920,
+    "image": "/exotic_marble_images/orobico-slab.webp",
+    "slabImage": "/exotic_marble_images/orobico-slab.webp",
+    "roomImage": "/exotic_marble_images/orobico-room.webp",
+    "kitchenImage": "/exotic_marble_images/orobico-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/orobico-slab.webp",
+      "/exotic_marble_images/orobico-room.webp",
+      "/exotic_marble_images/orobico-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Orobico. Grey and black waves with rust lines.",
+    "roomAlt": "Visualisation of a living hall with a wall of Orobico",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Orobico",
+    "pairsWellWith": [
+      "Amron",
+      "White Cloud",
+      "Botanic Velvet"
+    ],
+    "lighterShade": "A shade darker Amron",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": false,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      135,
+      138,
+      140
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-amron",
+    "slug": "amron",
+    "name": "Amron",
+    "tagline": "Poured, not drawn.",
+    "look": "Black and white, poured like paint. 18 or 20 mm.",
+    "description": "White and charcoal flow into each other in short, quick streaks, then turn into eddies in one corner. Graphic from far away, detailed up close. Black and white, poured like paint. 18 or 20 mm.",
+    "whatYouSee": "White and charcoal flow into each other in short, quick streaks, then turn into eddies in one corner. Graphic from far away, detailed up close.",
+    "whereItSuits": "Black and white rooms that need one thing to move.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "White",
+    "colorCategory": "White",
+    "colorFamilies": [
+      "Grey",
+      "White",
+      "Dark"
+    ],
+    "rawFamilies": [
+      "grey",
+      "white",
+      "dark"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 540,
+    "startingPrice": 540,
+    "minPrice": 540,
+    "maxPrice": 960,
+    "image": "/exotic_marble_images/amron-slab.webp",
+    "slabImage": "/exotic_marble_images/amron-slab.webp",
+    "roomImage": "/exotic_marble_images/amron-room.webp",
+    "kitchenImage": "/exotic_marble_images/amron-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/amron-slab.webp",
+      "/exotic_marble_images/amron-room.webp",
+      "/exotic_marble_images/amron-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Amron. Black and white, poured like paint.",
+    "roomAlt": "Visualisation of a living hall with a wall of Amron",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Amron",
+    "pairsWellWith": [
+      "Picasso",
+      "Belgium Black",
+      "Orobico"
+    ],
+    "lighterShade": "A shade darker Grigio Arbescato",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      232,
+      230,
+      226
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-grigio-arbescato",
+    "slug": "grigio-arbescato",
+    "name": "Grigio Arbescato",
+    "tagline": "River stones, set in gold.",
+    "look": "Warm grey stones with gold between. 18 or 20 mm.",
+    "description": "Round grey and beige pieces packed close together, with gold, wine and white in the gaps. It has the depth of a riverbed. Warm grey stones with gold between. 18 or 20 mm.",
+    "whatYouSee": "Round grey and beige pieces packed close together, with gold, wine and white in the gaps. It has the depth of a riverbed.",
+    "whereItSuits": "Floors and lobbies where a plain grey would feel flat.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Grey",
+    "colorCategory": "Grey",
+    "colorFamilies": [
+      "Grey"
+    ],
+    "rawFamilies": [
+      "grey"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 575,
+    "startingPrice": 575,
+    "minPrice": 575,
+    "maxPrice": 1000,
+    "image": "/exotic_marble_images/grigio-arbescato-slab.webp",
+    "slabImage": "/exotic_marble_images/grigio-arbescato-slab.webp",
+    "roomImage": "/exotic_marble_images/grigio-arbescato-room.webp",
+    "kitchenImage": "/exotic_marble_images/grigio-arbescato-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/grigio-arbescato-slab.webp",
+      "/exotic_marble_images/grigio-arbescato-room.webp",
+      "/exotic_marble_images/grigio-arbescato-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Grigio Arbescato. Warm grey stones with gold between.",
+    "roomAlt": "Visualisation of a living hall with a wall of Grigio Arbescato",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Grigio Arbescato",
+    "pairsWellWith": [
+      "Sarren Collin",
+      "Paonazzo",
+      "Bronze Macabus"
+    ],
+    "lighterShade": "A shade darker Sarren Collin",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": false,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      135,
+      138,
+      140
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-sarren-collin",
+    "slug": "sarren-collin",
+    "name": "Sarren Collin",
+    "tagline": "Storm clouds, gold lightning.",
+    "look": "Storm grey with lightning in gold. 18 or 20 mm.",
+    "description": "A deep, soft grey that looks like cloud, with gold veins branching across it like lightning. Storm grey with lightning in gold. 18 or 20 mm.",
+    "whatYouSee": "A deep, soft grey that looks like cloud, with gold veins branching across it like lightning.",
+    "whereItSuits": "Living rooms, libraries and lift lobbies. It makes brass look at home.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Grey",
+    "colorCategory": "Grey",
+    "colorFamilies": [
+      "Grey"
+    ],
+    "rawFamilies": [
+      "grey"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 610,
+    "startingPrice": 610,
+    "minPrice": 610,
+    "maxPrice": 1040,
+    "image": "/exotic_marble_images/sarren-collin-slab.webp",
+    "slabImage": "/exotic_marble_images/sarren-collin-slab.webp",
+    "roomImage": "/exotic_marble_images/sarren-collin-room.webp",
+    "kitchenImage": "/exotic_marble_images/sarren-collin-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/sarren-collin-slab.webp",
+      "/exotic_marble_images/sarren-collin-room.webp",
+      "/exotic_marble_images/sarren-collin-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Sarren Collin. Storm grey with lightning in gold.",
+    "roomAlt": "Visualisation of a living hall with a wall of Sarren Collin",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Sarren Collin",
+    "pairsWellWith": [
+      "Blue Roma",
+      "Four Season",
+      "Panama Gold"
+    ],
+    "lighterShade": "A shade darker Sky Blue Temptation",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      135,
+      138,
+      140
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-sky-blue-temptation",
+    "slug": "sky-blue-temptation",
+    "name": "Sky Blue Temptation",
+    "tagline": "Night rain on slate.",
+    "look": "Slate blue with white and gold threads. 18 or 20 mm.",
+    "description": "Dark slate, cut into small pieces by white threads, with yellow gold along the top and pale bands running down. Much darker and richer than its name suggests. Slate blue with white and gold threads. 18 or 20 mm.",
+    "whatYouSee": "Dark slate, cut into small pieces by white threads, with yellow gold along the top and pale bands running down. Much darker and richer than its name suggests.",
+    "whereItSuits": "A study, a bar or a main bathroom.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Blue",
+    "colorCategory": "Blue",
+    "colorFamilies": [
+      "Grey",
+      "Blue",
+      "Dark"
+    ],
+    "rawFamilies": [
+      "grey",
+      "blue",
+      "dark"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 645,
+    "startingPrice": 645,
+    "minPrice": 645,
+    "maxPrice": 1080,
+    "image": "/exotic_marble_images/sky-blue-temptation-slab.webp",
+    "slabImage": "/exotic_marble_images/sky-blue-temptation-slab.webp",
+    "roomImage": "/exotic_marble_images/sky-blue-temptation-room.webp",
+    "kitchenImage": "/exotic_marble_images/sky-blue-temptation-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/sky-blue-temptation-slab.webp",
+      "/exotic_marble_images/sky-blue-temptation-room.webp",
+      "/exotic_marble_images/sky-blue-temptation-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Sky Blue Temptation. Slate blue with white and gold threads.",
+    "roomAlt": "Visualisation of a living hall with a wall of Sky Blue Temptation",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Sky Blue Temptation",
+    "pairsWellWith": [
+      "Verde Green",
+      "Cosmopolitan",
+      "Blue Roma"
+    ],
+    "lighterShade": "A shade darker Opera Sarren Collin",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      65,
+      102,
+      148
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-opera-sarren-collin",
+    "slug": "opera-sarren-collin",
+    "name": "Opera Sarren Collin",
+    "tagline": "A mosaic nobody had to lay.",
+    "look": "A mosaic of rust, grey and blue pieces. 18 or 20 mm.",
+    "description": "Broken pieces of rust, cream and slate, and one large pale blue stone, all set in a warm brown. Nature laid this mosaic. A mosaic of rust, grey and blue pieces. 18 or 20 mm.",
+    "whatYouSee": "Broken pieces of rust, cream and slate, and one large pale blue stone, all set in a warm brown. Nature laid this mosaic.",
+    "whereItSuits": "A tabletop, or a wall you can stand in front of for a long time.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Red",
+    "colorCategory": "Red",
+    "colorFamilies": [
+      "Dark",
+      "Red & Pink"
+    ],
+    "rawFamilies": [
+      "dark",
+      "red"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 680,
+    "startingPrice": 680,
+    "minPrice": 680,
+    "maxPrice": 620,
+    "image": "/exotic_marble_images/opera-sarren-collin-slab.webp",
+    "slabImage": "/exotic_marble_images/opera-sarren-collin-slab.webp",
+    "roomImage": "/exotic_marble_images/opera-sarren-collin-room.webp",
+    "kitchenImage": "/exotic_marble_images/opera-sarren-collin-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/opera-sarren-collin-slab.webp",
+      "/exotic_marble_images/opera-sarren-collin-room.webp",
+      "/exotic_marble_images/opera-sarren-collin-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Opera Sarren Collin. A mosaic of rust, grey and blue pieces.",
+    "roomAlt": "Visualisation of a living hall with a wall of Opera Sarren Collin",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Opera Sarren Collin",
+    "pairsWellWith": [
+      "Sarren Collin",
+      "Opera",
+      "Esprada"
+    ],
+    "lighterShade": "A shade darker Esprada",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      155,
+      58,
+      52
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-esprada",
+    "slug": "esprada",
+    "name": "Esprada",
+    "tagline": "Embers under ash.",
+    "look": "Brown-grey with fine orange lines. 18 or 20 mm.",
+    "description": "A brown-grey ground with hair-thin orange lines, as regular as rain, and one white crack across it. Dark, but warm. Brown-grey with fine orange lines. 18 or 20 mm.",
+    "whatYouSee": "A brown-grey ground with hair-thin orange lines, as regular as rain, and one white crack across it. Dark, but warm.",
+    "whereItSuits": "Floors and walls in rooms with low evening light.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Brown",
+    "colorCategory": "Brown",
+    "colorFamilies": [
+      "Dark"
+    ],
+    "rawFamilies": [
+      "dark"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 265,
+    "startingPrice": 265,
+    "minPrice": 265,
+    "maxPrice": 660,
+    "image": "/exotic_marble_images/esprada-slab.webp",
+    "slabImage": "/exotic_marble_images/esprada-slab.webp",
+    "roomImage": "/exotic_marble_images/esprada-room.webp",
+    "kitchenImage": "/exotic_marble_images/esprada-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/esprada-slab.webp",
+      "/exotic_marble_images/esprada-room.webp",
+      "/exotic_marble_images/esprada-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Esprada. Brown-grey with fine orange lines.",
+    "roomAlt": "Visualisation of a living hall with a wall of Esprada",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Esprada",
+    "pairsWellWith": [
+      "Bronze Macabus",
+      "Brazilian Bellisino",
+      "Tiffany Green"
+    ],
+    "lighterShade": "A shade darker Bronze Macabus",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      118,
+      84,
+      60
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-bronze-macabus",
+    "slug": "bronze-macabus",
+    "name": "Bronze Macabus",
+    "tagline": "Old bronze, cracked by light.",
+    "look": "Olive brown under a cream web. 18 or 20 mm.",
+    "description": "Rounded olive-brown shapes in a web of cream, like light on the floor of a forest. Olive brown under a cream web. 18 or 20 mm.",
+    "whatYouSee": "Rounded olive-brown shapes in a web of cream, like light on the floor of a forest.",
+    "whereItSuits": "Warm floors and stairs, offices, reading rooms.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Brown",
+    "colorCategory": "Brown",
+    "colorFamilies": [
+      "Dark",
+      "Cream & Gold"
+    ],
+    "rawFamilies": [
+      "dark",
+      "cream"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 300,
+    "startingPrice": 300,
+    "minPrice": 300,
+    "maxPrice": 700,
+    "image": "/exotic_marble_images/bronze-macabus-slab.webp",
+    "slabImage": "/exotic_marble_images/bronze-macabus-slab.webp",
+    "roomImage": "/exotic_marble_images/bronze-macabus-room.webp",
+    "kitchenImage": "/exotic_marble_images/bronze-macabus-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/bronze-macabus-slab.webp",
+      "/exotic_marble_images/bronze-macabus-room.webp",
+      "/exotic_marble_images/bronze-macabus-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Bronze Macabus. Olive brown under a cream web.",
+    "roomAlt": "Visualisation of a living hall with a wall of Bronze Macabus",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Bronze Macabus",
+    "pairsWellWith": [
+      "Giallo Siena",
+      "Esprada",
+      "Bianco Oro"
+    ],
+    "lighterShade": "A shade darker Bronze Marquino",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": false,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      118,
+      84,
+      60
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-bronze-marquino",
+    "slug": "bronze-marquino",
+    "name": "Bronze Marquino",
+    "tagline": "One white strike across the dark.",
+    "look": "Dark brown, struck by a white diagonal. 18 or 20 mm.",
+    "description": "A dark, fine-grained brown, crossed by one heavy white stroke and many light ones, all on the same diagonal. Dark brown, struck by a white diagonal. 18 or 20 mm.",
+    "whatYouSee": "A dark, fine-grained brown, crossed by one heavy white stroke and many light ones, all on the same diagonal.",
+    "whereItSuits": "Open two slabs like a book and the white strokes meet in a V.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Brown",
+    "colorCategory": "Brown",
+    "colorFamilies": [
+      "Dark"
+    ],
+    "rawFamilies": [
+      "dark"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 335,
+    "startingPrice": 335,
+    "minPrice": 335,
+    "maxPrice": 740,
+    "image": "/exotic_marble_images/bronze-marquino-slab.webp",
+    "slabImage": "/exotic_marble_images/bronze-marquino-slab.webp",
+    "roomImage": "/exotic_marble_images/bronze-marquino-room.webp",
+    "kitchenImage": "/exotic_marble_images/bronze-marquino-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/bronze-marquino-slab.webp",
+      "/exotic_marble_images/bronze-marquino-room.webp",
+      "/exotic_marble_images/bronze-marquino-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Bronze Marquino. Dark brown, struck by a white diagonal.",
+    "roomAlt": "Visualisation of a living hall with a wall of Bronze Marquino",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Bronze Marquino",
+    "pairsWellWith": [
+      "Gold Patagonia",
+      "Honey Onyx",
+      "Paonazzo"
+    ],
+    "lighterShade": "A shade darker Panama Gold",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": 14,
+    "isBacklit": false,
+    "rgb": [
+      118,
+      84,
+      60
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-panama-gold",
+    "slug": "panama-gold",
+    "name": "Panama Gold",
+    "tagline": "Lava, the moment it cooled.",
+    "look": "Black and burnt gold, like lava cooling. 18 or 20 mm.",
+    "description": "Black fields with burnt gold pushing between them, veined and glowing. If you want one stone that feels like evening, this is it. Black and burnt gold, like lava cooling. 18 or 20 mm.",
+    "whatYouSee": "Black fields with burnt gold pushing between them, veined and glowing. If you want one stone that feels like evening, this is it.",
+    "whereItSuits": "Bars, media rooms, the wall behind a dining table.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Black",
+    "colorCategory": "Black",
+    "colorFamilies": [
+      "Dark",
+      "Cream & Gold"
+    ],
+    "rawFamilies": [
+      "dark",
+      "cream"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 370,
+    "startingPrice": 370,
+    "minPrice": 370,
+    "maxPrice": 780,
+    "image": "/exotic_marble_images/panama-gold-slab.webp",
+    "slabImage": "/exotic_marble_images/panama-gold-slab.webp",
+    "roomImage": "/exotic_marble_images/panama-gold-room.webp",
+    "kitchenImage": "/exotic_marble_images/panama-gold-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/panama-gold-slab.webp",
+      "/exotic_marble_images/panama-gold-room.webp",
+      "/exotic_marble_images/panama-gold-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Panama Gold. Black and burnt gold, like lava cooling.",
+    "roomAlt": "Visualisation of a living hall with a wall of Panama Gold",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Panama Gold",
+    "pairsWellWith": [
+      "Sarren Collin",
+      "Honey Onyx",
+      "Gold Patagonia"
+    ],
+    "lighterShade": "A shade darker Cosmopolitan",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      32,
+      32,
+      34
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-cosmopolitan",
+    "slug": "cosmopolitan",
+    "name": "Cosmopolitan",
+    "tagline": "A city at night, from the window seat.",
+    "look": "Black with silver and copper threads. 18 or 20 mm.",
+    "description": "Near black, with silver threads woven tightly through it and copper brown showing in between. From far away it is a dark wall. From near it is a city at night. Black with silver and copper threads. 18 or 20 mm.",
+    "whatYouSee": "Near black, with silver threads woven tightly through it and copper brown showing in between. From far away it is a dark wall. From near it is a city at night.",
+    "whereItSuits": "Bars, lobbies, and islands in large kitchens.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Black",
+    "colorCategory": "Black",
+    "colorFamilies": [
+      "Dark"
+    ],
+    "rawFamilies": [
+      "dark"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 405,
+    "startingPrice": 405,
+    "minPrice": 405,
+    "maxPrice": 820,
+    "image": "/exotic_marble_images/cosmopolitan-slab.webp",
+    "slabImage": "/exotic_marble_images/cosmopolitan-slab.webp",
+    "roomImage": "/exotic_marble_images/cosmopolitan-room.webp",
+    "kitchenImage": "/exotic_marble_images/cosmopolitan-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/cosmopolitan-slab.webp",
+      "/exotic_marble_images/cosmopolitan-room.webp",
+      "/exotic_marble_images/cosmopolitan-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Cosmopolitan. Black with silver and copper threads.",
+    "roomAlt": "Visualisation of a living hall with a wall of Cosmopolitan",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Cosmopolitan",
+    "pairsWellWith": [
+      "Azul Bahia",
+      "Sky Blue Temptation",
+      "Gold Patagonia"
+    ],
+    "lighterShade": "A shade darker Rio De Blue",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      32,
+      32,
+      34
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-rio-de-blue",
+    "slug": "rio-de-blue",
+    "name": "Rio De Blue",
+    "tagline": "Black water, gold evening.",
+    "look": "Black and silver layers, washed with gold. 18 or 20 mm.",
+    "description": "Thin layers of black, grey and white run straight across, then gold floods over them from one side. Black and silver layers, washed with gold. 18 or 20 mm.",
+    "whatYouSee": "Thin layers of black, grey and white run straight across, then gold floods over them from one side.",
+    "whereItSuits": "Long, level surfaces: a reception desk, a media wall.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Blue",
+    "colorCategory": "Blue",
+    "colorFamilies": [
+      "Dark",
+      "Blue"
+    ],
+    "rawFamilies": [
+      "dark",
+      "blue"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 440,
+    "startingPrice": 440,
+    "minPrice": 440,
+    "maxPrice": 860,
+    "image": "/exotic_marble_images/rio-de-blue-slab.webp",
+    "slabImage": "/exotic_marble_images/rio-de-blue-slab.webp",
+    "roomImage": "/exotic_marble_images/rio-de-blue-room.webp",
+    "kitchenImage": "/exotic_marble_images/rio-de-blue-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/rio-de-blue-slab.webp",
+      "/exotic_marble_images/rio-de-blue-room.webp",
+      "/exotic_marble_images/rio-de-blue-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Rio De Blue. Black and silver layers, washed with gold.",
+    "roomAlt": "Visualisation of a living hall with a wall of Rio De Blue",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Rio De Blue",
+    "pairsWellWith": [
+      "Amron",
+      "Panama Gold",
+      "Four Season"
+    ],
+    "lighterShade": "A shade darker Verde Green",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      65,
+      102,
+      148
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-verde-green",
+    "slug": "verde-green",
+    "name": "Verde Green",
+    "tagline": "Black glass, a green field behind it.",
+    "look": "Black with white lightning and an olive corner. 18 or 20 mm.",
+    "description": "Black stone shattered by white lines, and in one corner a clear olive green that gives it its name. Black with white lightning and an olive corner. 18 or 20 mm.",
+    "whatYouSee": "Black stone shattered by white lines, and in one corner a clear olive green that gives it its name.",
+    "whereItSuits": "Fireplaces and bathrooms with brass fittings.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Green",
+    "colorCategory": "Green",
+    "colorFamilies": [
+      "Dark",
+      "Green"
+    ],
+    "rawFamilies": [
+      "dark",
+      "green"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 475,
+    "startingPrice": 475,
+    "minPrice": 475,
+    "maxPrice": 900,
+    "image": "/exotic_marble_images/verde-green-slab.webp",
+    "slabImage": "/exotic_marble_images/verde-green-slab.webp",
+    "roomImage": "/exotic_marble_images/verde-green-room.webp",
+    "kitchenImage": "/exotic_marble_images/verde-green-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/verde-green-slab.webp",
+      "/exotic_marble_images/verde-green-room.webp",
+      "/exotic_marble_images/verde-green-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Verde Green. Black with white lightning and an olive corner.",
+    "roomAlt": "Visualisation of a living hall with a wall of Verde Green",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Verde Green",
+    "pairsWellWith": [
+      "Sky Blue Temptation",
+      "Amazon Green",
+      "Belgium Black"
+    ],
+    "lighterShade": "A shade darker Belgium Black",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": false,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      68,
+      118,
+      86
+    ],
+    "texture": 45
+  },
+  {
+    "id": "exotic-belgium-black",
+    "slug": "belgium-black",
+    "name": "Belgium Black",
+    "tagline": "Midnight, with one scratch of moon.",
+    "look": "Near black, with a few thin white lines. 18 or 20 mm.",
+    "description": "Almost black, polished like a mirror, with a handful of thin white lines. It makes every stone next to it look brighter. Near black, with a few thin white lines. 18 or 20 mm.",
+    "whatYouSee": "Almost black, polished like a mirror, with a handful of thin white lines. It makes every stone next to it look brighter.",
+    "whereItSuits": "Borders, stairs and skirtings, and the quiet partner beside a brighter stone.",
+    "category": "Exotic Marble",
+    "stoneCategory": "Exotic Marble",
+    "material": "Exotic Marble",
+    "color": "Black",
+    "colorCategory": "Black",
+    "colorFamilies": [
+      "Dark"
+    ],
+    "rawFamilies": [
+      "dark"
+    ],
+    "origin": "Imported (Exotic Collection)",
+    "thickness": "18 / 20 mm",
+    "finish": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "touch": [
+      "Polished",
+      "Honed",
+      "Leathered"
+    ],
+    "price": 510,
+    "startingPrice": 510,
+    "minPrice": 510,
+    "maxPrice": 940,
+    "image": "/exotic_marble_images/belgium-black-slab.webp",
+    "slabImage": "/exotic_marble_images/belgium-black-slab.webp",
+    "roomImage": "/exotic_marble_images/belgium-black-room.webp",
+    "kitchenImage": "/exotic_marble_images/belgium-black-kitchen.webp",
+    "images": [
+      "/exotic_marble_images/belgium-black-slab.webp",
+      "/exotic_marble_images/belgium-black-room.webp",
+      "/exotic_marble_images/belgium-black-kitchen.webp"
+    ],
+    "slabAlt": "A whole slab of Belgium Black. Near black, with a few thin white lines.",
+    "roomAlt": "Visualisation of a living hall with a wall of Belgium Black",
+    "kitchenAlt": "Visualisation of a kitchen with an island and back wall of Belgium Black",
+    "pairsWellWith": [
+      "Michelangelo",
+      "Calacatta Viola",
+      "Daffodil Marbello"
+    ],
+    "lighterShade": "A shade darker Michelangelo",
+    "darkerShade": "Plan a visit on WhatsApp",
+    "recommendedForBackPanel": true,
+    "interior": [
+      "Feature Back Paneling",
+      "Living Room Walls",
+      "Luxury Flooring",
+      "Kitchen Islands & Countertops",
+      "Lobbies & Reception"
+    ],
+    "exterior": [
+      "Covered Feature Walls",
+      "Shaded Entryways"
+    ],
+    "features": [
+      "Exotic Natural Slab",
+      "Bookmatch Ready for Back Paneling",
+      "High-Resolution Inspected Lot",
+      "18 / 20 mm Standard Thickness"
+    ],
+    "aliases": [],
+    "topBackPanelRank": null,
+    "isBacklit": false,
+    "rgb": [
+      32,
+      32,
+      34
+    ],
+    "texture": 45
+  }
+]

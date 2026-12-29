@@ -117,7 +117,7 @@ const CEOQuote = () => {
           <div className="ceo-portrait">
             
             <div className="ceo-portrait-placeholder">
-              <img src="/kamalji.png" alt="Mr. Kamal Maheshwari" />
+              <img src="/kamalji.png" alt="Mr. Kamal Maheshwari" loading="lazy" decoding="async" />
             </div>
           </div>
 

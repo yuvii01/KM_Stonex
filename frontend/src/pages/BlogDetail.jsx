@@ -257,11 +257,9 @@ export default function BlogDetail() {
                         <div className="bd-hero-badge">📍 ARCHITECTURAL STONE JOURNAL</div>
                     </div>
 
-                    <img
-                        src={post.image || '/indian_marble_images/Black Forest.jpg'}
+                    <img src={post.image || '/indian_marble_images/Black Forest.jpg'}
                         alt={post.title}
-                        className="bd-hero-image"
-                    />
+                        className="bd-hero-image" loading="lazy" decoding="async" />
 
                     <div className="bd-hero-caption">
                         {post.title} — High-Resolution Natural Stone Archive • Photo Credit: Stoneo Studios
@@ -369,7 +367,7 @@ export default function BlogDetail() {
                                             style={{ display: "flex", alignItems: "center", gap: "12px", background: "rgba(255,255,255,0.06)", padding: "10px", borderRadius: "8px", cursor: "pointer", border: "1px solid rgba(255,255,255,0.12)", transition: "all 0.25s ease" }}
                                             title="Click to view stone details"
                                         >
-                                            <img src={preview.image} alt={preview.name} style={{ width: "48px", height: "48px", borderRadius: "6px", objectFit: "cover" }} />
+                                            <img src={preview.image} alt={preview.name} style={{ width: "48px", height: "48px", borderRadius: "6px", objectFit: "cover" }} loading="lazy" decoding="async" />
                                             <div style={{ flex: 1, overflow: "hidden" }}>
                                                 <div style={{ fontSize: "0.95rem", fontWeight: "600", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                                                     {preview.name}
@@ -414,11 +412,9 @@ export default function BlogDetail() {
                                         className="bd-featured-slab-card"
                                         onClick={() => navigate(preview.url)}
                                     >
-                                        <img
-                                            src={preview.image}
+                                        <img src={preview.image}
                                             alt={preview.name}
-                                            className="bd-featured-slab-card-img"
-                                        />
+                                            className="bd-featured-slab-card-img" loading="lazy" decoding="async" />
                                         <div className="bd-featured-slab-card-content">
                                             <span className="bd-featured-slab-card-tag">
                                                 ✦ FEATURED STONE #{idx + 1}
@@ -497,11 +493,9 @@ export default function BlogDetail() {
                                     onClick={() => navigate(`/blogs/${item.id || item._id}`)}
                                 >
                                     <div className="bd-related-img-wrapper">
-                                        <img
-                                            src={item.image || '/indian_marble_images/Black Forest.jpg'}
+                                        <img src={item.image || '/indian_marble_images/Black Forest.jpg'}
                                             alt={item.title || 'Architectural Chronicle'}
-                                            className="bd-related-img"
-                                        />
+                                            className="bd-related-img" loading="lazy" decoding="async" />
                                     </div>
 
                                     <div className="bd-related-content">

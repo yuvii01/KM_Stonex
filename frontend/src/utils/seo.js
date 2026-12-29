@@ -4,7 +4,7 @@
  */
 
 export const SEO_CONFIG = {
-  siteName: 'Stoneo India', // 'Stoneo',
+  siteName: 'KM Stonex', // 'Stoneo',
   baseUrl: 'https://stoneo.in', // 'https://stoneo.in',
   siteDescription: 'Premium granite, marble, and natural stone supplier in India. Expert suppliers for residential and commercial projects.',
   defaultImage: 'https://example.com/og-image.png', // 'https://stoneo.in/og-image.png',
@@ -19,43 +19,55 @@ export const SEO_CONFIG = {
 
 export const PAGE_METADATA = {
   home: {
-    title: 'Stoneo - Premium Granite, Marble & Natural Stone Supplier in India',
-    description: 'Buy premium quality granite, marble, sandstone & tiles at Stoneo. Expert stone supplier for residential & commercial projects. Get best prices on imported & Indian marble.',
+    title: 'KM Stonex - Premium Granite, Marble & Natural Stone Supplier in India',
+    description: 'Buy premium quality granite, marble, sandstone & tiles at KM Stonex. Expert stone supplier for residential & commercial projects. Get best prices on imported & Indian marble.',
     keywords: 'granite supplier, marble supplier, sandstone, tiles, natural stone, granite in india, marble in india, stone supplier',
     path: '/',
   },
   about: {
-    title: 'About Stoneo - Natural Stone Experts | Quality & Reliability',
-    description: 'Learn about Stoneo - your trusted stone supplier. Discover our commitment to quality, expertise, and customer satisfaction since 2020.',
+    title: 'About KM Stonex - Natural Stone Experts | Quality & Reliability',
+    description: 'Learn about KM Stonex - your trusted stone supplier. Discover our commitment to quality, expertise, and customer satisfaction since 2020.',
     keywords: 'about stoneo, stone supplier, natural stone experts, granite marble supplier',
     path: '/about',
   },
   granite: {
-    title: 'Premium Granite Supplier - Best Quality & Prices | Stoneo',
+    title: 'Premium Granite Supplier - Best Quality & Prices | KM Stonex',
     description: 'Explore our premium collection of granite varieties. From classic to exotic designs, find the perfect granite for your project. Expert guidance & competitive prices.',
     keywords: 'granite supplier, granite types, granite prices, black granite, granite tiles, premium granite',
     path: '/category/granite',
   },
+  marble: {
+    title: 'Premium Marble Collection - Imported & Indian Marble | KM Stonex',
+    description: 'Explore premium Italian, exotic, and Indian marble slabs at KM Stonex Kishangarh. Handpicked for luxury flooring, walls, and countertops.',
+    keywords: 'marble supplier, exotic marble, italian marble, indian marble, kishangarh marble, km stonex',
+    path: '/category/marble',
+  },
+  exoticMarble: {
+    title: 'Exotic Marble Collection - Luxury Imported, Quartzite & Onyx Slabs | KM Stonex',
+    description: 'Discover 47 curated exotic marble, quartzite, and onyx slabs including Picasso, Paonazzo (Pavonazzo), Amazon Green, Gold Patagonia, Azul Bahia, and Honey Onyx for luxury back paneling and interiors.',
+    keywords: 'exotic marble, back paneling marble, Picasso marble, Pavonazzo marble, Paonazzo marble, Amazon Green quartzite, bookmatch marble, KM Stonex Kishangarh',
+    path: '/category/exotic-marble',
+  },
   marbleImported: {
-    title: 'Imported Marble Supplier - International Varieties | Stoneo',
+    title: 'Imported Marble Supplier - International Varieties | KM Stonex',
     description: 'Premium imported marble from around the world. Italian marble, Portuguese marble, Turkish marble & more. Perfect for luxury projects and high-end finishes.',
     keywords: 'imported marble, italian marble, marble supplier, international marble, marble tiles',
     path: '/category/Imported_Marble',
   },
   marbleIndian: {
-    title: 'Indian Marble Supplier - Best Quality & Affordable Prices | Stoneo',
+    title: 'Indian Marble Supplier - Best Quality & Affordable Prices | KM Stonex',
     description: 'High-quality Indian marble at the best prices. Rajasthan marble, Makrana marble, and more. Ideal for all residential and commercial applications.',
     keywords: 'indian marble, rajasthan marble, makrana marble, marble supplier india, domestic marble',
     path: '/category/Indian_Marble',
   },
   sandstone: {
-    title: 'Sandstone Supplier - Natural Beauty for Your Project | Stoneo',
+    title: 'Sandstone Supplier - Natural Beauty for Your Project | KM Stonex',
     description: 'Premium quality sandstone for outdoor and indoor applications. Durable, beautiful, and cost-effective. Perfect for landscaping, facades, and interior design.',
     keywords: 'sandstone supplier, sandstone tiles, natural sandstone, landscape sandstone, outdoor stone',
     path: '/category/sandstone',
   },
   getQuote: {
-    title: 'Get Quote - Stone Pricing & Estimates | Stoneo',
+    title: 'Get Quote - Stone Pricing & Estimates | KM Stonex',
     description: 'Request a personalized quote for your stone project. Get competitive pricing on granite, marble, sandstone, and tiles. Fast response guaranteed.',
     keywords: 'get quote, stone pricing, estimate, stone supplier quote, granite price marble price',
     path: '/get-quote',

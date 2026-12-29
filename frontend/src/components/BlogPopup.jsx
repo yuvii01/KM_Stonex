@@ -16,23 +16,17 @@ const BlogPopup = () => {
       return;
     }
 
-    const fetchLatestBlog = async () => {
+    // Delay blog popup fetch so it never competes with initial hero/media loading
+    const timer = setTimeout(async () => {
       try {
         const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/api/blogs`);
         if (res.data && res.data.length > 0) {
-          // Assuming the first item is the most recent
           setLatestBlog(res.data[0]);
+          setIsVisible(true);
         }
       } catch (err) {
         console.error("Error fetching latest blog for popup", err);
       }
-    };
-    
-    fetchLatestBlog();
-
-    // Show the popup 4 seconds after component mounts
-    const timer = setTimeout(() => {
-      setIsVisible(true);
     }, 4000);
 
     return () => clearTimeout(timer);
@@ -57,6 +51,8 @@ const BlogPopup = () => {
         <img 
           src={latestBlog.image || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"} 
           alt={latestBlog.title} 
+          loading="lazy"
+          decoding="async"
           className="blog-popup-image" 
         />
         <span className="blog-popup-tag">Latest Blog</span>

@@ -199,7 +199,7 @@ const RoyalGemStones = () => {
                 <Slider {...stoneSliderSettings}>
                   {stone.images.map((imgSrc, i) => (
                     <div key={i} className="stone-slide-item">
-                      <img src={imgSrc} alt={`${stone.name} ${i + 1}`} />
+                      <img src={imgSrc} alt={`${stone.name} ${i + 1}`} loading="lazy" decoding="async" />
                     </div>
                   ))}
                 </Slider>

@@ -585,7 +585,7 @@ export default function AdminRoyalGemStones() {
                             <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', marginBottom: '10px' }}>
                                 {formData.images.map((img, index) => (
                                     <div key={index} style={{ position: 'relative', width: '110px', height: '110px', border: '1px solid #ddd', borderRadius: '6px', overflow: 'hidden' }}>
-                                        <img src={img} alt="preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                        <img src={img} alt="preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" decoding="async" />
                                         <button
                                             type="button"
                                             onClick={() => removeImage(index)}
@@ -689,7 +689,7 @@ export default function AdminRoyalGemStones() {
                                 <div key={product.id || product._id} style={{ display: 'flex', backgroundColor: '#fff', border: '1px solid #e8dec8', borderRadius: '8px', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
                                     <div style={{ width: '180px', height: '180px', backgroundColor: '#f5f5f5', flexShrink: 0, position: 'relative' }}>
                                         {(product.thumbnail || product.image) ? (
-                                            <img src={getThumbnailSrc(product.thumbnail || product.image)} alt={product.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                            <img src={getThumbnailSrc(product.thumbnail || product.image)} alt={product.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} decoding="async" />
                                         ) : (
                                             <span style={{ color: '#aaa', fontSize: '13px' }}>No Image</span>
                                         )}

@@ -354,7 +354,7 @@ export default function VisualSearchModal({ isOpen, onClose }) {
             </div>
             <div className="vs-results-left">
               <div className="vs-image-container">
-                <img src={uploadedImage} alt="Uploaded" className="vs-uploaded-img" />
+                <img src={uploadedImage} alt="Uploaded" className="vs-uploaded-img" loading="lazy" decoding="async" />
                 <div
                   className="vs-scan-box"
                   style={{
@@ -423,7 +423,7 @@ export default function VisualSearchModal({ isOpen, onClose }) {
                         navigate(`/products/${encodeURIComponent(product.name)}`, { state: { product } });
                       }}
                     >
-                      <img src={product.image} alt={product.name} />
+                      <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
                       {product.matchScore !== undefined && (
                         <div className="vs-match-badge">{product.matchScore}% match</div>
                       )}

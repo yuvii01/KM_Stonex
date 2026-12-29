@@ -478,7 +478,7 @@ export default function ReviewsCorousal() {
 
                 <div className="rev-author">
                   {item.avatar ? (
-                    <img src={item.avatar} alt={item.name} className="rev-avatar" />
+                    <img src={item.avatar} alt={item.name} className="rev-avatar" loading="lazy" decoding="async" />
                   ) : (
                     <div className="rev-avatar-fallback" style={{ background: item.bg, color: item.color }}>
                       {item.initials}

@@ -214,7 +214,7 @@ export default function GetQuote() {
       (selectedArea ? `*Estimated Area:* ${selectedArea}\n` : '') +
       (graniteName ? `*Featured Stone:* ${graniteName}\n` : '') +
       `\n*Project Requirements / Selected Items:*\n${data.requirements}\n\n` +
-      `_Sent via Stoneo_`;
+      `_Sent via KM Stonex_`;
 
     const encodedMessage = encodeURIComponent(whatsappMessage);
 
@@ -317,7 +317,7 @@ export default function GetQuote() {
                   {demands.map((d, i) => (
                     <div key={i} className="portfolio-item-card">
                       <div className="item-thumb-wrapper">
-                        <img src={d.image || d.url} alt={d.name} />
+                        <img src={d.image || d.url} alt={d.name} loading="lazy" decoding="async" />
                       </div>
                       <div className="item-details-col">
                         <h3 className="item-name">{d.name}</h3>
@@ -342,7 +342,7 @@ export default function GetQuote() {
                 </div>
               ) : graniteName ? (
                 <div className="featured-slab-card">
-                  <img src={graniteImage} alt={graniteName} className="slab-preview-img" />
+                  <img src={graniteImage} alt={graniteName} className="slab-preview-img" loading="lazy" decoding="async" />
                   <div className="slab-info-overlay">
                     <h3>{graniteName}</h3>
                     <div className="slab-badges-row">
@@ -417,7 +417,7 @@ export default function GetQuote() {
                     {top3Recommended.map((stone, idx) => (
                       <div key={stone.id || stone.name || idx} className="recommended-stone-card">
                         <div className="recommended-img-wrapper">
-                          <img src={stone.image || stone.thumbnail} alt={stone.name} />
+                          <img src={stone.image || stone.thumbnail} alt={stone.name} loading="lazy" decoding="async" />
                           <span className="recommended-cat-badge">{stone.category || stone.color || 'Granite'}</span>
                         </div>
                         <div className="recommended-info">
@@ -577,11 +577,11 @@ export default function GetQuote() {
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Stoneo India Showroom Location"
+                title="KM Stonex Showroom Location"
               />
               <div className="map-hover-banner">
                 <div className="map-banner-text">
-                  <span className="map-banner-title">Stoneo India</span>
+                  <span className="map-banner-title">KM Stonex</span>
                   <span className="map-banner-address">Makrana Rd, Kali Dungri, Kishangarh, Rajasthan 305801</span>
                 </div>
                 <a

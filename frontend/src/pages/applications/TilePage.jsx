@@ -168,7 +168,7 @@ export default function TilePage() {
                                     <div key={product.id} className="product-card" style={{ cursor: 'pointer' }} onClick={() => navigate(`/products/${encodeURIComponent(product.name || product.id || product._id)}`, { state: { product } })}>
                                         <div className="product-image">
                                             {(product.thumbnail || (product.images && product.images.length > 0)) ? (
-                                                <img src={getThumbnailSrc(product.thumbnail || product.images[0])} alt={product.name} />
+                                                <img src={getThumbnailSrc(product.thumbnail || product.images[0])} alt={product.name} loading="lazy" decoding="async" />
                                             ) : (
                                                 <div style={{ width: '100%', height: '200px', backgroundColor: '#f0f0f0', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#aaa', fontSize: '14px' }}>
                                                     No Image
