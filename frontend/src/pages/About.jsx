@@ -57,16 +57,16 @@ export default function About() {
 
             <StaggerGroup className="about-hero-stats-bar" itemSelector=".hero-stat-box">
               <div className="hero-stat-box">
+                <span className="hero-stat-number">1,000+</span>
+                <span className="hero-stat-label">Slabs &amp; Varieties Available</span>
+              </div>
+              <div className="hero-stat-box">
                 <span className="hero-stat-number">28+</span>
                 <span className="hero-stat-label">Years in Industry</span>
               </div>
               <div className="hero-stat-box">
-                <span className="hero-stat-number">1,000+</span>
-                <span className="hero-stat-label">Slabs &amp; Varieties</span>
-              </div>
-              <div className="hero-stat-box">
-                <span className="hero-stat-number">180,000+</span>
-                <span className="hero-stat-label">Sq. Ft. Facility</span>
+                <span className="hero-stat-number">150,000+</span>
+                <span className="hero-stat-label">Sq. Ft. Facility Area</span>
               </div>
             </StaggerGroup>
           </div>

@@ -20,7 +20,7 @@ export const SEO_CONFIG = {
 
 const PAGE_METADATA = {
   home: {
-    title: 'KM Stonex - Kishangarh Granite Factory, Marble, Sandstone & Semi-Precious Stones',
+    title: 'KM Stonex - Granites, Marbles, Semi-Precious Stones',
     description:
       'Discover Kishangarh’s trusted granite factory & stone studio. Direct pricing on good granites, Indian Makrana & Italian marbles, sandstone, semi-precious stone slabs, pearl shellstone, backlit back panels, countertops, tabletops & puja mandir marble.',
     keywords:

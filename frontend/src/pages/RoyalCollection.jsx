@@ -95,51 +95,6 @@ const COLLECTION_SLUG_ALIASES = {
 };
 
 const SEMI_PRECIOUS_SLUGS = ['agate', 'quartz', 'gemstone', 'shellstone', 'fossil', 'jasper'];
-const EXOTIC_COLOR_FILTERS = [
-  { name: 'All', swatch: 'conic-gradient(#f5f5f2 0deg 60deg, #d4af37 60deg 120deg, #b1322d 120deg 180deg, #2f7e58 180deg 240deg, #2e65a1 240deg 300deg, #18181b 300deg 360deg)' },
-  { name: 'White', swatch: '#f7f6f2' },
-  { name: 'Beige', swatch: '#d9c5a0' },
-  { name: 'Gold', swatch: 'linear-gradient(135deg, #f3dc8a 0%, #d4af37 52%, #9b761c 100%)' },
-  { name: 'Yellow', swatch: '#e6c24a' },
-  { name: 'Orange', swatch: '#de7a2d' },
-  { name: 'Pink', swatch: '#dca0ad' },
-  { name: 'Red', swatch: '#b1322d' },
-  { name: 'Purple', swatch: '#8b5cb8' },
-  { name: 'Green', swatch: '#2f7e58' },
-  { name: 'Blue', swatch: '#2e65a1' },
-  { name: 'Grey', swatch: '#8b9097' },
-  { name: 'Brown', swatch: '#7c5336' },
-  { name: 'Black', swatch: '#141417', isDark: true }
-];
-
-const inferStoneColors = (name = '', image = '') => {
-  const t = `${name} ${image}`.toLowerCase();
-  const colors = new Set();
-
-  if (/\b(white|crystal|equator|alfredo|satin|bubble|angel|patagonia|macaubas)\b/.test(t)) colors.add('White');
-  if (/\b(beige|cream|taj mahal|cappuccino|velluto|desert|shell|ariston|retro|light golden|fossil)\b/.test(t)) colors.add('Beige');
-  if (/\b(gold|golden|honey|polaris|tiger|sunrise|septaria|bronze|bronzite)\b/.test(t)) colors.add('Gold');
-  if (/\b(yellow|mango|amber)\b/.test(t)) colors.add('Yellow');
-  if (/\b(orange|sunrise|hematoid|hemotied|salmon)\b/.test(t)) colors.add('Orange');
-  if (/\b(pink|rose|lady|salmon)\b/.test(t)) colors.add('Pink');
-  if (/\b(red|mookaite|mockite|hematoid|hemotied|mexican red|desert rose)\b/.test(t)) colors.add('Red');
-  if (/\b(purple|amethyst)\b/.test(t)) colors.add('Purple');
-  if (/\b(green|verde|esmeralda|emerald|avocado|finland|moss|aventurine|fluorite|amazonite|malachite|abalone|abelone|botanic|bonsai)\b/.test(t)) colors.add('Green');
-  if (/\b(blue|azul|baltic|sodalite|lapis|lapiz|apatite|calcite|lake|wave|labradorit|labrodorit)\b/.test(t)) colors.add('Blue');
-  if (/\b(grey|gray|silver|smokey|chianti|labradorit|labrodorit|meteor|obsidian)\b/.test(t)) colors.add('Grey');
-  if (/\b(brown|wooden|coca cola|petrified|bronzite|madeirus|smokey|septaria|jamaican|jamacian|mookaite|mockite|desert|shell flint|shellfint)\b/.test(t)) colors.add('Brown');
-  if (/\b(black|nero|obsidian|forest|meteor)\b/.test(t)) colors.add('Black');
-  if (/\b(mix|multi|mexican)\b/.test(t)) { colors.add('Beige'); colors.add('Brown'); }
-  if (t.includes('sodaliteblue')) { colors.delete('Purple'); colors.add('Blue'); }
-  if (t.includes('sodalitepurple')) { colors.delete('Blue'); colors.add('Purple'); }
-  if (t.includes('petrifiedwood') && !t.includes('white')) colors.add('Brown');
-  if (t.includes('whitepetrifiedwood')) { colors.add('White'); colors.add('Beige'); }
-  if (t.includes('gold') && !t.includes('white') && t.includes('goldenmop')) { colors.add('Gold'); colors.add('Beige'); }
-  if (t.includes('blackmop')) colors.add('Black');
-  if (t.includes('whitemop')) colors.add('White');
-
-  return Array.from(colors);
-};
 
 const formatTitleCase = (str) =>
   String(str || '')
@@ -211,14 +166,11 @@ const generateCollectionProducts = (categoryName, collectionId) => {
       return imgs.map((img, idx) => {
         const rawName = img.split('/').pop().replace(/\.[^/.]+$/, "");
         const displayName = formatStoneDisplayName(rawName, prettyType);
-        const inferredColors = inferStoneColors(displayName, img);
         return {
           id: idCounter++,
           name: displayName || `${prettyType} ${idx + 1}`,
           stoneType: prettyType,
-          image: img,
-          color: inferredColors[0] || '',
-          colorFamilies: inferredColors
+          image: img
         };
       });
     });
@@ -230,15 +182,12 @@ const generateCollectionProducts = (categoryName, collectionId) => {
     return images.map((img, index) => {
       const rawName = img.split('/').pop().replace(/\.[^/.]+$/, "");
       const displayName = formatStoneDisplayName(rawName, categoryName);
-      const inferredColors = inferStoneColors(displayName, img);
 
       return {
         id: index + 1,
         name: displayName || `${categoryName} ${index + 1}`,
         stoneType: categoryName,
-        image: img,
-        color: inferredColors[0] || '',
-        colorFamilies: inferredColors
+        image: img
       };
     });
   }
@@ -286,7 +235,6 @@ const RoyalCollection = ({ showFilters = false }) => {
   }, [canonicalSlug, isExoticMarblePage, products]);
 
   const [selectedStoneTypes, setSelectedStoneTypes] = useState([]);
-  const [selectedColor, setSelectedColor] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -297,31 +245,11 @@ const RoyalCollection = ({ showFilters = false }) => {
     setCurrentPage(1);
   };
 
-  const availableColorFilters = useMemo(() => {
-    const present = new Set();
-    products.forEach((p) => {
-      if (Array.isArray(p.colorFamilies)) {
-        p.colorFamilies.forEach((c) => present.add(c));
-      } else if (p.color) {
-        present.add(p.color);
-      }
-    });
-    if (present.size === 0) return [];
-    return EXOTIC_COLOR_FILTERS.filter((c) => c.name === 'All' || present.has(c.name));
-  }, [products]);
-
   const filteredProducts = useMemo(() => {
     let list = [...products];
 
     if (showFilters && selectedStoneTypes.length > 0) {
       list = list.filter((product) => selectedStoneTypes.includes(product.stoneType));
-    }
-
-    if (selectedColor !== 'All') {
-      list = list.filter((p) =>
-        (Array.isArray(p.colorFamilies) && p.colorFamilies.includes(selectedColor)) ||
-        p.color === selectedColor
-      );
     }
 
     if (searchQuery.trim()) {
@@ -332,7 +260,6 @@ const RoyalCollection = ({ showFilters = false }) => {
           (p.name || '').toLowerCase().includes(q) ||
           (p.stoneType || '').toLowerCase().includes(q) ||
           (p.tagline || '').toLowerCase().includes(q) ||
-          (p.color || '').toLowerCase().includes(q) ||
           (p.material || '').toLowerCase().includes(q) ||
           aliasMatch
         );
@@ -340,7 +267,7 @@ const RoyalCollection = ({ showFilters = false }) => {
     }
 
     return list;
-  }, [products, showFilters, selectedStoneTypes, selectedColor, searchQuery]);
+  }, [products, showFilters, selectedStoneTypes, searchQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -375,7 +302,6 @@ const RoyalCollection = ({ showFilters = false }) => {
   useEffect(() => {
     setCurrentPage(1);
     setSelectedStoneTypes([]);
-    setSelectedColor('All');
     setSearchQuery('');
     setPreviewRoomMap({});
     window.scrollTo(0, 0);
@@ -479,29 +405,6 @@ const RoyalCollection = ({ showFilters = false }) => {
             {filteredProducts.length} / {products.length} stones
           </span>
         </div>
-
-        {availableColorFilters.length > 1 && (
-          <div className="royal-exotic-chips" role="group" aria-label={`Filter ${displayTitle} by color`}>
-            {availableColorFilters.map((c) => (
-              <button
-                key={c.name}
-                type="button"
-                className={`royal-filter-chip ${selectedColor === c.name ? 'active' : ''}`}
-                onClick={() => {
-                  setSelectedColor(c.name);
-                  setCurrentPage(1);
-                }}
-              >
-                <span
-                  className={`royal-color-dot ${c.isDark ? 'is-dark' : ''}`}
-                  style={{ background: c.swatch }}
-                  aria-hidden="true"
-                />
-                <span>{c.name}</span>
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
       <section className="collection-layout" ref={layoutTopRef}>
@@ -621,7 +524,6 @@ const RoyalCollection = ({ showFilters = false }) => {
                 type="button"
                 className="royal-filter-chip active"
                 onClick={() => {
-                  setSelectedColor('All');
                   setSearchQuery('');
                   setSelectedStoneTypes([]);
                   setCurrentPage(1);
